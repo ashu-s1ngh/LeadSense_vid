@@ -2,7 +2,7 @@
 
 A guide to how the project works, why it is built this way, and what was learned while working on it. Updated with every task. Dated history is in `PROJECT_JOURNAL.md`; open work is in `TODO_CHECKLIST.md`.
 
-Last updated: 2026-11-27, eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
+Last updated: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
 
 ## 1. What LeadSense does
 
@@ -44,6 +44,7 @@ APScheduler ───────────────► auto_sync_github_gi
 | `tests/test_smoke.py` | 9 smoke tests for the harness and the main paths. |
 | `tests/test_security.py` | One short test per security defence (S1, S14, S2, S3, S5, S6 so far). |
 | `pytest.ini`, `requirements-dev.txt` | Test settings and test-only dependencies. |
+| `saas-video/` | The product video as a Remotion (React) project, separate from the app. `PRODUCTION_PLAN.md` is the plan and `TODO.md` the work list; `src/scenes/` has one file per scene; `.agents/skills/` holds the agent skills used to write it. |
 
 ## 3. Architectural decisions already in the code, with their trade-offs
 
@@ -194,6 +195,45 @@ A separate agent that had not seen these docs tested the project and reported 25
 - **End a work session by checking what is still running.** Background tasks, helper agents, servers and open ports were listed and found clean. Processes that belong to other projects were identified and left alone; never stop a process before knowing whose it is.
 - **A health check must test what the app needs.** "Can I reach the database" passes on an empty database; "can I read the table I serve" does not.
 
+### Lessons from the product video (2026-11-27)
+
+- **A coding agent makes video by writing code.** There is no video generator inside. Remotion turns React components into frames; the agent's job is the code, the timing and looking at rendered frames.
+- **In a rendered video, time is the frame number.** CSS transitions and `@keyframes` run on the browser clock, which the renderer does not follow, so they come out wrong. Every value is computed from `useCurrentFrame()` with `interpolate()`.
+- **A skill from the internet is code you are about to trust.** The official skills were installed as they are. The third-party pack wanted its own script to run before every build, so only its text was kept, as reading.
+- **Point `HOME`, `TMPDIR` and the npm cache inside the repo** before running `npx`. That keeps the "stay in the repo" rule true for tools that like to write to the home folder.
+- **Look at frames, not at code, to judge motion.** Both faults in the first scene (off-centre lockup, ring crossing the text) were invisible in the source and obvious in a still.
+- **Take the look from the product.** Colours, fonts, logo and wording copied from the dashboard make the video feel like the same thing, and avoid inventing claims.
+- **The video found a product inconsistency.** The README says the score is out of 5; the dashboard prints "/ 10" and has a "Score 7+" filter (owner decision D1; already in the checklist under B5).
+
+### Lessons from planning the video (2026-11-27)
+
+- **A video is decided on paper.** Brief, script, look, timing: each is approved before the next starts, because a word costs a minute to change in a document and a rebuilt scene once it moves. The plan has five such gates.
+- **Write the on-screen words first and count them.** About 50 words fit in 45 seconds when the viewer must also watch the picture. A narrated script would hold twice as many.
+- **Look for the idea inside the product.** The logo, the tagline and the chart already shared one shape, a line. Following it gave the concept and every transition.
+- **A claims register is a test suite for marketing.** Listing each statement with its source showed that the main one (score 0 to 5) is true of the design but not yet of the code. Without the list it would have shipped.
+- **Keep one list per subject.** Two todo lists for the same work drift apart. The root checklist points to the video's list and carries only the counts.
+- **Plan the other formats before building.** A layout with the picture on top and the caption below can be re-cut to square or vertical; a layout designed only for wide screens has to be rebuilt.
+
+### Lessons from checking the video (2026-11-27)
+
+- **A clamped `interpolate` holds its first value before the range starts.** `[36, 60] → [0.55, 0]` is 0.55 at frame 0. An element that should be invisible until its cue needs a keyframe that says so: `[33, 34.5, 54] → [0, 0.55, 0]`.
+- **Always look at frame 0 and at the frames where two animations meet.** Both code faults were there, and none of the first frames picked for viewing (20, 40, 50, 119) showed them.
+- **A rule that cannot be measured will be broken by its author.** "Readable for 0.4 s per word" sounded fine and five beats failed it. "2 frames per character from the last word landing" can be checked by a ten-line script.
+- **Read the exit code, not the tail of the output.** `npm run lint | tail -1` always succeeds.
+- **Lint is not formatting.** The template's `lint` script runs ESLint and `tsc` only; Prettier has to be run on its own.
+- **Images can be measured without an image library.** A PNG is zlib plus five row filters; forty lines of Python gave the exact pixel column where the wordmark ends.
+
+### Lessons from the second check and the working method (2026-11-27)
+
+- **A check done by hand twice should become a command.** The plan's arithmetic was verified by throw-away scripts in two sessions. `npm run check` now does it in a second, every time, and the plan cannot drift from itself unnoticed.
+- **Motion faults live between frames.** A lull of half a second was invisible in every single frame and obvious on a strip of thirty. Review motion as a strip, and let a script count empty and frozen frames.
+- **Check the order of decisions, not only their content.** The sound decision was due after the timing lock, although the track's tempo sets the timing. A plan can be right in every number and wrong in its sequence.
+- **Try the riskiest technique first, in miniature.** Everything in this film depends on objects matching across cuts. A small test before the real scenes costs one step; finding out at assembly would cost several.
+- **Make the cheapest possible version before each approval.** Words on a timeline with no pictures are enough to judge pace, and cost one step instead of fifteen.
+- **When a tool lacks a feature, the project can often provide it.** No tiling filter in the bundled ffmpeg: a composition that freezes thirty frames in a grid does the same job and uses the film's own code.
+- **A `<Still>` is one frame long.** Anything timed inside it is cut off at frame 1. A review sheet that shows other frames must be a composition as long as the film.
+- **Test the tests.** Seven deliberate errors were put into the plan to see the check fail on each.
+
 ## 7. How the tests work
 
 ```text
@@ -222,3 +262,14 @@ export TMPDIR="$PWD/.venv/tmp" PIP_CONFIG_FILE=/dev/null PIP_NO_CACHE_DIR=1
 ```
 
 Note: the server calls GitHub every 60 minutes, first after one interval. `SCHEDULER_ENABLED=false` switches that off.
+
+The video (from `saas-video/`, see its `README.md`):
+
+```bash
+export TMPDIR="$PWD/../.venv/tmp" npm_config_cache="$PWD/../.venv/tmp/npm-cache" npm_config_update_notifier=false HOME="$PWD/../.venv/tmp/home"
+npm run check                                  # lint, TypeScript, Prettier, plan and todo consistency
+npm run sheet                                  # 30 frames of the film on one image: out/qa/contact-sheet.png
+npm run check:frames -- LeadSensePromo         # empty, frozen and jumping frames
+npm run dev                                    # live preview in the browser
+npx remotion render LeadSensePromo out/leadsense-promo.mp4 --is-production=false
+```

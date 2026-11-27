@@ -1,6 +1,8 @@
 # LeadSense TODO checklist
 
-Last updated: 2026-11-27 (session 1 in this checkout, seventh pass: independent test run, findings merged in; S1, S14, S2, S3, S5, S6 done; base commit `9819002`, nothing committed).
+Last updated: 2026-11-27 (checkout `leadsense-video`: Phase V, product video, now points to `saas-video/PRODUCTION_PLAN.md` and `saas-video/TODO.md`).
+
+Earlier: 2026-11-27 (session 1 in this checkout, seventh pass: independent test run, findings merged in; S1, S14, S2, S3, S5, S6 done; base commit `9819002`, nothing committed).
 
 Items marked **tester** were found or re-confirmed on 2026-11-27 by a separate agent that had not seen these docs, and were then checked again before being written here. A table at the end of this file maps each of its 25 findings to the item that holds it.
 
@@ -23,6 +25,8 @@ Commands
 export TMPDIR="$PWD/.venv/tmp" PIP_CONFIG_FILE=/dev/null PIP_NO_CACHE_DIR=1
 .venv/bin/python -m pytest          # 55 passed
 ```
+
+Video (Phase V): 8 done, 67 open, listed in `saas-video/TODO.md`. Not included in the counts below.
 
 Counts: 11 done, 65 open (29 security, 2 harness, 13 bugs, 15 quality, 6 features). One of the open security items, S12, is on hold.
 
@@ -518,6 +522,18 @@ Recommended order
 - [ ] 3.4 More GitHub coverage: several keywords (B10), labels such as `help wanted`, more than 10 results with paging and a hard page cap.
 - [ ] 3.5 Server-side search and filter for the dashboard (after S9).
 - [ ] 3.6 Old-lead clean-up: remove or archive leads after N days (after Q5).
+
+## Phase V: product video (`saas-video/`)
+
+A 45-second product video for LeadSense, built as code with Remotion.
+
+- The plan (brief, concept, script, look, motion, storyboard, phases and gates): `saas-video/PRODUCTION_PLAN.md`.
+- The work list, kept up to date with every video task: `saas-video/TODO.md` (75 items in phases V0 to V12, 8 done; 10 owner decisions O1 to O10, all open with defaults).
+- The video's items live only in that file, so there are not two lists to keep in step. The nine items V1 to V9 that stood here on 2026-11-27 were replaced by it; old V1 is now V0.2 and V5.0.
+- Rules for every video item: one item per request; the loop in plan section 22 (`npm run check`, the frame review, the full pytest suite) after every change; no secrets or private data on screen; new npm packages only through `npx remotion add`.
+- Links to this checklist: the video shows the comfort score as 0 to 5 (owner decision D1). It should not be published before B5 is fixed (video decision O8). Q6 (real tech-stack detection) affects the same claim.
+
+---
 
 ## Phase 0: setup and audit (done)
 

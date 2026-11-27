@@ -1,0 +1,828 @@
+# LeadSense product video: production plan
+
+Version 1.2, 2026-11-27 (1.1: reading rule made measurable, five beats re-timed; 1.2: working method, automatic checks, a text animatic before the script is locked, gate criteria, sound decided before the timing lock). Written from the seat of the creative director and motion designer.
+This is the master document for the video. The work list that follows from it is `TODO.md` in this folder.
+
+| | |
+|---|---|
+| Working title | "Signal in the noise" |
+| Master | 45 seconds, 1920×1080, 30 fps, no voice-over, works with the sound off |
+| Made with | Remotion (React code in `src/`), rendered to MP4 |
+| Status | Plan written and machine-checked (`npm run check`). Project and review tools set up. Beat 3 (logo reveal) has a first pass. Nothing else is animated. |
+| Next gate | G1, script lock: a text animatic is made, then the owner answers decisions O1, O2, O5 and O10 (section 17) |
+
+Contents: 1 how to use this file · 2 creative brief · 3 what the research says · 4 concept · 5 script · 6 claims register · 7 art direction · 8 motion language · 9 storyboard · 10 hand-offs between beats · 11 sound · 12 deliverables · 13 lifecycle and gates · 14 technical pipeline · 15 reviews and changes · 16 quality checks · 17 owner decisions · 18 risks · 19 publishing and measuring · 20 after delivery · 21 sources · 22 working method
+
+---
+
+## 1. How to use this file
+
+- Read sections 2, 4 and 5 to know what the video says. Read 7 to 9 to know what it looks like and how it moves.
+- `TODO.md` holds one small work item per line. Each item names the section of this plan that specifies it.
+- When a decision changes, change this file first, then the affected items in `TODO.md`, then the code. The plan is never behind the code.
+- After any change to this file or to `TODO.md`, run `npm run check`. It re-derives the numbers in both files (section 22).
+- How each work item is carried out, and what "done" means, is in section 22.
+- Frame numbers are at 30 fps. "Local" frames count from the start of a beat; "absolute" frames count from the start of the video.
+
+---
+
+## 2. Creative brief
+
+**Product.** LeadSense watches GitHub in the background for open issues that match a freelance developer's skills, gives each one a comfort score from 0 to 5, skips the ones already seen, and shows the best matches in one dashboard. It runs on the developer's own machine (FastAPI, SQLite).
+
+**Audience.** Freelance and independent developers, and developers who want to become one. They are technical, they distrust marketing, they watch on mute in a feed or at the top of a README, and they decide in seconds whether to keep watching.
+
+**The problem they already feel.** Paid work exists in public issue trackers, but finding the few issues that fit your stack means hours of searching that nobody pays for.
+
+**The one sentence to remember.** LeadSense finds the GitHub issues that fit your stack, so you don't have to look.
+
+**Supporting points, three at most.**
+1. It watches for you (checks GitHub every hour, skips duplicates).
+2. It scores every issue against your stack (comfort score, 0 to 5).
+3. It puts the best matches in one focused pipeline (the dashboard).
+
+**What the viewer should do.** One action: open the repository. The address is on screen at the end.
+
+**Tone.** Calm, exact, a little dry. A tool made by a developer for developers. No hype words, no exclamation marks, no "AI-powered".
+
+**Where it plays.** First: top of the GitHub README and in launch posts (X, LinkedIn, Reddit), where it starts muted. Later: a landing page, if one is made.
+
+**Mandatories.**
+- The real interface, rebuilt from `../frontend/index.html`. No invented screens.
+- Only facts that are true of the product (section 6).
+- The brand as it exists: colours, fonts, logo and tagline from the dashboard.
+- Every line of text readable on mute, at phone size.
+- Other people's marks: the word "GitHub" in text only. No GitHub logo or Octocat, no real repository names, user names or avatars (unless decision O4 says so).
+- Fonts and music only under licences that allow this use. Space Grotesk and DM Sans are under the SIL Open Font License.
+
+**Constraints.**
+- One person and one agent; work is done in small steps, one `TODO.md` item per request.
+- Everything is code in this folder. No stock footage, no paid plug-ins, no 3D.
+- No customers or testimonials exist, so there is no social-proof beat. The proof is the real interface doing the real thing.
+
+**How we will know it worked.**
+- A new viewer can say what LeadSense does after one muted viewing (ask three people).
+- At least half of viewers reach the end card (platform retention graph, where available).
+- Visits to the repository rise in the two weeks after posting (GitHub Insights, Traffic).
+
+---
+
+## 3. What the research says
+
+Read on 2026-11-27. Sources are in section 21. Each finding is followed by what it changes here.
+
+| Finding | Consequence for this video |
+|---|---|
+| A launch video has one job: a stranger understands what the product does and wants more. Structure: problem, product, proof, call to action. | Seven beats in that order (section 9). One message, three supporting points. |
+| The hook must land in the first 3 to 5 seconds. Logo animations and slow builds lose people. | The video opens on the viewer's situation, not on the logo. The logo arrives at 0:09 and takes 3.5 seconds. |
+| The product should appear early and take most of the running time. Rebuilt, simplified real UI beats abstract shapes. | The product is on screen from 0:09 to 0:38, 64% of the video. Beats 4 to 6 use the real dashboard's parts. |
+| 60 to 90 seconds for a full hero video; 30 to 45 seconds for a single feature or a small product. | 45 seconds. LeadSense has three things to show, not ten. |
+| Feeds start muted. On-screen text must carry the story. | No voice-over. The script in section 5 is the on-screen text, word for word. Sound is an added layer, never a carrier of meaning. |
+| Plan cut-downs with the script (15 to 30 s edits, vertical and square, a silent loop of the best product moment). | Section 12 lists them; the layout grid in section 7 is built so beats can be reframed. |
+| Most quality is decided at the script. The animatic is the last cheap place to change timing. Every late change is an early decision arriving late. | Gates G1 (script), G2 (look), G3 (timing) come before any full animation (section 13). |
+| Show three features at most. One call to action, with the address on screen. | Three product beats. One address. |
+| Modern launch films share a four-part rhythm: hook (0 to 3 s), problem friction, solution with kinetic UI, call-to-action lock-up. | Beats 1, 2, 3 to 6, 7. |
+| Motion: one world with a moving camera, not cards popping into a void; hold, move, hold; no neon or glow; real UI text only. | Motion rules in section 8; hand-offs in section 10 keep one object alive across every cut. |
+| Sound: music sets the pace, small effects on UI moments make the product feel real; check the licence; web loudness about −14 LUFS. | Section 11. |
+| Useful review notes are timestamped, name the problem (not the fix), and are ranked. | Section 15. |
+
+---
+
+## 4. Concept: "Signal in the noise"
+
+**The idea in one line.** GitHub is noise; your next gig is a signal in it; LeadSense is the instrument that picks it up.
+
+**Why this idea.** It is already in the product. The logo is a pulse line. The tagline on the dashboard is "Keep your opportunity radar on." The dashboard's main card is a line chart. The video does not need to borrow a metaphor; it only has to follow the product's own line.
+
+**The device: one line.** A single line runs through the whole video and changes job in every beat. It is the thing the eye follows across every cut.
+
+| Beat | The line is… | Meaning |
+|---|---|---|
+| 1 Hook | a flat line crossing a stream of issue titles | no signal yet |
+| 2 Problem | still flat while the wall of issues grows | searching by hand finds nothing |
+| 3 Reveal | a spike: it becomes the pulse in the logo | LeadSense picks up the signal |
+| 4 Watch | a ring around the logo that fills like a clock | it checks every hour |
+| 5 Score | connectors from the issue's tech to your skills, then a gauge | it measures the fit |
+| 6 Pipeline | the chart line on the dashboard | the signal, collected |
+| 7 Call to action | the pulse in the logo again, beating once | always on |
+
+**What the viewer feels.** Beats 1 and 2: recognition ("that's my evenings"). Beat 3: relief. Beats 4 to 6: "it actually does the thing". Beat 7: "where do I get it".
+
+**What this concept rules out.** Mascots, people, 3D, gradient blobs, stock icons, typed-out feature lists, and any scene that does not contain the line.
+
+---
+
+## 5. Script
+
+There is no narrator. These lines are the text on screen, word for word. Changing a word after gate G1 is a script change (section 15).
+
+| Beat | Time | Text on screen | Words |
+|---|---|---|---|
+| 1 Hook | 0:00–0:04 | **Your next gig is already on GitHub.** | 7 |
+| 2 Problem | 0:04–0:09 | **It's buried.** then **Finding it is unpaid work.** | 2 + 5 |
+| 3 Reveal | 0:09–0:12.5 | **LeadSense** / Keep your opportunity radar on. | 1 + 5 |
+| 4 Watch | 0:12.5–0:19 | **Checks GitHub every hour.** then **Skips what you've already seen.** | 4 + 5 |
+| 5 Score | 0:19–0:27 | **Scores every issue against your stack.** / Comfort score 4 / 5 | 6 + 3 |
+| 6 Pipeline | 0:27–0:38 | **One focused pipeline.** then **Best matches first.** | 3 + 3 |
+| 7 Call to action | 0:38–0:45 | **Keep your opportunity radar on.** / LeadSense / github.com/ashu-s1ngh/LeadSense | 5 + 1 + address |
+
+Total: about 50 words in 45 seconds, a little over one word per second. A narrated video runs at about 2.5 words per second; text on screen must be much slower, because the viewer is also watching the picture.
+
+**Rules for the words.**
+- Each line is a full sentence of seven words or fewer.
+- One line on screen at a time. **Reading rule:** counted from the frame its last word has landed until it starts to leave, a line stays for 2 frames per character (15 characters per second, slower than the 17 to 20 used for film subtitles) and never less than 45 frames (1.5 seconds). The storyboard tables in section 9 are timed to this rule.
+- The text never says what the picture already shows, and never says a thing the picture does not back up in the same moment.
+- Text inside the interface (button labels, column heads, issue titles) is product text, not script. It is copied from the real dashboard.
+
+**Reading-time table.** Local frames. "Readable from" is the frame the line's last word has landed; "until" is the frame it starts to leave. `npm run check` recomputes every row and compares it with the storyboard.
+
+| Beat | Line | Characters | Readable from | Until | Frames | Needed |
+|---|---|---|---|---|---|---|
+| 1 | Your next gig is already on GitHub. | 35 | 34 | 106 | 72 | 70 |
+| 2 | It's buried. | 12 | 23 | 68 | 45 | 45 |
+| 2 | Finding it is unpaid work. | 26 | 90 | 142 | 52 | 52 |
+| 3 | LeadSense | 9 | 36 | 105 | 69 | 45 |
+| 3 | Keep your opportunity radar on. | 31 | 43 | 105 | 62 | 62 |
+| 4 | Checks GitHub every hour. | 25 | 30 | 110 | 80 | 50 |
+| 4 | Skips what you've already seen. | 31 | 124 | 186 | 62 | 62 |
+| 5 | Scores every issue against your stack. | 38 | 22 | 222 | 200 | 76 |
+| 6 | One focused pipeline. | 21 | 34 | 222 | 188 | 45 |
+| 6 | Best matches first. | 19 | 236 | 310 | 74 | 45 |
+| 7 | Keep your opportunity radar on. | 31 | 18 | 80 | 62 | 62 |
+| 7 | github.com/ashu-s1ngh/LeadSense | 31 | 135 | 210 | 75 | 62 |
+
+**Alternatives kept in the drawer** (use only if the owner prefers them at G1):
+- Hook: "Somewhere on GitHub, an issue fits you exactly."
+- Problem: "You'd need hours to find it."
+- Pipeline: "Your best leads, in one place."
+
+---
+
+## 6. Claims register
+
+Every statement the video makes, where it comes from, and whether it is true of the product today.
+
+| # | Claim (beat) | Source | True today? |
+|---|---|---|---|
+| C1 | Opportunities are open issues on GitHub (1, 2) | `../README.md`; `app/services/github.py` searches `state:open type:issue` | Yes |
+| C2 | Checks GitHub every hour (4) | `SYNC_INTERVAL_MINUTES` default 60, `../README.md` | Yes (default setting) |
+| C3 | Skips what you've already seen (4) | README "Duplicate Prevention": URLs are checked against the database | Yes |
+| C4 | Scores every issue against your stack (5) | README "Intelligent Scoring Engine"; `app/services/scorer.py` skill table | **Partly.** See below. |
+| C5 | Comfort score is 0 to 5; `python` 5, `fastapi` 4, `sqlalchemy` 4 gives 4 (5) | Skill levels are the real values in `scorer.py`; the average rule is owner decision D1 | **Not yet.** Today the score is a sum (this stack gives 13). Checklist item B5. |
+| C6 | One dashboard with totals, high matches, average score, a table, a score filter and a "Force sync now" button (6) | `../frontend/index.html` | Yes. The "Score 4+" filter exists. The label under the average reads "/ 10" today (B5). |
+| C7 | Tagline "Keep your opportunity radar on." (3, 7) | Dashboard, dark block | Yes |
+| C8 | Address `github.com/ashu-s1ngh/LeadSense` (7) | README clone address | To confirm (decision O5) |
+
+**About C4 and C5.** The video shows the scoring as designed and decided (D1), not as the code behaves today: the score is still a sum, and the tech stack of a synced issue is not really detected yet (checklist items B5 and Q6 in `../TODO_CHECKLIST.md`). The plan is to build the video now and not publish it before B5 is fixed. This is decision O8.
+
+**Numbers inside the dashboard** (totals, averages, issue titles) are sample data in a product demo, not claims about results. They are kept small and plausible. No real repository, user name or avatar is shown unless the owner chooses real data (decision O4).
+
+---
+
+## 7. Art direction
+
+### 7.1 Principles
+
+1. **The product's own look.** Everything comes from the dashboard: ink sidebar, white panel, pastel cards, big radii, soft grey shadows.
+2. **Flat and quiet.** Solid colours. No glow, neon, gradient blobs, glass panels or coloured shadows.
+3. **Two worlds.** *Ink* scenes (dark, `#17191c`) are the outside world and the brand moments: beats 1, 2, 3, 7. *Canvas* scenes (light, `#eaf3fa`) are inside the product: beats 4, 5, 6. Entering the product is a move from dark to light.
+4. **Few, large things.** One focal object per moment, large enough to read on a phone.
+5. **The line is the only decoration.** If a frame feels empty, the answer is a better picture, not an extra label.
+
+### 7.2 Colour
+
+| Token | Value | Use |
+|---|---|---|
+| ink | `#17191c` | dark background; text on light |
+| canvas | `#eaf3fa` | light background |
+| panel | `#ffffff` | cards, dashboard panel |
+| butter | `#f7f1dc` | logo tile; the line on ink; "Sources" card |
+| mist | `#e5f2fb` | chart card |
+| lavender | `#ebe5f3` | "High matches" card |
+| sage | `#e1f0e5` | "Avg. score" card |
+| chart blue | `#74b2dc` | the line when it is the chart (beat 6) |
+| text on ink, strong | `#ffffff` | headlines |
+| text on ink, soft | `#9aa3ab` | taglines |
+| noise on ink | `#6b7280` | the stream of issue titles; meant to be background |
+| text on light, strong | `#17191c` | captions, titles |
+| text on light, soft | `#475569` | labels. The dashboard's own label grey (`#94a3b8`) has a contrast of only 2.6 on white, too faint for video. |
+| good | `#047857` on `#ecfdf5` | score pill 4 and 5; ticks |
+| middle | `#b45309` on `#fffbeb` | score pill 2 and 3 |
+| low | `#475569` on `#f1f5f9` | score pill 0 and 1; the rejected duplicate |
+| live dot | `#34d399` | "Live sync" dot |
+
+Rule: at most one accent colour is active per moment. Green appears only when something matches.
+
+**Text contrast.** Every pairing of text and background that the film uses. The rule is 4.5 or more; a row marked decorative is exempt. `npm run check` recalculates each ratio.
+
+| Text | Background | Ratio | Where |
+|---|---|---|---|
+| `#ffffff` | `#17191c` | 17.6 | headlines on ink |
+| `#9aa3ab` | `#17191c` | 6.9 | taglines on ink |
+| `#6b7280` | `#17191c` | 3.6 | the stream of issue titles; decorative |
+| `#17191c` | `#eaf3fa` | 15.7 | captions on canvas |
+| `#475569` | `#eaf3fa` | 6.7 | labels on canvas |
+| `#475569` | `#ffffff` | 7.6 | labels on white cards |
+| `#17191c` | `#f7f1dc` | 15.6 | the pulse on the logo tile |
+| `#047857` | `#ecfdf5` | 5.2 | good score pill |
+| `#b45309` | `#fffbeb` | 4.8 | middle score pill |
+| `#475569` | `#f1f5f9` | 6.9 | low score pill |
+
+### 7.3 Type
+
+| Role | Face | Size at 1920 wide | Notes |
+|---|---|---|---|
+| Headline (beats 1, 2, 7) | Space Grotesk 700 | 150 px, line height 1.05, tracking −0.03em | two lines at most, centred |
+| Wordmark | Space Grotesk 700 | 190 px, tracking −0.04em | as built in beat 3 |
+| Caption (beats 4, 5, 6) | Space Grotesk 700 | 84 px, tracking −0.02em | one line, left-aligned in the caption band |
+| Tagline, address | DM Sans 500 | 64 px | |
+| Interface text | DM Sans 500/600/700, Space Grotesk 700 for numbers | never below 30 px after camera scale | numbers use tabular figures so they do not wobble while counting |
+
+Sentence case everywhere. Full stops stay: they give the dry tone. Copy the dashboard's small upper-case labels only inside the interface.
+
+### 7.4 Layout grid
+
+- Frame 1920×1080. Safe margin: 140 px left and right, 100 px top and bottom. Nothing the viewer must read sits outside it.
+- **Brand layout** (beats 1, 2, 3, 7): one centred column.
+- **Product layout** (beats 4, 5, 6): a *stage* on top (y 100 to 780) where the product acts, and a *caption band* below (y 800 to 980) with one caption line starting at x 140. The picture and the words never compete for the same space.
+- **Reframing.** The action of every beat stays inside the centre 1080×1080 square where possible, so square and vertical versions can be cut by moving the caption band under the stage instead of rebuilding scenes.
+
+### 7.5 Shapes and interface kit
+
+- Radii, scaled from the dashboard: logo tile one third of its size; cards 40 px; pills fully round; dashboard panel 60 px on its left side.
+- Shadows: one soft neutral shadow, `0 16px 40px rgba(68, 92, 109, 0.08)`, on cards over canvas. None on ink.
+- Line: 6 px, round caps and joins, butter on ink, ink on canvas, chart blue inside the dashboard chart.
+- Issue card: white, 40 px radius; initial badge (rounded square, `#f1f5f9`), title (DM Sans 600), a "GitHub" source tag, tech chips (pills, `#f1f5f9`), score pill.
+- Dashboard: rebuilt part by part from `../frontend/index.html` with the same texts. Simplified for video: fewer rows (six), larger type, no search box, the user name replaced by neutral initials (decision O9).
+- Cursor: a simple ink arrow with a white edge, used only in beat 6.
+- Sample issue titles, invented and ordinary: "Add rate limiting to the upload API", "Fix async session leak in worker", "Paginate the /reports endpoint", "Migrate settings to pydantic v2", "Add retry to the webhook sender", "Cache user lookups in SQLite".
+
+### 7.6 Style frames
+
+Before anything moves, each beat gets one finished still at its most important moment, built in code as a Remotion `<Still>`. The seven stills side by side are the look of the film; the owner approves them at gate G2. They are not thrown away: each one is the static layout that the beat's animation then brings to life.
+
+| Still | Moment |
+|---|---|
+| SF-1 | Hook: headline over the dimmed stream, flat line across |
+| SF-2 | Problem: the wall of issues pulled back, "Finding it is unpaid work." |
+| SF-3 | Reveal: logo lock-up with tagline (exists: `out/logo-reveal-end.png`) |
+| SF-4 | Watch: tile with the clock ring closed, one card taken in, two in flight, caption |
+| SF-5 | Score: issue card, stack panel, three connectors drawn, gauge at 4, caption |
+| SF-6 | Pipeline: dashboard window at the table, caption |
+| SF-7 | Call to action: lock-up, tagline, address |
+
+---
+
+## 8. Motion language
+
+### 8.1 Principles
+
+1. **Motion explains.** Things move in the direction of cause and effect: issues travel *into* LeadSense, the score comes *out of* the comparison. Nothing moves for decoration.
+2. **Hold, move, hold.** An action completes while the frame is still. Then the frame moves. The viewer is never asked to read during travel.
+3. **Open on something already moving.** The first frame of the video and of every beat has motion in it.
+4. **One primary action at a time.** Supporting elements follow with a short delay; they never start together with the main one.
+5. **Fast in, gentle stop.** Entrances start fast and settle slowly. Exits are shorter than entrances.
+6. **Fluid means overlapping.** The next action starts four to six frames before the previous one ends. No dead frame between two actions, and no frame where everything is frozen except the last 15 frames of the video.
+7. **Continuity over cuts.** At every change of beat, one object stays on screen and carries the eye (section 10).
+
+### 8.2 Timing tokens (frames at 30 fps)
+
+| Token | Frames | Use |
+|---|---|---|
+| micro | 6–8 | taps, ticks, colour flips, small pops |
+| enter | 12–18 | an element arriving |
+| exit | 8–10 | an element leaving |
+| travel | 18–24 | camera moves, an object crossing the stage |
+| stagger | 2–4 between siblings, 12 in total at most | rows, chips, words |
+| reading hold | 2 per character, 45 at least | time a headline or caption is fully readable (reading rule, section 5) |
+| beat | 15 | one beat at 120 BPM; every cut between beats lands on a multiple of 15 |
+
+### 8.3 Easing tokens
+
+| Token | Curve | Use |
+|---|---|---|
+| enter | `Easing.bezier(0.16, 1, 0.3, 1)` | default for anything arriving |
+| exit | `Easing.bezier(0.7, 0, 0.84, 0)` | anything leaving |
+| move | `Easing.bezier(0.65, 0, 0.35, 1)` | camera and objects travelling between two rests; line drawing |
+| overshoot | `Easing.bezier(0.34, 1.56, 0.64, 1)` | one playful pop per beat at most (logo tile, score pill) |
+| settle | `Easing.spring({damping: 200})` | pushes with no bounce |
+| linear | none | only for constant drift and for the clock ring |
+
+Scale animations use `output: 'perceptual-scale'`.
+
+### 8.4 How things move
+
+- **Headlines** rise word by word: each word moves up 40 px and fades in over 10 frames, 3 frames apart. They leave together, upward, in 8 frames.
+- **Captions** slide in from the left by 60 px with a fade, 14 frames. A caption swap is one move: the old line leaves upward while the new one arrives from below, overlapping by 6 frames.
+- **Cards** arrive along a slight arc, never a straight line, and rotate 2 to 4 degrees on the way.
+- **Numbers** count in whole steps with tabular figures; the last step lands with a micro pop.
+- **The line** is always drawn, never faded in: it grows from one end.
+- **Camera** (beat 6 only): one wrapper moves and scales the whole dashboard; focal point and zoom share one list of keyframes; two equal keyframes in a row make a hold.
+- **Drift.** During holds the focal group grows by 2 to 5% so the frame stays alive.
+- **Motion blur** is tried on camera travels in the polish pass and kept only if text stays clean on a paused frame.
+
+### 8.5 Technical rules
+
+- Every value comes from `useCurrentFrame()` through `interpolate()`. No CSS transitions or keyframes: the renderer does not follow the browser clock.
+- Times are written as seconds times `fps` in code, so the frame rate can change.
+- Elements that the owner may want to adjust in Remotion Studio are `Interactive` elements with literal inline styles (see `.agents/skills/remotion-interactivity/SKILL.md`).
+- Nothing flashes more than three times per second.
+
+---
+
+## 9. Storyboard
+
+Seven beats, 1350 frames. All lengths are multiples of 15 frames (one beat at 120 BPM), so cuts can sit on the music.
+
+| # | Beat | Time | Absolute frames | Length | World | The viewer's question |
+|---|---|---|---|---|---|---|
+| 1 | Hook | 0:00–0:04 | 0–119 | 120 | ink | Is this about me? |
+| 2 | Problem | 0:04–0:09 | 120–269 | 150 | ink | Do they understand my problem? |
+| 3 | Reveal | 0:09–0:12.5 | 270–374 | 105 | ink | What is it? |
+| 4 | Watch | 0:12.5–0:19 | 375–569 | 195 | canvas | What does it do first? |
+| 5 | Score | 0:19–0:27 | 570–809 | 240 | canvas | How does it know what fits me? |
+| 6 | Pipeline | 0:27–0:38 | 810–1139 | 330 | canvas | What do I get? |
+| 7 | Call to action | 0:38–0:45 | 1140–1349 | 210 | ink | Where do I get it? |
+
+Below, frame numbers are local to the beat.
+
+### Beat 1: Hook (120 frames)
+
+**Purpose.** Stop the scroll with a statement about the viewer, not about us.
+
+**Picture.** Ink. Five rows of issue titles in noise grey stream sideways at different speeds, like a feed that never ends. A thin butter line crosses the middle of the frame. The headline sits over it.
+
+| Frames | Action |
+|---|---|
+| 0 | Rows are already streaming. The line is already being drawn from the left. |
+| 0–18 | The line reaches the right edge. |
+| 6–34 | Rows dim to 30%. Headline rises word by word on two lines: "Your next gig is" / "already on GitHub." |
+| 34–106 | Hold (72 frames; the line needs 70). The rows keep moving. At 70 one title passing under the line turns butter for half a second and the line gives a tiny twitch: the first hint of a signal. |
+| 106–114 | Headline leaves upward. |
+| 112–120 | Rows return to full strength and the frame starts to pull back (continues into beat 2). |
+
+**Text.** Your next gig is already on GitHub.
+**Sound.** Music starts on frame 0 with a sparse pulse. A soft tick on the twitch.
+**Build notes.** Rows are generated from one list of titles; speeds 2 to 5 px per frame; row height 96 px; type DM Sans 500, 44 px.
+
+### Beat 2: Problem (150 frames)
+
+**Purpose.** Make the cost felt: there is far too much to read.
+
+**Picture.** The same world, seen from further away. The five rows turn out to be a wall of twenty. The line is still flat.
+
+| Frames | Action |
+|---|---|
+| 0–24 | Pull back: the world scales from 1 to 0.42 around the centre. More rows come into view above and below. |
+| 10–23 | "It's buried." rises, centred, over a flat ink band that keeps it readable. |
+| 23–68 | Hold (45 frames; needs 45). Rows speed up by half. |
+| 68–90 | Swap: the old line leaves (68–76) while "Finding it is unpaid work." rises (68–90). |
+| 90–142 | Hold (52 frames; needs 52). The line stays flat and dims to 50%: nothing found. |
+| 134–150 | The rows slow down, fade and sink, top rows first. The headline leaves last (142–150). The line returns to full strength and shortens toward the centre. |
+
+**Text.** It's buried. / Finding it is unpaid work.
+**Sound.** The pulse thickens; a low swell under the pull back; the swell cuts off at 134, leaving a short silence.
+**Build notes.** One world component shared with beat 1; the pull back is a scale on the world wrapper.
+
+### Beat 3: Reveal (105 frames)
+
+**Purpose.** Name the product at the moment of relief. Short: the research is clear that long logo animations lose people.
+
+**Picture.** Ink, empty. The line becomes the pulse; the tile grows around it; the name slides out.
+
+| Frames | Action |
+|---|---|
+| 0–10 | The short flat line spikes into the pulse shape of the logo. |
+| 4–20 | The butter tile grows behind the pulse with a small overshoot and a turn; the pulse changes from butter to ink as the tile passes under it. Faint radar rings begin to spread from the centre. |
+| 16–30 | A ping ring leaves the tile. It stays inside the gap between tile and wordmark. |
+| 18–36 | The wordmark "LeadSense" slides out of the tile; the lock-up re-centres. The letters are visible from the first frame of the slide. |
+| 30–43 | The tagline rises. |
+| 43–105 | Hold with 3% drift (62 frames; the tagline needs 62). |
+
+**Text.** LeadSense / Keep your opportunity radar on.
+**Sound.** The first full chord of the track lands on frame 4. A soft sonar ping on the ring.
+**Build notes.** First pass exists as `src/scenes/LogoReveal.tsx` (120 frames, the pulse is drawn inside the tile). To revise: shorten to 105 frames with the timings above and start from the flat line (the first pass opens on three empty frames and has a lull from frame 12 to 30).
+
+### Beat 4: Watch (195 frames)
+
+**Purpose.** First product fact: it checks for you, every hour, and never shows the same thing twice.
+
+**Picture.** Canvas. Product layout. On the stage: the logo tile with a ring around it; issue cards fly in from the right. Caption below.
+
+| Frames | Action |
+|---|---|
+| 0–8 | Wordmark and tagline leave. |
+| 4–22 | The canvas colour spreads from the tile as a growing circle until it fills the frame. The tile travels to the stage centre and settles at 200 px. |
+| 16–30 | Caption in: "Checks GitHub every hour." |
+| 22–62 | The line draws a ring around the tile, filling like a clock. A small counter beside it runs from 0 to 60 min. |
+| 62–70 | The ring closes; a ping leaves the tile. |
+| 66–110 | Four issue cards arc in from the right, 8 frames apart, shrink and disappear into the tile (at 86, 94, 102, 110). The tile gives a little with each one. A counter under the tile steps up to "4 new". |
+| 106–130 | A fifth card arrives: the same title as the first. It stops short of the tile, shakes its head twice, turns grey with a strike through its title, and drops away. Caption swaps (110–124) to "Skips what you've already seen." |
+| 124–180 | Hold. |
+| 180–195 | The tile gives one card back, enlarged, to the stage centre; the tile, ring and counter shrink away behind it. The caption stays until 186 (62 frames; needs 62), then leaves. |
+
+**Text.** Checks GitHub every hour. / Skips what you've already seen.
+**Sound.** Clock ticks rising in pitch on the ring; a soft pop for each card taken in; a dull "no" for the duplicate.
+**Build notes.** Card titles from the sample list in 7.5. The first and fifth card must be visibly identical.
+
+### Beat 5: Score (240 frames)
+
+**Purpose.** The main feature: how LeadSense knows an issue fits.
+
+**Picture.** Canvas. Product layout. Left on the stage: one large issue card. Right: a panel "Your stack" with skill levels. Between them the line makes the comparison; a gauge shows the result.
+
+| Frames | Action |
+|---|---|
+| 0–12 | The card settles on the left half of the stage. Title: "Add rate limiting to the upload API". |
+| 8–22 | Caption in: "Scores every issue against your stack." |
+| 14–44 | Three tech chips pop onto the card, 8 frames apart: `python`, `fastapi`, `sqlalchemy`. |
+| 40–60 | The panel "Your stack" slides in from the right: python 5, fastapi 4, sqlalchemy 4, django 3, docker 1, each level shown as five dots. |
+| 64–136 | Three matches, 24 frames each: the line draws from a chip to its row; the row lights up; its level number pops and flies to the gauge. |
+| 136–170 | The gauge, an arc from 0 to 5 under the card's corner, sweeps to 4. The big number counts 0, 1, 2, 3, 4. The score pill turns green with a small overshoot. Label: "Comfort score", "4 / 5". |
+| 170–222 | Hold. |
+| 222–240 | The panel leaves to the right, the connectors retract, the gauge folds into the card's score pill, and the card flattens into the shape of a table row. |
+
+**Text.** Scores every issue against your stack. / Comfort score 4 / 5 (interface text)
+**Sound.** Three rising notes for the three matches, in key with the track; a warm confirm tone when the 4 lands.
+**Build notes.** Levels are the real values from `app/services/scorer.py`. (5 + 4 + 4) / 3 = 4.3, shown as 4: the rule from owner decision D1.
+
+### Beat 6: Pipeline (330 frames)
+
+**Purpose.** The pay-off: the real dashboard, with the best matches on top.
+
+**Picture.** Canvas. Product layout. On the stage: the dashboard inside a rounded window; a camera moves inside the window between four stops. Caption below.
+
+| Frames | Action |
+|---|---|
+| 0–24 | Pull back from the row: it is the first row of "Latest opportunities". The dashboard window forms around it. |
+| 12–48 | Five more rows slide in beneath, 4 frames apart, each with its chips and score pill. **Stop A: the table.** |
+| 20–34 | Caption in: "One focused pipeline." |
+| 48–96 | Hold. |
+| 96–118 | The camera travels up. **Stop B: the stat cards.** |
+| 110–170 | "Total opportunities" counts to 24, "High matches" to 9, "Avg. score" to 3.1; "Sources" shows 1 and "Top stack" shows python. In the mist card the line draws the pipeline chart from left to right, in chart blue. The green "Live sync" dot blinks once. |
+| 170–196 | Hold. |
+| 196–216 | The camera travels down to the table head. **Stop C: the filter.** The cursor arrives. |
+| 216–234 | The cursor clicks the score filter: "All scores" becomes "Score 4+". Rows below 4 fade and close up; the rest slide up. Caption swaps (222–236) to "Best matches first." |
+| 234–280 | Hold. |
+| 280–300 | The camera travels to the dark block at the bottom. **Stop D: "Force sync now".** |
+| 300–310 | The cursor presses the button. Label: "Syncing GitHub…"; its icon turns. |
+| 310–330 | The dark block grows until it fills the frame; window and caption fade under it. Its sentence, "Keep your opportunity radar on.", grows toward headline size. |
+
+**Text.** One focused pipeline. / Best matches first.
+**Sound.** Quiet interface sounds: rows as soft ticks, a click on the filter, a click on the button. The music opens up at stop B.
+**Build notes.** The largest beat: built in four parts (stops A to D). Sample numbers are consistent with each other: 24 leads, 9 of them 4 or higher.
+
+### Beat 7: Call to action (210 frames)
+
+**Purpose.** One action. Leave a clean last frame.
+
+**Picture.** Ink. The tagline as a headline, then the lock-up and the address.
+
+| Frames | Action |
+|---|---|
+| 0–18 | "Keep your opportunity radar on." settles in the centre as a two-line headline. Radar rings spread from the centre, as in beat 3. |
+| 18–80 | Hold (62 frames; needs 62). |
+| 80–98 | The headline shrinks to tagline size and moves down. The lock-up (tile and wordmark) springs in above it. |
+| 104–135 | The address types in below, one character per frame, with a blinking bar: `github.com/ashu-s1ngh/LeadSense`. |
+| 135–195 | Hold with drift. At 150 the pulse in the tile redraws once: a heartbeat. |
+| 195–210 | Fully still. Frame 200 is the poster frame. |
+
+**Text.** Keep your opportunity radar on. / LeadSense / github.com/ashu-s1ngh/LeadSense
+**Sound.** The track resolves on frame 80; a last soft ping on the heartbeat; one second of tail.
+**Build notes.** The lock-up is the same component as in beat 3.
+
+---
+
+## 10. Hand-offs between beats
+
+No beat begins on an empty frame. At each change one object survives and the eye follows it. The last frame of a beat and the first frame of the next must match in position, size and colour of that object.
+
+| From → to | What survives | How |
+|---|---|---|
+| 1 → 2 | the whole stream and the line | no cut: the same world pulls back |
+| 2 → 3 | the line | the wall sinks away; the line shortens to 600 px at the centre, then spikes |
+| 3 → 4 | the logo tile | the canvas colour spreads from the tile; the tile moves to the stage |
+| 4 → 5 | one issue card | the tile gives the card back; it grows to become the card being scored |
+| 5 → 6 | the same card | it flattens into the first row of the dashboard table; the camera pulls back |
+| 6 → 7 | the dark block and its sentence | the block fills the frame; its sentence becomes the headline |
+
+In code each beat is still its own scene. The hand-off is achieved by agreeing the matching frame, not by sharing state. The agreed positions go into `src/timeline.ts` when the beats are built.
+
+---
+
+## 11. Sound
+
+**Rule one: the video is complete without sound.** Sound is added last and may be left out (decision O3).
+
+### Music brief
+
+- Tempo 120 BPM, so one beat is 15 frames and every cut in section 9 falls on a beat. If the chosen track has another tempo, the beat lengths are re-timed to it at the animatic (gate G3), not after.
+- Mood: focused, warm, a little electronic. Soft synth pulse, light percussion, no vocals, no big drops. Think "calm tool", not "trailer".
+- Shape over 45 seconds: sparse pulse (beats 1 and 2), a short gap before the reveal, first full chord on the logo, steady groove through the product beats, opening up at the stat cards, resolving on the end card with a one-second tail.
+- Licence: a track the owner supplies, or a track under a licence that allows this use (public posts, a public repository); the licence text and source address are saved next to the file in `public/audio/`.
+
+### Sound effects cue list
+
+| Beat | Local frame | Sound |
+|---|---|---|
+| 1 | 70 | soft tick (the twitch) |
+| 2 | 0–24 | low swell under the pull back |
+| 2 | 134 | swell cut, short silence |
+| 3 | 4 | chord (music) and a soft rise |
+| 3 | 16 | sonar ping |
+| 4 | 22–62 | clock ticks, rising |
+| 4 | 86, 94, 102, 110 | four soft pops |
+| 4 | 118 | dull "no" |
+| 5 | 74, 98, 122 | three rising notes |
+| 5 | 166 | warm confirm |
+| 6 | 12–48 | row ticks |
+| 6 | 216 | click |
+| 6 | 300 | click |
+| 7 | 150 | soft ping |
+
+### Mix
+
+- Effects sit well under the music; nothing startles.
+- Target loudness about −14 LUFS integrated, true peak no higher than −1 dB, checked with `npx remotion ffmpeg` (loudnorm filter in measuring mode).
+- Fade in over 6 frames, fade out over 30.
+- Checked on phone speakers and headphones (the owner listens; the agent can only measure).
+
+---
+
+## 12. Deliverables
+
+| # | Deliverable | Format | Built from | Status |
+|---|---|---|---|---|
+| D1 | Master film | 1920×1080, 30 fps, 45 s, H.264 MP4, with and without sound | all beats | planned |
+| D2 | Poster frame | PNG 1920×1080 | beat 7, frame 200 | planned |
+| D3 | Social card | PNG 1200×630 | end card, re-laid | planned |
+| D4 | Silent loop | MP4 and GIF, about 8 s, 1280 wide, no caption | beat 6, stops A to C, returning to A | planned |
+| D5 | Bumper | 6 s, 16:9 | beat 3 plus the address | planned (beat 3 first pass exists) |
+| D6 | Cut-down | 15 s, 16:9 | beat 1 (90 frames), beat 5 (210), beat 7 (150) | optional (O6) |
+| D7 | Square | 1080×1080, 15 s or 45 s | reframed with the caption band under the stage | optional (O6) |
+| D8 | Vertical | 1080×1920, 15 s | reframed | optional (O6) |
+| D9 | Text description | Markdown, 5 lines | this plan | planned |
+
+File names: `leadsense-<deliverable>-<ratio>-v<major>.<minor>.mp4`, for example `leadsense-master-16x9-v1.0.mp4`. Review cuts are `v0.1`, `v0.2`. Files are written to `out/` (git-ignored); where the finals live is decision O7.
+
+Master render settings: PNG frames (cleaner flat colour and text than JPEG), H.264, CRF 16, `yuv420p`; audio AAC, 48 kHz.
+
+---
+
+## 13. Lifecycle, phases and gates
+
+Thirteen phases. A gate is a decision by the owner; work after a gate assumes the gate's answer stays fixed.
+
+| Phase | Goal | What happens | Comes out | Gate |
+|---|---|---|---|---|
+| V0 Discovery | Know the product, the audience and the craft | Read the product; research; set up the project and skills | Working project; research notes (section 3) | — |
+| V1 Strategy, concept, script | Decide what the film says | Brief, concept, script, claims register; then a **text animatic**: the script lines alone on the 45 s timeline, so words and pace are judged by watching, not by reading a table | Sections 2, 4, 5, 6; text animatic MP4 | **G1 script lock** |
+| V2 Art direction | Decide what it looks like | Tokens, type, grid, interface kit; one style frame per beat | Section 7; seven stills | **G2 look lock** |
+| V3 Storyboard and animatic | Decide the timing | Stills placed on the 45 s timeline with the script, hard cuts, the chosen track if there is one; one person outside the project watches it muted | `Animatic` MP4 | **G3 timing lock** |
+| V4 Build kit | Make the reusable parts and retire the riskiest technique | Line, headline, caption, camera, cursor, counters; a **hand-off test**: two small scenes that pass one object across a cut | `src/components/`; a proven way to do hand-offs | — |
+| V5 Animation | Make each beat move | Blocking (main moves, right timing), then polish (easing, overlaps, drift) | Seven beats | — |
+| V6 Assembly | Make it one film | Master timeline, hand-offs, pacing pass | Review cut v0.1 | — |
+| V7 Sound | Add the audio layer | Music, effects, mix | Review cut with sound | — |
+| V8 Review | Catch what the maker cannot see | Internal critique; owner round 1; fixes; owner round 2 | Notes, fixes, v0.2 | **G4 picture lock** |
+| V9 Quality checks | Prove it is clean | Frame check, legibility, claims, technical, mute and small-size tests | Check report | — |
+| V10 Delivery | Hand over | Master, poster, loop, bumper, optional cut-downs, description | Files in section 12 | **G5 final sign-off** |
+| V11 Publish and measure | Put it to work | README embed, post drafts, baseline and follow-up numbers | Published film, numbers | — |
+| V12 Archive and maintain | Keep it true | Version tag, render record, update rule when the product changes | Notes in this file | — |
+
+**Gate criteria.** A gate is passed when every line is true.
+
+| Gate | Passed when |
+|---|---|
+| G1 script lock | The owner has watched the text animatic on mute. Words, order and length are approved. O1, O2, O5 and O10 are answered. `npm run check` passes. |
+| G2 look lock | The seven style frames are approved on one contact sheet. O4 and O9 are answered. Contrast and safe margins pass. |
+| G3 timing lock | The animatic is approved. Every line meets the reading rule. One person outside the project can say what LeadSense does after watching it muted. O3 is answered, because the track's tempo sets the length of every beat. |
+| G4 picture lock | Review cut v0.2 is approved with no "must" note open. `npm run check:frames -- LeadSensePromo --strict` reports nothing. |
+| G5 final sign-off | Every deliverable agreed in section 12 exists and passes the technical check. O6 and O7 are answered. |
+
+**Roles.** The owner: client and approver at every gate; supplies music if wanted; publishes. The agent: creative director, writer, designer, animator, editor, sound editor, and checker.
+
+**Cost of change.** A word changed at G1 costs a minute. The same word changed after V5 can cost a rebuilt beat. That is why the gates are in this order.
+
+**Effort.** Work is counted in requests, one `TODO.md` item each: 75 items in total, of which V2 and V5 are the bulk. The phase table at the top of `TODO.md` shows where the work stands.
+
+---
+
+## 14. Technical pipeline
+
+**Project layout (target).**
+
+| Path | Job |
+|---|---|
+| `src/Root.tsx` | registers every composition and still |
+| `src/LeadSensePromo.tsx` | the master timeline |
+| `src/timeline.ts` | beat lengths and hand-off positions, one source for master, animatic and cut-downs |
+| `src/fonts.ts` | font loading |
+| `src/design/tokens.ts` | colours, sizes and easings for generated parts (loops, counters). Hand-editable elements keep literal inline values, as the Remotion skills ask. |
+| `src/components/` | the build kit: `SignalLine`, `Headline`, `Caption`, `IssueCard`, `TechChip`, `ScorePill`, `Lockup`, `Camera`, `Cursor` |
+| `src/components/dashboard/` | the rebuilt dashboard, part by part |
+| `src/scenes/` | one file per beat: `Hook`, `Problem`, `Reveal`, `Watch`, `Score`, `Pipeline`, `CallToAction` |
+| `src/stills/` | style frames |
+| `src/qa/` | review tools that are not part of the film (the contact sheet) |
+| `scripts/` | `check-plan.mjs` and `check-frames.mjs` (section 22) |
+| `public/audio/` | music and effects, each with its licence note |
+
+**Composition names.** `LeadSensePromo` (master); folder `Scenes`: one per beat; folder `StyleFrames`: `SF-1` to `SF-7`; `Animatic`; folder `Cuts`: `Bumper-6s`, `Loop-Dashboard`, `Cutdown-15s`, `Square-1x1`, `Vertical-9x16`.
+
+**Commands** (from this folder; they keep caches inside the repository):
+
+```bash
+export TMPDIR="$PWD/../.venv/tmp" npm_config_cache="$PWD/../.venv/tmp/npm-cache" npm_config_update_notifier=false HOME="$PWD/../.venv/tmp/home"
+npm run lint                                                        # eslint + TypeScript
+npx remotion render <Id> out/frames --frames=<list> --image-format=png --is-production=false   # check frames
+npx remotion still <Id> out/<name>.png --frame=<n> --is-production=false                        # one still
+npx remotion render LeadSensePromo out/<file>.mp4 --is-production=false                         # a cut
+```
+
+**Checks after every code change.** `npm run check`; the frame review in section 22; the repository's Python suite (`.venv/bin/python -m pytest` from the root) still passes.
+
+**Rules.** New packages only through `npx remotion add`. Skills are reference text; no script from a downloaded skill is run. Remotion is free for individuals and teams of up to three; a larger company needs a licence.
+
+---
+
+## 15. Reviews and changes
+
+**Review cuts.** v0.1 after assembly (picture only), v0.2 after round 1 fixes and sound. Each cut comes with the MP4 and a strip of frames, one per second.
+
+**How to give notes.** One list per round. Each note has a time ("0:21"), says what is wrong for a viewer ("I can't read the chips before the lines start") rather than how to fix it, and is marked *must* (accuracy, legibility) or *like* (taste).
+
+**What can change when.**
+
+| After gate | Still cheap to change | Now expensive |
+|---|---|---|
+| G1 script lock | look, timing, order inside a beat | words, number of beats, the concept |
+| G2 look lock | timing, easing, details of motion | colours, type, layout grid |
+| G3 timing lock | easing, overlaps, polish, sound | beat lengths, order of actions |
+| G4 picture lock | sound mix, export settings | anything visible |
+
+A change that crosses a passed gate is written into `TODO.md` as its own item with the reason, and the plan is updated first.
+
+---
+
+## 16. Quality checks
+
+Used at the internal critique (V8) and at final checks (V9).
+
+**Story**
+- A stranger can state what LeadSense does after one muted viewing.
+- Each beat answers its viewer question (table in section 9).
+- No more than three product points; one call to action.
+
+**Legibility**
+- Every script line meets the reading rule in section 5: 2 frames per character, at least 45 frames.
+- Nothing to read lies outside the safe margins or is in motion while it must be read.
+- Text contrast at least 4.5:1 (3:1 for type of 84 px and larger); values in section 7.2.
+- Frames scaled to 25% (phone in a feed) still read: headline, caption, score.
+
+**Motion**
+- No frame is frozen except the last 15. No dead frames between actions.
+- At each stop of the camera the subject is whole and centred; nothing important is cut off during travel.
+- Hand-off frames match (section 10).
+- Numbers never count backwards; nothing flashes faster than three times per second.
+
+**Brand and truth**
+- Colours, fonts and logo match section 7; no glow, gradients or glass.
+- Every statement is in the claims register and marked true, or covered by decision O8.
+- No real names, avatars or repositories unless decision O4 says so; no secrets or tokens on screen.
+
+**Technical**
+- 1920×1080, 30 fps, 1350 frames, H.264, `yuv420p` (checked with `npx remotion ffprobe`).
+- If there is sound: about −14 LUFS, peak at most −1 dB, no clicks at cuts.
+- `npm run check` passes (lint, formatting, plan and todo consistency); the Python suite passes.
+- `npm run check:frames -- LeadSensePromo --strict` reports no empty frames and no frozen stretches.
+
+---
+
+## 17. Owner decisions
+
+Work continues on the default until the owner says otherwise. A different answer later becomes revision items.
+
+| # | Decision | Default | Needed by |
+|---|---|---|---|
+| O1 | Length and shape: 45 s master, seven beats | 45 s | G1 |
+| O2 | Concept "Signal in the noise" and the script in section 5, word for word | as written | G1 |
+| O3 | Sound: none, a track you supply, or a licence-free track chosen for you. Needed early because the track's tempo sets the beat lengths. | no sound; the 120 BPM grid stays | G3 |
+| O4 | Data in the dashboard: invented sample issues, or rows from a real sync (public data, shows real repository and user names) | invented | G2 |
+| O5 | Address on the end card | `github.com/ashu-s1ngh/LeadSense` | G1 |
+| O6 | Extra versions: 15 s cut-down, square, vertical | none; master, poster, loop and bumper only | V10 |
+| O7 | Where the final files live: git-ignored `out/`, committed to the repository, or attached to a release | `out/` | V10 |
+| O8 | The score shown (0 to 5, from the stack) is the decided design, not today's code (B5, Q6). Publish only after B5 is fixed? | build now, publish after B5 | V11 |
+| O9 | The dashboard shows the name "Aashu M." Keep it, or neutral initials? | neutral initials | G2 |
+| O10 | Version control: the whole of `saas-video/` is untracked today. Commit it, and commit again at each gate? | nothing is committed until you say so | G1 |
+
+---
+
+## 18. Risks
+
+| Risk | Effect | Answer |
+|---|---|---|
+| The video promises scoring that the code does not do yet (B5, Q6) | A viewer installs it and sees different scores | Decision O8; claims register kept current |
+| Scope grows (more features, more versions) | Never finished | Three product points; optional deliverables stay optional; one item per request |
+| Late script changes | Rebuilt beats | Gate G1; change table in section 15 |
+| The dashboard changes after the video is made | Video and product disagree | Dashboard parts live in one folder; maintenance rule in section 20 |
+| Beat 6 is too big for one step | Half-finished scene | Already split into four parts and three static parts |
+| Measured text widths (the wordmark clip is a fixed 984 px) | Wrong if type size changes | Noted in code; re-measure when the wordmark changes |
+| Music licence unclear | Take-down or legal exposure | Licence saved with the file; no track without one |
+| Tools from the internet | Supply-chain risk | Official Remotion skills only; third-party skill kept as text; packages only through `npx remotion add` |
+| The agent judges motion from still frames | Rhythm faults missed (two were, in the first clip) | Contact sheet and frame check on every animation item (section 22); the owner watches the cuts |
+| All video work is untracked in git | One wrong delete loses it; no history to go back to | Decision O10 |
+| Fonts are fetched from Google at render time | A render fails or changes when offline or when the font is updated | Todo V2.14: keep the font files in the project |
+| Hand-offs between separately built scenes do not line up | Visible jumps at every cut, found only at assembly | Hand-off test in V4, before any beat is animated; the frame check lists the biggest jumps |
+| The bundled ffmpeg has few filters (no tiling, no freeze detection) | Standard review tricks do not work | Own tools: `ContactSheet` composition and `scripts/check-frames.mjs` |
+| Render time grows with the dashboard beat | Slow checks, fewer of them | Render time of each review cut is recorded in the todo log; frame checks run at quarter size |
+| Remotion licence terms | Fee for larger companies | Free for individuals and teams up to three; re-check if that changes |
+
+---
+
+## 19. Publishing and measuring
+
+**Where.**
+- README: the silent loop (D4) or the master near the top, with the text description (D9) beside it for people who cannot watch.
+- Posts on X, LinkedIn and Reddit: the master uploaded directly (not a link), with the first line of the post repeating the hook. Drafts are written in V11; posting is the owner's act.
+- Later: Product Hunt or a landing page, with the bumper and the 15 s cut-down if made.
+
+**What to record.**
+- Before posting: repository visitors and stars for the previous two weeks.
+- Two weeks after: the same numbers; views and, where shown, the share of viewers who reached the end.
+- Three people outside the project watch it on mute and say what the product does, in their own words.
+
+---
+
+## 20. After delivery
+
+- **Record.** The version, date, Remotion version and exact render command of every delivered file are added to the log in `TODO.md`.
+- **Keep it true.** When the dashboard changes, or when B5 changes how the score is shown, beats 5 and 6 are checked against the product and updated; the version number goes up.
+- **Reuse.** The build kit and the dashboard parts can make feature clips later: one new beat between 5 and 6, or a short clip from the kit alone.
+
+---
+
+## 21. Sources
+
+Read 2026-11-27.
+
+- Studio Huncho, "What Makes a Good SaaS Launch Video?": https://studiohuncho.com/blog/what-makes-a-good-saas-launch-film (structure, length, real UI, script first, mute, cut-downs, mistakes)
+- ngram, "Product Launch Video: The Complete Playbook for 2026": https://www.ngram.com/blog/product-launch-video-complete-playbook-2026 (hook in five seconds, one call to action, words per second, formats per channel)
+- LocalEyes, "Complete Animation Video Production Process": https://localeyesit.com/blog/animation-production-process/ (pipeline stages, approval gates, animatic, review notes)
+- r/MotionDesign, breakdown of 720 launch films (ShipScenes): https://www.reddit.com/r/MotionDesign/comments/1x99a1v/tech_saas_product_launch_videos_broke_them_down/ (four-beat rhythm, sound cues, loudness)
+- Remotion, "Make videos with coding agents" and the Remotion Agent Skills: https://www.remotion.dev/docs/agents , https://github.com/remotion-dev/skills (how the video is built)
+- Liam Johnston, Remotion Motion Graphics Skills, `cinematic-camera`: https://github.com/Liamrjohnston/remotion-motion-graphics-skill (one world and a camera; hold, move, hold; no glow; real UI)
+- The product itself: `../README.md`, `../frontend/index.html`, `../app/services/scorer.py`
+
+---
+
+## 22. Working method
+
+How every item in `TODO.md` is carried out. Added in v1.2 after two faults reached a delivered clip because the frames that showed them were never looked at.
+
+### The loop for one item
+
+1. **Read** the item, its spec in this plan, and the skill files it touches (`.agents/skills/`).
+2. **Build** only what the item names.
+3. **Check by machine:** `npm run check`.
+4. **Check by eye:** the frame review below.
+5. **Check the rest:** the repository's Python suite (`.venv/bin/python -m pytest` from the root).
+6. **Record:** tick the item with the date; update the progress line, the phase table and the log in `TODO.md`; update the three project documents at the repository root.
+7. **Report** what changed, what was checked, and what could not be checked.
+
+If the item shows the plan to be wrong, stop, fix the plan, run `npm run check`, then continue.
+
+### Commands
+
+| Command | What it does | When |
+|---|---|---|
+| `npm run check` | Lint, TypeScript, Prettier, and `scripts/check-plan.mjs`: beat lengths and total, storyboard tables, reading rule, sound cues, text contrast, owner decisions, todo counts and order | after every change to code, plan or todo list |
+| `npm run sheet` | Renders `out/qa/contact-sheet.png`: 30 frames of the master on one image. `-- --props='{"from":270,"step":4,"columns":6,"rows":5}'` picks the range | every item that changes motion |
+| `npm run check:frames -- <CompositionId>` | Renders every frame at quarter size and reports empty frames, frozen stretches and the five biggest frame-to-frame changes. `--strict` makes findings an error | every item that changes motion; strict at gates G4 and G5 |
+
+### Frame review
+
+For any item that changes what is on screen:
+
+1. Make the contact sheet for the frames the item touches, every second frame for a short action, every fourth for a whole beat. Read it left to right as a film strip: does each cell differ from the last in the way the storyboard says?
+2. Look at full size at: the first frame, the last frame, and the frame before and after every moment where an animation starts or ends.
+3. Read the frame check: no empty frames, no frozen stretch outside the last 15 frames, and no big change that the storyboard does not explain.
+4. Anything that must be read: check it against the reading-time table.
+
+### What "done" means
+
+| Kind of item | Done when |
+|---|---|
+| Document | `npm run check` passes; every number in it can be traced to a source or a calculation |
+| Style frame or static part | Matches section 7 (colour, type, grid); smallest text is 30 px or more; contrast rows cover every pairing used; the still is on the contact sheet of style frames |
+| Animation, blocking | Every row of the beat's storyboard table happens at its frames; first and last frames match the hand-offs in section 10; frame review done |
+| Animation, polish | Easing, overlap and drift follow section 8; frame check reports nothing; reading rule holds in the rendered frames, not only in the table |
+| Sound | Cue frames match section 11; loudness measured; licence note saved beside the file |
+| Deliverable | File name, size, frame rate, length and codec match section 12, checked with `npx remotion ffprobe` |
+
+**Blocking** means the right things move at the right frames with plain easing. **Polish** means the motion feels right. **Locked** means it passed a gate and changes only through section 15.
+
+### Records
+
+- `TODO.md` log: one row per work session, and the render time of every review cut.
+- Decision log in `TODO.md`: each owner decision with its date and answer.
+- This file: the version line at the top says what each version changed.
+

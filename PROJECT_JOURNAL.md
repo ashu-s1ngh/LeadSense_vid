@@ -4,6 +4,192 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
+## 2026-11-27, checkout `leadsense-video`: second check, review tools and a working method
+
+**Asked:** check again, and improve the workflow, the planning or the lifecycle where it can be improved.
+
+**Second check: what was looked at this time**
+- Every frame, not a sample: all 120 frames rendered at quarter size and compared by a script; 30 of them looked at together on one contact sheet.
+- The plan's logic, not only its arithmetic: is each decision due before the work that depends on it; is each risky technique tried before it is relied on; is each claim still true of the code (`app/api/leads.py` checks the URL before saving, `SYNC_INTERVAL_MINUTES` defaults to 60, the dashboard has the "Score 4+" filter).
+
+**Found**
+1. **A lull in the logo scene.** On the contact sheet the tile is finished at frame 12 and nothing else happens until the pulse line starts to show at about frame 30: over half a second of a square sitting still. Single frames never showed it; a strip of frames did at once. Recorded on todo V5.3, which rebuilds this opening.
+2. **Three empty opening frames**, not six as written in the first check. Corrected in the plan, the todo list and the entry below.
+3. **A decision was due too late.** The plan fixes every beat length on a 120 BPM grid and says a track with another tempo must be re-timed at the animatic, yet decision O3 (sound) was due only before the sound phase, after the timing lock. Now due at gate G3.
+4. **The script could be locked without ever being seen in time.** Gate G1 asked the owner to approve words from a table. The first moving check of pace came after about fifteen items of design work. New item V1.4: a text animatic, the lines alone on the 45 s timeline, one small step, watched before G1.
+5. **The riskiest technique was tested last.** Every cut depends on an object matching across two separately built scenes, and the plan first tried that at assembly. New item V4.5: a small hand-off test before any beat is animated, with a fallback written down (build linked beats as one scene).
+6. **All video work is untracked in git** and nothing in the plan said so. New decision O10 and a risk row. Nothing was committed: that is the owner's call.
+7. **Fonts come from Google at every render.** Offline renders fail, and a font update could change the film. New item V2.14: keep the font files in the project.
+8. **Third-party marks were not covered.** The plan now says: the word "GitHub" only, no logo or Octocat, no real names or avatars.
+
+**Built: three review tools (todo V0.4)**
+- `npm run check`: lint, TypeScript, Prettier and `scripts/check-plan.mjs`, which recomputes the plan and the todo list: beat lengths and total, each storyboard table against its beat, the reading rule for all twelve lines, sound cues inside their beats, ten contrast ratios, the owner decisions in both files, todo counts, phase table, next item, dates on ticked items, and the pointer in `TODO_CHECKLIST.md`. 386 checks. These are the checks done by hand in the last two entries.
+- `npm run sheet`: a `ContactSheet` composition that shows 30 frames of the master on one image using `<Freeze>`.
+- `npm run check:frames`: renders every frame at quarter size, reads the PNGs with a small reader written for it, and reports empty frames, frozen stretches and the five biggest frame-to-frame changes (a big change at a cut means a hand-off does not match). `--strict` turns findings into a failure, for gates G4 and G5.
+
+**Changed in the plan (v1.2)**
+- New section 22, working method: the loop for one item, the three commands, a frame review procedure (contact sheet, first and last frame, the frames where animations meet, the frame check), and what "done" means for each kind of item.
+- Gate criteria: one table saying exactly when each of the five gates is passed.
+- Two tables that the check recomputes: reading times and text contrast. The reading-time table also added the wordmark, which had never been checked.
+- `TODO.md`: phase table, decision log, 75 items (8 done).
+
+**Debugging**
+- The bundled ffmpeg has no `tile`, `fps` or `freezedetect` filter, so a contact sheet and freeze detection could not be done the usual way. Both were built inside the project instead.
+- First contact sheet: every cell empty. A `<Still>` lasts one frame, and a scene is cut off at the length of the composition it is shown in, so every frozen frame after 0 was outside it. Registering the sheet as a 120-frame `<Composition>` fixed it.
+
+**Mutation checks (each change made by hand, seen to fail, then undone)**
+- Plan check: wrong beat length, a line on screen too short, a word changed in one place only, an item ticked without the counts, a colour under 4.5, a sound cue outside its beat, a storyboard row past the end of its beat. All seven caught.
+- Frame check: run on the contact sheet itself (120 identical frames) it reports the frozen stretch and fails in strict mode; on the film it reports the three empty frames.
+
+**Trade-offs**
+- The checks parse Markdown tables, so the plan's tables now have a fixed shape. That is the price of having one document that is both readable and verified.
+- The frame check does not fail by default, because the current first pass has known empty frames that a planned item removes. Strict mode is for the gates.
+- No scene code was changed for the lull and the empty frames: V5.3 rebuilds that opening, and patching it twice would be wasted work.
+
+**Checks**
+- `npm run check`: passes. `.venv/bin/python -m pytest`: 55 passed.
+
+**State**
+- Nothing committed. Nothing running.
+
+---
+
+## 2026-11-27, checkout `leadsense-video`: check of the video work for bugs and errors
+
+**Asked:** check and see for any bugs or errors.
+
+**Scope:** the video work of this checkout (`saas-video/` code, render, plan and todo list). The app's own open bugs are already listed in `TODO_CHECKLIST.md` and were not re-audited.
+
+**How it was checked**
+- `npm run lint` (exit code read, not just the output), `npx prettier --check src`, `npx remotion compositions`.
+- Twelve frames of the scene rendered and looked at, including frame 0 and the frames where two animations meet; the scene also rendered as its own composition.
+- The MP4 read with `npx remotion ffprobe`: H.264, 1920×1080, 30 fps, 120 frames, `yuv420p`.
+- The wordmark's right edge measured from the PNG with a small pure-Python reader (no image library is installed): the last letter ends 5 px inside the clip box, so it is not cut.
+- The plan's numbers re-derived by script: beat lengths, each text line's time on screen against the reading rule, sound cue frames against the beat tables, contrast ratios.
+
+**Found and fixed in the code**
+1. **Ping ring visible too early.** `interpolate(frame, [36, 60], [0.55, 0])` with clamping returns 0.55 for every frame before 36, so the ring sat on screen as an empty rounded outline from frame 0 until the tile covered it at about frame 17. Fix: a third keyframe, `[33, 34.5, 54] → [0, 0.55, 0]`. This was in the clip sent earlier.
+2. **Tile moved before the name appeared.** The clip box started opening at 1.5 s, the wordmark's fade at 1.6 s. For three frames the tile slid left next to nothing. Fix: the fade now runs 1.5 to 1.7 s.
+3. **Ping crossed the wordmark.** The ring grew to 1.55×, wider than the gap to the text. Now 1.35× and finished 0.2 s sooner, so it stays in the gap.
+4. **Formatting.** Four source files did not match the project's Prettier settings (lint does not run Prettier). Formatted.
+5. `package.json` still said "My Remotion video".
+
+**Found and fixed in the plan (now v1.1)**
+6. **The reading rule was broken by the plan itself.** It said "1.5 s and 0.4 s per word", and five beats did not meet it (the hook line had 2.0 s, needed 2.8 s). The rule was also vague about when the clock starts. It is now measurable: 2 frames per character from the frame the last word lands, never under 45 frames. Beats 1, 2, 3, 4 and 7 were re-timed inside their existing lengths; all eleven lines pass, checked by script. The total stays 1350 frames.
+7. **Style frame SF-4 described a moment that cannot happen** (ring three-quarters full with cards in flight; cards only fly after the ring closes).
+8. **The "low" score pill colour** was 4.3:1, under the plan's own 4.5:1 rule. Now `#475569` (6.9:1).
+9. Sound cues for beats 3, 4 and 7 moved with the re-timing. Todo items V2.5, V5.3, V5.4 and V5.5 updated.
+
+**Found, not fixed (belongs to a planned item)**
+- The first frames of the logo scene are empty ink (three fully empty, measured later by the frame check; first written here as six). The plan's revision of beat 3 (V5.3) replaces the opening with the line turning into the pulse, so it was noted there instead of patched twice.
+
+**Checked and fine**
+- Lock-up is centred (2.5 px off); wordmark not clipped; the pulse line draws without a stray dot; the stand-alone composition renders the same as the master; no render warnings; pytest collects only `tests/`.
+
+**Checks after the fixes**
+- Lint exit 0, Prettier clean, frames 0, 10, 36, 42, 47, 56 and 119 looked at, MP4 re-rendered (379 kB), `.venv/bin/python -m pytest`: 55 passed.
+
+**Not checked**
+- The video was still judged from frames, not played.
+
+**State**
+- Nothing committed. Nothing running.
+
+---
+
+## 2026-11-27, checkout `leadsense-video`: the whole video planned (production plan and todo list)
+
+**Asked:** plan the whole video as a professional creative director and motion designer would: every phase and the full lifecycle, in a Markdown file; make a todo list and keep it; look online where inspiration is needed. Planning and writing only.
+
+**Research (web, read 2026-11-27)**
+- Studio Huncho on SaaS launch videos: one job (a stranger understands the product), structure problem → product → proof → call to action, real UI instead of abstract shapes, script first, must work on mute, plan cut-downs with the script.
+- ngram's 2026 playbook: hook in the first five seconds, no logo openings, one call to action, about 2.5 spoken words per second as an upper bound.
+- LocalEyes on the animation pipeline: brief, script, style frames, storyboard, animatic, design, animation, sound, review, delivery, each closed by an approval; the animatic is the last cheap place to change timing.
+- A breakdown of 720 launch films on r/MotionDesign: the common four-part rhythm (hook 0 to 3 s, problem, kinetic UI, lock-up) and loudness practice.
+- One page (Ripplix on UI animation) returned no article text, so nothing was taken from it.
+
+**What was written**
+- `saas-video/PRODUCTION_PLAN.md` (v1.0, 21 sections): creative brief, research and its consequences, concept, script, claims register, art direction, motion language, storyboard with frame-by-frame tables for seven beats, hand-offs, sound, deliverables, thirteen phases with five gates, technical pipeline, review rules, quality checks, nine owner decisions, risks, publishing, upkeep, sources.
+- `saas-video/TODO.md`: 71 items in phases V0 to V12 (7 done), 9 owner decisions with defaults, rules for keeping the list, a log.
+- `saas-video/STORYBOARD.md` removed: its content is now sections 7 to 9 of the plan.
+- Phase V in `TODO_CHECKLIST.md` reduced to a pointer, so the video has one list, not two.
+
+**Creative decisions and why**
+- **Concept "Signal in the noise".** The product already owns the idea: a pulse-line logo, the tagline "Keep your opportunity radar on.", a line chart on the dashboard. One line runs through all seven beats and changes job in each (flat line, pulse, clock ring, connectors and gauge, chart, pulse). It gives the eye one thing to follow and makes the motion continuous instead of a slide show.
+- **45 seconds, not 30.** Six beats in 30 s left under five seconds each, too short to read a line and see the product act. Research puts small single-purpose products at 30 to 45 s. A Problem beat was added, so there are seven.
+- **Hook first, logo at 0:09 and only 3.5 s long.** Research is consistent that logo openings lose viewers. The first pass of the logo scene (4 s) will be shortened.
+- **No voice-over.** The audience watches on mute; the on-screen text is the script (about 50 words).
+- **Two worlds.** Dark for the outside world and the brand, light for inside the product. Entering the product is a move from dark to light.
+- **Stage and caption band** for the product beats: the picture on top, one line of text below. They never compete, and square or vertical versions can be reframed later without rebuilding.
+- **Every cut is a hand-off.** One object survives each change of beat (line, tile, card, row, dark block). The last one is found in the real dashboard: its dark block already carries the tagline, so it can grow into the end card.
+- **All beat lengths are multiples of 15 frames**, one beat at 120 BPM, so a track can be laid under it without re-timing.
+- **Style frames are built in code as stills** and then animated, so the look is approved early and nothing is thrown away.
+
+**Honesty check found one real problem**
+- The video's main product claim, a comfort score from 0 to 5 worked out from the issue's tech stack, is the decided design (D1) but not what the code does today: the score is a sum (the example stack gives 13, not 4) and the tech stack of a synced issue is not really detected (B5, Q6). The plan records this in a claims register and makes it owner decision O8: build now, publish after B5.
+
+**Trade-offs**
+- One video list in `saas-video/TODO.md` instead of the root checklist: the root file stays readable, at the price of a second place to look. The root file points to it and carries the counts.
+- Items in `TODO.md` point to plan sections instead of repeating the full steps. With 71 items, repeating would bury the list; the plan is the single place where a beat is specified.
+- Design tokens: the plan's tables are the source of truth. Code will hold them twice (a tokens file for generated parts, literal values on hand-editable elements), because the Remotion skills need literals for Studio editing.
+
+**Checks**
+- Beat lengths add up to 1350 frames; all are multiples of 15. Text contrast values in the plan were calculated, not estimated. Sound cue frames were checked against the beat tables (one cue row was wrong and was corrected).
+- No code changed. `.venv/bin/python -m pytest`: 55 passed. `npm run lint`: clean.
+
+**State**
+- Nothing committed. Nothing running. Waiting at gate G1 (owner decisions O1, O2, O5).
+
+---
+
+## 2026-11-27, checkout `leadsense-video`: product video, step V1 (project, skills, storyboard, first scene)
+
+**Asked:** make a SaaS video for this project with fluid motion graphics, use skills found online, in a separate directory named `saas-video`.
+
+**How the work was cut**
+- A whole video is a large task, so the standing rule applies: it was split into nine items (Phase V in `TODO_CHECKLIST.md`) and only V1 was done.
+
+**Research**
+- Neither Ink nor Claude Code generates video directly. The usual way is Remotion: the video is React code and a headless browser renders it frame by frame to MP4.
+- Skills found:
+  - `remotion-dev/skills` (official, 14 skills): API rules. Installed.
+  - `Liamrjohnston/remotion-motion-graphics-skill` (MIT, third party, 4 skills): taste and camera rules. Only `cinematic-camera/SKILL.md` was copied, as reading material.
+- Why the third-party pack was not installed whole: its main skill demands that every build passes its own gate script and asks for Instagram formats (4:3 or 9:16). Running an unknown script from the internet is a supply-chain risk, and the format does not fit a 16:9 product video. Its useful ideas (one world with a moving camera; hold, move, hold; flat colours; real UI only) are written into `saas-video/STORYBOARD.md`.
+
+**What was done**
+- `.venv` built with the usual recipe (in the background) so the Python suite can run.
+- `npx create-video@latest --yes --blank --skills saas-video` with `TMPDIR`, the npm cache and `HOME` pointed inside the repo (`.venv/tmp`), so nothing was written outside it. Result: Remotion 4.0.547, React 19, skills in `saas-video/.agents/skills/` (`.claude/skills` is a link to it), `skills-lock.json` with a hash per skill.
+- `npx remotion add @remotion/google-fonts` for Space Grotesk and DM Sans, the dashboard's fonts.
+- Template file `src/Composition.tsx` removed. New: `src/fonts.ts`, `src/scenes/LogoReveal.tsx`, `src/LeadSensePromo.tsx`, `src/Root.tsx` (rewritten), `STORYBOARD.md`, `README.md` (rewritten).
+- Scene 2, logo reveal (4 s): three faint radar rings grow from the centre; the butter tile springs in with a small overshoot and turn; the pulse line draws itself; a ping ring leaves the tile; the wordmark slides out of the tile while the lockup re-centres; the tagline from the dashboard rises in; the whole lockup drifts 5% larger so the hold is never dead.
+
+**Decisions and trade-offs**
+- 1920×1080 at 30 fps, about 30 s, no voice-over: the normal shape for a landing-page video. Sound is its own item (V8) because it needs the owner's choice of track.
+- Colours, fonts, logo and the tagline come from `frontend/index.html`, so the video looks like the product.
+- The skills ask for inline literal values in `style` and inline `interpolate()` calls, so Remotion Studio can edit them. That is why colours are repeated in the scene file instead of living in one theme file. Trade-off accepted: a little repetition for a video that can be tuned by hand in Studio.
+- The wordmark is revealed by animating the width of a clipping box. The final width (984 px) is measured from a rendered frame, not computed. It must be re-measured if the font size changes.
+- `out/` stays git-ignored (template default). Whether the final MP4 is committed is part of V9.
+
+**Debugging**
+- First frame check: the lockup sat 16 px left of centre (clip box 1010 px, wider than the text). Measured the text edges in the frame, set 984 px, re-rendered: centred.
+- The ping ring crossed the "L" of the wordmark while it faded in. Moved the ping 0.1 s earlier and made it smaller (to 1.55× instead of 1.9×).
+- Drawing the pulse line with `stroke-dasharray="1 1"` would leave a round dot at the far end before the draw starts (a zero-length dash with round caps). `"1 1.5"` moves that dash boundary off the path.
+- A source note placed above the `---` block of the copied skill would have broken its front matter; it was moved below.
+
+**Checks**
+- `npm run lint` (eslint + `tsc`): clean.
+- Frames 20, 40, 50, 55 and 119 rendered and looked at.
+- `out/leadsense-promo.mp4`: 120 frames, 390 kB.
+- `.venv/bin/python -m pytest`: 55 passed. `pytest.ini` has `testpaths = tests`, so pytest never walks into `saas-video/node_modules`.
+
+**Not checked**
+- The video was not played in a player or in Remotion Studio; only still frames were looked at.
+
+**State**
+- Python code unchanged. New folder `saas-video/` (untracked). Nothing committed. Nothing left running.
+
+---
+
 ## 2026-11-27, session 1, ninth pass: open promises checked, none found
 
 **Asked:** carry out any promise that is still open; otherwise make no further recommendations or promises.
