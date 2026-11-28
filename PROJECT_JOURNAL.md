@@ -4,6 +4,154 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
+## 2026-11-28, checkout `leadsense-video-next`: the task assignment is the agent's
+
+**Asked:** "you can decide the task assignment". Before it: "lets leave it for later", and a check that nothing runs in the background (nothing did: no task, no routine, both agents stopped).
+
+**Read as:** a delegation. Which item goes to which agent, and in what order, is now decided by the main agent and announced before each round. It is not read as an order to start; the last word on the work was "leave it for later".
+
+**Decided with it.** The one assignment that waited for the owner: who reads the words cold (V1.15). Both agents know the plan and a third agent is ruled out. The `reviewer` reads, from the hold frames alone, the first frame before the rest, and the result is marked as a reading by someone who knows the plan. Weaker than a cold read, and said so in the record; a reading by a person stays welcome and does not block the gate.
+
+**Order of the next rounds.** Builder V1.20 (the test of banned words) while the reviewer reads (V1.15: neither touches the other's files, and V1.20 changes no word). Then builder V1.11 (needs the answer of V1.15) while the reviewer checks V1.20. Then the review of V1.11, then the gate, V1.5.
+
+**Files.** `PREFERENCES.md` (section 4), `saas-video/TODO.md` (a note on V1.15, a log row). No code. `npm run check` passes (828 plan checks, 12 tests). Nothing started, nothing running, nothing committed.
+
+## 2026-11-28, checkout `leadsense-video-next`: `PREFERENCES.md`, the owner's rules in one file
+
+**Asked:** "have u made prefrences.md? if not then make it it should have all the prefrences and rules i told you". There was none in this repository; the rules lived in the agent's notes and in the three root documents.
+
+**Done:** `PREFERENCES.md` at the repo root, eleven sections: replies, staying inside the repo, size of a task, agents, history, nothing looked up online about AI models or benchmarks, tests, security first, living documents, plans and decisions, background work. Each rule has its date and, where the owner's words left room, the reading that is applied.
+
+**Decided.** Working rules only, nothing personal: the repository is shared. One rule is a reading and marked as one: a finished item is reviewed in the same round, from "then whats stopping? review it". The file is updated in the same turn a rule is given or changed.
+
+**Found on the way.** One standing rule had not been followed in this checkout: every reply ends with a short "Next" section. It is followed from this turn on.
+
+**State.** No code, plan or list changed. The file is new and uncommitted, like the ten changed files; HEAD is still `0a46322`. Nothing running.
+
+## 2026-11-28, checkout `leadsense-video-next`: V1.14 reviewed
+
+**Asked:** "then whats stopping? review it". Nothing had been stopping it: the turn before was asked for V1.14 only, so the review of it waited to be asked for. Only the reviewer worked this time; the builder got no new item.
+
+**How it was set up.** Nobody else was writing, so the reviewer read everything live and could run `npm run check` itself. The frozen copy from before the item (`.venv/tmp/review/snapshot2/`) was its "before". Its own measurements and mutations went under `.venv/tmp/review/work3/`.
+
+**The review of V1.14.** Done and right in substance: the new last headline is true of the code, the four places that hold its numbers agree, and the reviewer compared all 1350 frames itself and came to the same 134 as the builder and the main agent. Two small *must* and seven *like*.
+- *Must:* the claim's row says what the sentence leaves unsaid about "your own machine" and names GitHub as the one outside host. The dashboard also loads its styling script from a CDN and its fonts from Google on every visit. The sentence stays true; the row was incomplete.
+- *Must:* "the tagline is shown twice in the film" counts the words-only cut. The dark block of beat 6 shows it a third time.
+- *Like, strong:* the headline's six words rise 1.6 frames apart, because the timing file divides the entrance by the number of words. The plan says 3 frames apart. At the plan's step the headline is six frames short of the reading rule.
+
+**Decided.** No new item. The two *must* are text in the plan and sit on V1.11, which confirms the words before the gate and now may not confirm the last headline before both are corrected. The stagger is a question of frames, not of words: it sits on V3.3 (timing review, before the timing lock) with V4.2 (the component that owns the rule).
+
+**Trade-off.** The stagger could have been made an item before gate G1, since the reading rule is what a script lock rests on. Against that: G1 locks the words, and the words pass at the frames they have in the cut; what is in doubt is which of two rules the entrance follows, and that is decided once for every headline, not for this one.
+
+**Verified after recording:** `npm run check` passes (828 plan checks, 12 tests); pytest 55. No file under `src/`, `tests/` or `scripts/` changed in this turn. HEAD is still `0a46322`; nothing committed, no history touched. Both agents have stopped.
+
+## 2026-11-28, checkout `leadsense-video-next`: seventh round, V1.19 reviewed
+
+**Asked:** "continue on that next item, v1.14". The builder took V1.14 (entry below); the reviewer, the same agent as before, checked V1.19.
+
+**How the two were kept apart.** V1.14 changes the plan, the list, the timing file and the tests, and renders. So the reviewer got a second frozen copy (`.venv/tmp/review/snapshot2/`, plan v1.14 with the timing file and the tests) and was told to run nothing in the live folder. The first copy stayed as the "before": a `diff` of the two is the item.
+
+**The review of V1.19.** Done and right, no *must*: no trace of the chart left, C15 true of the page, O8 right without Q13, records whole. Eight *like*. Two matter for the decision itself:
+- The outline is ink, and the left side of the film's dashboard is the page's ink sidebar. That side of the line is ink on ink. The builder had thrown out another candidate for exactly this reason and did not hold the winner against it.
+- The storyboard row 0 to 24 says the line runs around the row, draws the window's outline and does not move with the camera, while the camera pulls back. That is two rectangles and cannot be built as written.
+
+**Decided.** V1.19 stays ticked. Nothing is built, so neither point can be seen yet; the place to see them is the style frame of the dashboard (V2.10), and its note now says that a "no" there sends the line's object back to a new item. The unbuildable row goes to V5.8 with the instruction to decide in the plan first. No new item: each finding sits on the item that opens the same lines.
+
+**Trade-off.** A decision whose strongest objection can only be judged on a picture could have been reopened now. That would have been a second design round on paper, with the same blind spot. Waiting for the still costs nothing before G2, and gate G1 is about the words.
+
+**Checked by the main agent, V1.14:** `npm run check` passes; pytest 55; all 1350 frames of v0.7 and v0.8 compared again byte for byte: 134 differ, the first 1140, the last 1274, all in beat 7; the sheet of beat 7 looked at (no empty frame, no overlap, the address complete from 1270). Row C21 read against `app/core/config.py` and the page.
+
+**Verified after recording:** `npm run check` passes (805 plan checks, 12 tests); pytest 55. HEAD is still `0a46322`; nothing committed, no history touched. Both agents have stopped.
+
+## 2026-11-28, checkout `leadsense-video-next`: V1.14, the last headline and the end card
+
+**Asked:** item V1.14 of the video list, and only that one. Three decisions about the last seven seconds of the film, the agent's under O12: what the first frames of the last scene say (the tagline for a third time, or a fact the viewer is missing); whether the end card gets a verb above the address; whether the address needs longer than its 75 frames. Three small corrections in the plan ride along. The test of banned words is split off unless it is a few lines.
+
+**Looked at:** the seven rows of the first review that touch the end of the film; what it takes to run the product, read in the code and not the README (`app/core/config.py`, `app/main.py`, `frontend/index.html` line 216; no account, no deploy file, no licence file); eleven candidate headlines against the plan's rules for words and the frames the scene has; three ways to break the chosen one, measured on one image; three ways to get from the dashboard scene into the last one.
+
+**Decided.**
+1. **The last headline is a fact: "It runs on your own machine."** Until now it was the tagline, "Keep your opportunity radar on.", shown for the third time. Two reviewers called that a wasted slot, and a cold reader asked first of all where the thing runs. The sentence is true today: there is no hosted LeadSense, you start it yourself. It is in the plan's list of claims as C21, with files and lines. It has the product as its subject, like the five captions before it, so it reads as the last fact and not as a slogan. It sits on two rows at full headline size, broken before the preposition.
+2. **No verb on the end card.** "Get it on GitHub" was the candidate. The repository has no licence file, so "get it" would promise a right it does not grant; adding a licence is the owner's. The card would also hold four things where a reader found three crowded. The film still says what to do: the headline says what there is to do with the product, then the address is typed in.
+3. **The address stands 80 frames, not 75.** The new headline is shorter than the old one and frees six frames; five go to the address. The scene keeps its 210 frames and the film its 45 seconds.
+
+**The tagline now.** It is the brand's line under the name, in the reveal and on the end card: about 6.7 seconds on screen where it had 9.5. It is never a headline.
+
+**Not taken, and why.** "Run it on your own machine.": an order presumes a right the repository does not grant. "It only checks while you run it.": true, but it names the limit and not the place, and ends the film on "only". "It checks while your machine is on.": not true, the process has to run. "Your leads stay on your machine.": true, silent on what it takes. Anything with "open source" or "free": no licence file.
+
+**The join with the scene before.** The dashboard's dark block carried its sentence, the tagline, into the last scene, where it became the headline. It cannot become another sentence. Now the block alone survives: it grows into the dark background, its sentence fades while it grows, and the new headline's first word is there on the first frame. Two other ways were weighed and written into the plan.
+
+**Trade-offs.** The film ends on a plain fact where it had the brand's line large: drier, less of a flourish. The join follows a field of colour, which is a weaker thing to follow than a sentence. "Your own machine" does not say that Python, a migration and two local servers are needed, or that it checks only while it runs; the text beside the film has to say that (V10.8). The end card still has no word that says what to do, by decision.
+
+**Split off:** the test of banned words became V1.20. It needs a decision on what the test guards and a list of words on both sides. 100 video items now.
+
+**Rode along:** two rows of the research table and one line of the quality checks in the plan still spoke of things that are gone (the old hook under "Today", a panel, a button press).
+
+**Files:** `saas-video/PRODUCTION_PLAN.md` (v1.15), `saas-video/TODO.md`, `saas-video/src/timeline.ts`, `saas-video/src/qa/HeadlineBreaks.tsx`, `saas-video/tests/timeline.test.mjs`, `saas-video/HOW_TO_PLAY.md`, `saas-video/README.md` (the cut's file name), `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`.
+
+**Checked:**
+- `npm run check` passes: 793 plan checks, 12 tests (one new, two extended). pytest 55.
+- Every new or changed test was seen failing on a copy, twelve ways; the plan check was seen failing five ways on the new rows.
+- All 1350 frames of the old cut and the new one were rendered and compared byte for byte. 134 differ, film frames 1140 to 1237 and 1239 to 1274, all in the last scene. Looked at: the scene every fifth frame, the hand-over frame by frame, the first, a middle and the last frame at full size. No empty frame; the headline fades in even steps; the lock-up arrives on the next frame.
+- Not checked: how the new ending feels at speed, and whether a fresh viewer reads "your own machine" as intended. That is the cold read (V1.15).
+
+**State:** 21 of 100 video items done. Review cut: `saas-video/out/leadsense-text-animatic-v0.8.mp4` (git-ignored). Next in the list: V1.20. HEAD is `0a46322`; nothing committed. Not yet reviewed by the second agent.
+
+## 2026-11-28, checkout `leadsense-video-next`: sixth round, V1.18 reviewed
+
+**Asked:** start the two agents, never more than two, the same two for all later work, one task each; split what grows too large; nothing about AI models or benchmarks looked up online; history never changed.
+
+**Set up first.** This checkout was fresh (`0a46322`, pulled the same hour): no `.venv`, no `node_modules`, no renders. Built both inside the repo with the commands of the walkthrough, section 8. Before any agent started: pytest 55, `npm run check` 713 plan checks and 11 tests.
+
+**Who did what.** `builder`: V1.19 (entry below). `reviewer`: V1.18, the only finished item nobody had checked. The two worked at the same time, so the reviewer read plan, list and check script from a frozen copy (`.venv/tmp/review/snapshot1/`) and the product's code live. It was told not to read this journal or the walkthrough.
+
+**The review of V1.18.** Done and right in substance: all six decisions and row C20 hold against the code, O8 agreed with the register both ways, beat 6 still adds up to 330 frames. Not clean: two small *must* and seven *like*.
+- *Must:* plan 16 still lists the button press among the things the product does on screen. The item corrected that sentence in plan 3 and missed its twin.
+- *Must:* the plan check sees a wait only when it is written "Waits for" with a capital. The register itself writes "waits for" in row C2. So the hole V1.18 said it closed (a row waiting for B1 again) is open in lower case.
+- *Like, strong:* the user chip and the "Sign out" button are fixed parts of the page with nothing behind them, like the badges that were dropped, and are still to be drawn.
+- *Like:* "High matches 9" against six rows that only close up after the filter; the check finds a dropped picture only by its exact label and only in the storyboard; O8 is checked one way; the caption sits under the block's sentence at stop D.
+
+**Checked by the main agent.** Rows 1, 2, 3, 7 and 9 read in the live files after the builder had stopped (plan v1.14, the check script, `frontend/index.html`, `src/timeline.ts`): all true. Rows 4 to 8 rest on the reviewer's own runs, kept under `.venv/tmp/review/work/`.
+
+**Decided.** No new item. Each finding is a note on the item that opens the same lines anyway: the two leftovers in the plan on V1.14, the next item; the check's four holes on V3.10; the chip on V2.7; the filter on V1.11; stop D on V3.5. The lower-case hole is a *must* and still waits until V3.10: today's plan is right (read), the hole only matters when somebody changes a row, and V3.10 is the item that rewrites this part of the check.
+
+**Trade-off.** The reviewer proposed that the builder correct rows 1 and 2 "in passing" inside V1.19. The review ended after the builder; and an item that picks up other items' leftovers stops being one item. Cost: two wrong half-sentences stay in the plan until V1.14.
+
+**Verified after recording:** `npm run check` passes (763 plan checks, 11 tests); pytest 55; no file under `src/`, `tests/` or `scripts/` changed in this round. HEAD is still `0a46322`; nothing committed, no history touched. Both agents have stopped.
+
+## 2026-11-28, checkout `leadsense-video-next`: V1.19, what the film's line draws over the dashboard
+
+**Asked:** item V1.19 of the video list, and only that one. The film has one line that runs through every scene and has a new job in each. Over the dashboard (beat 6) it was to draw the chart, as "the signal, collected". The page draws that chart from sixteen fixed numbers (product item Q13), so V1.18 ruled that it cannot stay. Open: what the line draws instead, what the card shows where the chart was, whether the colour "chart blue" is still needed, and whether the film still waits for Q13. A design decision, so the agent's (O12). Plan first; no source code, because nothing of beat 6 is built.
+
+**Looked at:** the real page, part by part (`frontend/index.html`): the chart and its four day labels; the ink shell with the white panel inside it; the logo in the sidebar; the hairline rules of the table; the dark block with two rings in its corner. Product items Q13 and B3. What the line is in the other six beats, the two hand-offs around beat 6, and the reading-time table.
+
+**Decided:** the line draws the **outline of the dashboard window**. In the first 24 frames of the beat it comes out of the score pill of the first row, where the gauge folded away at the end of beat 5, runs once around the row, and the dashboard fills in behind it. It then stays as the window's edge until the dark block covers it. The chart is out of the film.
+
+**Why.** The decision had to meet five things, in this order: the object is real today or plainly the film's own drawing; the line still means something that fits "signal in the noise"; no frame number moves; the hand-off into beat 7 holds; the film waits for as few product fixes as it can.
+- The window's outline is the film's own drawing, like the gauge. Nobody takes it for something the product does, and it waits for nothing. Its colour, ink, is the colour of the page's own shell.
+- It gives the line a meaning the idea was missing. In the first two beats the line ran through the noise and held nothing. Here it closes around what was found, and the noise stays outside. The caption says the same in the same second: "Every lead in one dashboard."
+- The line leaves from the place it went into at the end of beat 5, so the eye can follow it across the cut.
+- The storyboard row 0 to 24 already said "the dashboard window forms around it". Nothing is re-timed.
+
+**Why the others lost.** Seven were weighed: the five on the item and two found while reading the page.
+- Keep the chart and wait for Q13: not real today, and Q13 can be closed by removing the chart, so the wait promises nothing.
+- The rules the table rows sit on: six lines at once in the busiest second of the beat; and a ruled list says "in order", which is the claim that still waits (C11).
+- A rule under "Total opportunities": a flat line is the film's own sign for "no signal"; growing with the number it becomes a progress bar the card does not have.
+- The edge of the dark block: 280 frames of the longest beat without the line, and ink on ink cannot be seen.
+- The pulse in the sidebar's logo (found on the page): real today, but it is already the line's object in beats 3 and 7, so the line would get no new job.
+- The rule under the table's head, with titles at rest beneath it (found on the page): a good answer to beat 1, but the page's rule is a hairline, and at 6 px the film would redraw the product's table.
+
+**With it.** The first card shows "Total opportunities" and the number, nothing else. Not taken: the page's chart without the line (a curve over "MON" to "SUN" is read as leads per day, whoever draws it), and something new in its place (an invented part inside a real card). The colour "chart blue" is gone; the line has two colours. Claim C15 is marked "not shown". No row of the register waits for Q13 any more, so Q13 left O8, as B1 did; B3 stays for "Best matches first." The film now waits for five product items: B5, Q6, B10, Q7, B3.
+
+**Trade-offs.** After 24 frames the line is at rest: a frame, not an action. The stat cards, where the music opens up, have the counting numbers alone. The gesture is close to the ring of beat 4, a line closing around a thing. A 6 px ink edge is heavier than anything on the page. The first card has an empty lower half. Each of these is written on the item that will judge it (V2.10, V2.16, V3.5, V5.8).
+
+**The check.** Not changed. The claims checks from V1.17 and V1.18 already hold this decision; they were seen failing seven ways on a copy (the chart's meaning or its day labels back in the storyboard, C15 waiting for Q13 again, C15 without a mark or without a quoted text, the item unticked). One direction is not held, tried and seen passing: Q13 written back into O8 while no row waits for it. That was read by hand.
+
+**Files:** `saas-video/PRODUCTION_PLAN.md` (v1.14: sections 4, 6, 7.2, 7.5, 7.6, 9, 17, 18), `saas-video/TODO.md` (item ticked, decision log, log, O8, V11.1, row 3 of the claims table, notes on nine items), `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. Nothing under `saas-video/src`, `saas-video/tests` or `saas-video/scripts`.
+
+**Checked:** `npm run check` passes (748 plan checks, 11 tests); pytest 55. Nothing rendered: no picture exists yet, the cut stays v0.7. The scratch copy under `.venv/tmp/builder/` is removed.
+
+**State:** 20 of 99 video items done. Next in the list: V1.14. HEAD is `0a46322`; nothing committed. Not yet reviewed by the second agent.
+
 ## 2026-11-28, checkout `leadsense-video-work`: fifth round, V1.17 reviewed, a brief corrected in flight
 
 **Asked:** "continue". The builder took V1.18 (entry below); the reviewer checked V1.17, the correction of the register that its own claims check had asked for.

@@ -2,7 +2,7 @@
 
 A guide to how the project works, why it is built this way, and what was learned while working on it. Updated with every task. Dated history is in `PROJECT_JOURNAL.md`; open work is in `TODO_CHECKLIST.md`.
 
-Last updated: 2026-11-28, checkout `leadsense-video-work` (product video: V1.18 done, six pictures that showed more than the product does are decided: two dropped, one redrawn, two kept, the chart split off). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.17 done, the plan's list of claims says what the product does today and which product items the film waits for). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.16 done, lines fade out instead of popping and no frame before the end card is empty). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.13 done, the caption over the dashboard says what the viewer gets). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.12 done, the film's first line no longer promises paid work). Before that: 2026-11-28, checkout `leadsense-video-dev` (product video: the owner handed the design decisions to the agent; review by a subagent and tests planned as items; V1.6 done, a line that replaces another now pushes it out; V1.8 done, the video's timing file has tests; V1.7 done, headlines break between phrases; V1.9 done, two subagents reviewed the text animatic; V1.10 done, the plan's rules and tables agree with the script). Before that: 2026-11-28, checkout `leadsense-video-alt` (product video: text animatic made, item V1.4; second round of research written into the plan and the todo list). Before that: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
+Last updated: 2026-11-28, checkout `leadsense-video-next` (product video: V1.14 done, the last headline says where the product runs and is no longer the tagline, the end card has no verb, the address stands a little longer; text animatic v0.8). Before that: 2026-11-28, checkout `leadsense-video-next` (product video: V1.19 done, the film's line draws the outline of the dashboard window, the fixed chart is out of the film, and the film waits for one product fix fewer). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.18 done, six pictures that showed more than the product does are decided: two dropped, one redrawn, two kept, the chart split off). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.17 done, the plan's list of claims says what the product does today and which product items the film waits for). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.16 done, lines fade out instead of popping and no frame before the end card is empty). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.13 done, the caption over the dashboard says what the viewer gets). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.12 done, the film's first line no longer promises paid work). Before that: 2026-11-28, checkout `leadsense-video-dev` (product video: the owner handed the design decisions to the agent; review by a subagent and tests planned as items; V1.6 done, a line that replaces another now pushes it out; V1.8 done, the video's timing file has tests; V1.7 done, headlines break between phrases; V1.9 done, two subagents reviewed the text animatic; V1.10 done, the plan's rules and tables agree with the script). Before that: 2026-11-28, checkout `leadsense-video-alt` (product video: text animatic made, item V1.4; second round of research written into the plan and the todo list). Before that: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
 
 ## 1. What LeadSense does
 
@@ -289,6 +289,63 @@ What was done: where one line of text replaces another, the two used to lie on t
 - **Logic out of the component, so it can be tested.** "Where is this line at frame f" used to be arithmetic inside the drawing code. It is now one function in a file with no JSX. The component got shorter and the next item can test the function without rendering anything.
 - **Say what frames cannot tell.** The push is proven not to overlap. Whether it feels right at speed is not proven, and the item says so.
 
+### Lessons from the last headline and the end card (2026-11-28, V1.14)
+
+What was done: the film's last headline was its tagline for the third time. It now says where the product runs. The end card got no verb, and the address a little more time.
+
+- **A slot that repeats is a slot that can answer a question.** The viewer had read the tagline twice and still did not know where the tool runs. The cheapest place for a missing fact is a line that was only saying something again.
+- **Write the missing fact in the voice the film already has.** Five captions have the product as their unspoken subject. A sixth sentence in the same voice reads as the last fact. An order or a slogan would have read as an advert.
+- **A true fact can still be the wrong one.** "It only checks while you run it" is true and fits the frames. It names the limit instead of the place, and it would end the film on "only".
+- **"True" means true as worded.** "While your machine is on" sounds the same as "while it runs" and is not: the program has to be running, not the laptop.
+- **A verb can promise a right.** "Get it" looks like a harmless call to action. With no licence file in the repository it promises something the owner has not granted. Rights stay with the owner, so the film stays silent.
+- **When one thing gets shorter, decide who gets the frames.** The new headline needs six frames fewer. Left alone they would have been slack. They went to the address, the one line a viewer acts on.
+- **Changing a sentence can break a join.** The old headline grew out of a sentence on the dashboard. A different sentence cannot. The join between the two scenes had to be designed again, and it got weaker; that cost is written where the next person will look.
+- **Let the film leave things out, and say where they go.** One line cannot hold "Python, a migration, two servers, left running". The text beside the film will, and the item that writes it now says so.
+- **Render the old cut before touching the timing.** With every old frame on disk, "only the last scene changed" is a count: 134 frames, two runs, none before frame 1140.
+- **Split by kind of work, not by size alone.** The test of banned words is small, but it needs its own decision about what it guards. It became its own item so that this one could close.
+
+### Lessons from the review of V1.14 (2026-11-28)
+
+What was done: the reviewer checked the new last headline, "It runs on your own machine.", against the code, the plan and the frames.
+
+- **A true sentence still needs its row to say everything it leaves out.** The row named the one request the back end makes. The page makes three more, to a CDN and to Google. Ask of a claim about where something runs: what does each part load, and from where; not only what the server calls.
+- **A number can pass a rule by a route the rule did not mean.** The hold was long enough because the code spread six words over the same eight frames it gives to four. Both the test and the plan check were green. When a new line has more words or characters than any before it, look at how the entrance is computed, not only at the result.
+- **Count on the film, not on the cut in hand.** "Shown twice" was counted in the words-only cut, where the dashboard and its dark block do not exist yet.
+- **A review of an item nobody is editing is simpler.** No frozen copy of the "after", the reviewer can run the full check itself, and three independent counts of the changed frames (builder, main agent, reviewer) came to the same 134.
+
+### Lessons from the review of V1.19 (2026-11-28)
+
+What was done: the reviewer checked the decision about the film's line in beat 6 on paper, before anything of that beat is built.
+
+- **Hold the winner against the reasons that beat the losers.** One candidate lost because ink on ink cannot be seen. The winner is an ink line beside an ink sidebar. A table of candidates needs one more column: the same tests, applied to the one that won.
+- **A sentence in a storyboard can describe something that cannot be drawn.** "Runs around the row and draws the window's outline, and does not move with the camera" reads well and is two rectangles. Before an item about a picture is ticked, say for one frame in the middle where each thing is.
+- **Some objections can only be settled by a picture.** Reopening the decision on paper would have repeated the blind spot. The finding is written on the item that makes the first still, with what a "no" there means.
+- **Two frozen copies make the review a diff.** The copy from before the item and the copy after it: the reviewer could show that nothing else moved.
+
+### Lessons from the review of V1.18 (2026-11-28)
+
+What was done: the reviewer checked the six decided pictures against the product's code and tried eighteen changes on copies of the plan to see which the check lets through.
+
+- **A sentence that exists twice is corrected once.** V1.18 took the button press out of plan 3 and left it in plan 16, which says the same thing in other words. After removing a thing, search for it by what it is ("press", "button"), not only by its label.
+- **A check that reads prose reads one spelling.** The check looked for "Waits for"; the register also writes "waits for". The item had tried its mutation in the spelling the check knew. Try a mutation the way a tired writer would type it.
+- **A rule applied to a list is applied to the whole list.** "A thing shown is a thing promised" removed three fixed parts of the page and kept two of the same kind, because only three had come up in a finding. Go back to the source of the list (here product item Q13) and take every entry.
+- **A fresh checkout costs a setup before anything can be verified.** No `.venv`, no `node_modules`: the status question could be answered from the documents, the agents' work could not be checked without both. About two minutes, done before the agents started so that the numbers "before" exist.
+- **A review that ends after the item it could have fed is recorded, not squeezed in.** The findings went to the items that open the same lines next.
+
+### Lessons from choosing what the line draws over the dashboard (2026-11-28, V1.19)
+
+What was done: the film's line was to draw the dashboard's chart, and the chart is fixed decoration. The line now draws the outline of the dashboard window, the chart is out of the film, and the film waits for one product fix fewer.
+
+- **Rank the tests before weighing the options.** Five things mattered, in a fixed order: honest first, meaningful second, cheap third. With the order written down, seven options sorted themselves, and the reason each one lost fits in a line.
+- **The film may draw its own things, but not inside the product's.** An outline around the dashboard is plainly the film's. A bar inside a real card looks like part of the product, even if the film invented it. Where a drawing sits decides whether it is a claim.
+- **A device has a vocabulary; check new uses against it.** A flat rule looked like a harmless stand-in for the chart. In this film a flat line already means "no signal". The option failed on the film's own grammar, not on the facts.
+- **Look at the real thing for options nobody listed.** Reading the page turned up two more candidates, the logo in the sidebar and the rule under the table's head. Neither won, but the choice is firmer for having met them.
+- **Prefer the option that fits a row that exists.** The storyboard already said "the window forms around it" at 0 to 24. The chosen option is how that happens, so no frame number moved and nothing downstream had to be re-timed.
+- **"Wait for the fix" is only a plan if the fix must produce the thing.** The product item for the chart can be closed by deleting the chart. Waiting for it promised nothing.
+- **Removing a picture can remove a dependency.** With the chart gone, no claim waits for that product item, so it left the "publish after" list. The list got shorter by deciding, not by fixing.
+- **Say what the choice costs and who judges it.** The line now rests for most of the scene, and a card has an empty half. Both are written on the items that will look at the stills, so the cost is not forgotten when the picture is built.
+- **Try the mutation in both directions.** The checks caught the chart coming back seven ways. They did not catch the opposite fault, a product item left on the list that nothing waits for. Knowing which direction is unguarded is part of the result.
+
 ### Lessons from deciding the six pictures (2026-11-28, V1.18)
 
 What was done: six pictures in the planned film showed the product doing things it does not do. Each got a decision: two were dropped, one redrawn, two kept with the fix they wait for, and one was split into its own item.
@@ -488,7 +545,7 @@ npm run sheet                                  # 30 frames of the film on one im
 npm run check:frames -- LeadSensePromo         # empty, frozen and jumping frames
 npm run dev                                    # live preview in the browser
 npx remotion render LeadSensePromo out/leadsense-promo.mp4 --is-production=false
-npx remotion render TextAnimatic out/leadsense-text-animatic-v0.7.mp4 --is-production=false   # the script lines alone, 45 s
+npx remotion render TextAnimatic out/leadsense-text-animatic-v0.8.mp4 --is-production=false   # the script lines alone, 45 s
 ```
 
 In a fresh checkout run `npm ci` in `saas-video/` first (same exports), and build `.venv` with the lines at the top of this section.

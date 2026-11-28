@@ -215,30 +215,32 @@ export const LINES: readonly Line[] = [
     exit: "fade",
   },
   {
+    // The fact the viewer is still missing: where the product runs (plan 6,
+    // claim C21). Until cut v0.7 this headline was the tagline a third time.
+    // It breaks before the preposition (plan 5) and holds 57 frames; it needs
+    // 56.
     beat: 7,
-    text: "Keep your opportunity radar on.",
-    // No break between phrases exists, so it stays on one row (plan 5).
-    rows: ["Keep your opportunity radar on."],
+    text: "It runs on your own machine.",
+    rows: ["It runs", "on your own machine."],
     role: "headline",
-    size: 104,
     enter: 0,
     readable: 18,
-    until: 80,
-    gone: 88,
+    until: 75,
+    gone: 83,
     entrance: "words",
     exit: "up",
   },
-  // Beat 7, frames 80 to 98: the headline shrinks to tagline size under the
-  // lock-up, and both stay to the last frame. In the text animatic they arrive
-  // as the headline has left (80 to 88), so the two never sit on top of each
-  // other.
+  // Beat 7, frames 75 to 93: the headline leaves and the lock-up arrives where
+  // it stood. The lock-up enters on the headline's `gone`, so no frame between
+  // them is without words and the two never sit on top of each other. The
+  // tagline is the brand's line here and in beat 3, never a headline.
   {
     beat: 7,
     text: "LeadSense",
     rows: ["LeadSense"],
     role: "wordmark",
-    enter: 88,
-    readable: 98,
+    enter: 83,
+    readable: 93,
     until: 210,
     gone: 210,
     entrance: "below",
@@ -249,20 +251,22 @@ export const LINES: readonly Line[] = [
     text: "Keep your opportunity radar on.",
     rows: ["Keep your opportunity radar on."],
     role: "tagline",
-    enter: 88,
-    readable: 98,
+    enter: 83,
+    readable: 93,
     until: 210,
     gone: 210,
     entrance: "below",
     exit: "up",
   },
   {
+    // One character a frame, 31 of them. It then stands 80 frames to the end;
+    // a sentence of its length needs 62.
     beat: 7,
     text: "github.com/ashu-s1ngh/LeadSense",
     rows: ["github.com/ashu-s1ngh/LeadSense"],
     role: "address",
-    enter: 104,
-    readable: 135,
+    enter: 99,
+    readable: 130,
     until: 210,
     gone: 210,
     entrance: "type",

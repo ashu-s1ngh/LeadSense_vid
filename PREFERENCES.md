@@ -1,0 +1,73 @@
+# Owner's preferences and rules
+
+Every rule and preference the owner has given for this project, in one place. An agent that starts work here reads this file first and follows it from the first turn. When the owner gives a new rule or changes one, this file is updated in the same turn.
+
+Each rule has the date it was given and, where the owner's words left room, how it is read. The owner's own words win over this file.
+
+Last updated: 2026-11-28 (checkout `leadsense-video-next`).
+
+## 1. Replies
+
+- **Short.** Concise explanations, short replies, under five bullets. (2026-11-26, restated since.)
+- **No offers.** Do not offer future actions or end with suggestions nobody asked for. Recommendations are fine when the owner asks for them. (2026-11-26, 2026-11-27.)
+- **Promises in their own section.** If a reply really promises a task, the promise stands in its own named section at the very end ("Promises"), never in the body. No promise, no section. (2026-11-27.)
+- **Say what is next.** End every reply with a short "Next" section: the next item on the list and anything that waits for the owner. It is information only: not a promise, not an offer, and nothing in it starts until the owner says so. (2026-11-28: "keep telling me whats next so i dont need to ask".)
+- **Open decisions as one table.** Everything that waits for the owner in one table: what it means in plain words, the options, the agent's pick. Not one question at a time. Anything that needs the owner's credentials, real hardware or personal details is parked until the owner brings it up. (2026-11-28.)
+
+## 2. Stay inside the repository
+
+- Read and create nothing outside the repo root. (2026-11-26, restated for every project.)
+- Temporary files, caches and the virtual environment live inside it: `.venv/` and `TMPDIR=$PWD/.venv/tmp` (git-ignored). `pip` with `--no-cache-dir` and `PIP_CONFIG_FILE=/dev/null`; no `uv`, its cache is in the home folder. For the video: `npm_config_cache` and `HOME` under `.venv/tmp` as well. The commands are in `PROJECT_WALKTHROUGH_AND_LESSONS.md`, section 8.
+
+## 3. Size of a task
+
+- **Never a large or multi-part task in one turn.** Split it into small items in the todo list and do one per turn; the rest waits for later turns. (2026-11-27, restated 2026-11-28.)
+- **If an item grows while it is being done, split it:** the rest becomes a new item with the next free number, placed right after, and only the first part is done. (2026-11-28.)
+- **"Go ahead" means the item that was named,** nothing more. No heavy or long tasks. (2026-11-27.)
+- **Each item in the list can be done cold:** why, files, steps, tests, done when. (2026-11-27.)
+
+## 4. Agents
+
+- **Never more than two agents, ever.** The cap is on agents that exist, not on how many run at once. (2026-11-28, said several times.)
+- **The same two are reused** for all later work. No fresh pair per round, no third agent for a special job. Here they are `builder` (does one list item, the only writer of tracked files) and `reviewer` (independent check of one finished item, writes only under `.venv/tmp/review/`).
+- **Each has a role and one task at a time.** A task that gets too large is split into smaller items in the todo, and each agent takes one. (2026-11-28.)
+- **Say first which task goes to which agent,** every round, in plain words. That list is information, not a promise. (2026-11-28.)
+- **The agent decides the task assignment.** "You can decide the task assignment" (2026-11-28): which item goes to which of the two agents, and in what order, is the main agent's to decide, inside every other rule here (two agents, one task each, the list's order unless there is a written reason). It is still announced before each round. Read as a delegation, not as an order to start: work starts when the owner says so.
+- **No new work for the agents until the owner says so** ("continue", or a named item). (2026-11-28.)
+- **A finished item gets its independent review.** Read from "then whats stopping? review it" (2026-11-28): when the builder finishes an item, the reviewer checks it in the same round if it is free, without waiting to be asked.
+- **The agents get every rule in this file** in their brief: one task, inside the repo, no git writes, nothing looked up online, no further agents.
+
+## 5. History
+
+- **"Never change the history or contaminate it."** (2026-11-28, standing.) Read as:
+  - Git: no amend, rebase, reset, squash, force-push or other rewriting. No commit, stash, branch change or push unless the owner asks. Commits are the owner's.
+  - Records: the journal, the logs and earlier entries are append-only. New entries are added; old ones are not rewritten or deleted.
+  - No scratch files, stray commits or unrelated changes mixed into the tree.
+
+## 6. Nothing looked up online about AI models or benchmarks
+
+- Never fetch AI model details or benchmarks of any kind from an online source: no web search, web pages, docs sites or MCP lookups. This holds for the main agent and for both subagents. Model choices are the owner's. (2026-11-28, standing.)
+
+## 7. Tests
+
+- Concise, offline tests with pytest. Every outside service is mocked (HTTP, the GitHub API, the network): no real keys, tokens or logins. (2026-11-26, 2026-11-27.)
+- Run the full suite after every code change. For the video, `npm run check` as well.
+
+## 8. Security first
+
+- Security is the top priority: work is ordered security-first, every change is looked at for its effect on security, and the security phase stays at the top of `TODO_CHECKLIST.md`. (2026-11-27.)
+
+## 9. Living documents
+
+- Three files at the repo root are kept current, in detail, with every task: `TODO_CHECKLIST.md`, `PROJECT_JOURNAL.md` (newest entry first), `PROJECT_WALKTHROUGH_AND_LESSONS.md`. They hold decisions, trade-offs, debugging steps and lessons, so that a reader can follow the whole project. Created if missing; no fourth file unless asked. (2026-11-27.)
+- This file, `PREFERENCES.md`, was asked for by name. (2026-11-28.)
+
+## 10. Plans and decisions
+
+- **Creative or multi-phase work is planned first:** a full written plan of every phase and the whole lifecycle, and a maintained todo list, before anything is built. For the video: `saas-video/PRODUCTION_PLAN.md` and `saas-video/TODO.md`. (2026-11-27.)
+- **Design is the agent's.** "Design is not my thing": do not ask design questions. Decide, write the reason down, have it checked independently by the reviewer, add tests where they help. (2026-11-28.)
+- **The owner keeps:** rights and licence, publishing, commits, and scope.
+
+## 11. Background work
+
+- Nothing is left running after a turn: no background tasks, monitors, routines or agents. (2026-11-28.)

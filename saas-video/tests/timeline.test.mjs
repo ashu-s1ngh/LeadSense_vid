@@ -107,6 +107,60 @@ test("the words promise only what the product does", () => {
   for (const line of LINES) {
     assert.doesNotMatch(line.text, /\bpipelines?\b/i, name(line, "any frame"));
   }
+  // Plan 6, claim C21: the last headline says where the product runs. It is
+  // the film's last statement, so it is a fact and not the tagline.
+  const headlines = LINES.filter((l) => l.role === "headline");
+  assert.equal(headlines.at(-1).beat, 7);
+  assert.equal(headlines.at(-1).text, "It runs on your own machine.");
+  // Plan 6, claim C7: the tagline is the brand's line. It is shown twice,
+  // each time with the wordmark, and no other line repeats its words.
+  const tagline = "Keep your opportunity radar on.";
+  const showings = LINES.filter((l) => l.text === tagline);
+  assert.deepEqual(
+    showings.map((l) => [l.beat, l.role]),
+    [
+      [3, "tagline"],
+      [7, "tagline"],
+    ],
+  );
+  for (const line of showings) {
+    const mark = LINES.find(
+      (l) => l.beat === line.beat && l.role === "wordmark",
+    );
+    assert.equal(mark.text, "LeadSense");
+    assert.ok(line.enter >= mark.enter, name(line, line.enter));
+    assert.equal(line.until, mark.until, name(line, line.until));
+  }
+  for (const line of LINES.filter((l) => l.role !== "tagline")) {
+    assert.doesNotMatch(line.text, /radar/i, name(line, "any frame"));
+  }
+});
+
+test("the end card: three things that stay, and an address with time", () => {
+  const card = LINES.filter((l) => l.beat === 7 && l.role !== "headline");
+  assert.deepEqual(
+    card.map((l) => l.role),
+    ["wordmark", "tagline", "address"],
+  );
+  // A clean last frame: nothing on the card leaves before the film ends.
+  for (const line of card) {
+    assert.equal(line.until, BEATS[6].length, line.text);
+    assert.equal(line.gone, BEATS[6].length, line.text);
+  }
+  // The card arrives on the frame the headline is gone, not before.
+  const headline = LINES.find((l) => l.beat === 7 && l.role === "headline");
+  assert.equal(Math.min(...card.map((l) => l.enter)), headline.gone);
+  // Plan 9, beat 7: the address is typed one character a frame, after the
+  // lock-up has settled, and then stands for 80 frames or more. It is the
+  // one thing to act on; the reading rule alone would give it 62.
+  const [mark, , address] = card;
+  assert.equal(address.entrance, "type");
+  assert.equal(address.readable - address.enter, address.text.length);
+  assert.ok(address.enter > mark.readable, "typed before the lock-up rests");
+  assert.ok(
+    address.until - address.readable >= 80,
+    `the address stands ${address.until - address.readable} frames, 80 wanted`,
+  );
 });
 
 test("rows spell the line, and a headline has two rows at most", () => {
@@ -116,11 +170,13 @@ test("rows spell the line, and a headline has two rows at most", () => {
     // A caption swap is a window one row high (plan 8.4).
     if (line.role === "caption") assert.equal(line.rows.length, 1, line.text);
   }
-  // The one-row headline of beat 7 is set smaller and still hangs from 540.
+  // The headline of beat 7 breaks before its preposition (plan 5), is set at
+  // headline size like the other two and hangs from 540.
   const last = LINES.find((l) => l.beat === 7 && l.role === "headline");
-  assert.equal(last.rows.length, 1);
+  assert.deepEqual(last.rows, ["It runs", "on your own machine."]);
+  assert.equal(last.size, undefined);
   const { top, height } = lineBox(last);
-  assert.equal(height, 104 * 1.05);
+  assert.equal(height, 2 * 150 * 1.05);
   assert.equal(top + height / 2, 540);
 });
 
