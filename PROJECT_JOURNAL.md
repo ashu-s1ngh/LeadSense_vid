@@ -4,6 +4,296 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
+## 2026-11-28, checkout `leadsense-video-work`: fifth round, V1.17 reviewed, a brief corrected in flight
+
+**Asked:** "continue". The builder took V1.18 (entry below); the reviewer checked V1.17, the correction of the register that its own claims check had asked for.
+
+**The review of V1.17.** Done and right; no mark of the 19 rows to change. It also checked the builder's three corrections to its own earlier report and agreed with all three. Two small *must* in the text around the rows: the publish decision O8 tied two product items (Q7, B3) to pictures, although two captions wait for them whatever happens to the pictures; and the "Your stack" panel was said to be covered by a product item that does not build such a screen.
+
+**A fault in my own brief.** The first of those was also in my brief for V1.18: "an item whose picture is gone leaves O8's list". The review finished while the builder was still working, so the correction was sent to the builder at once instead of waiting for the end of the round (checked first in the frozen plan: C4 waits for Q7, C11 for B3). The builder applied it inside V1.18: an item stays in O8 while any row of the register, text or picture, waits for it.
+
+**Trade-off.** The rule so far was: findings are written into the list by the main agent after the builder has stopped, so that only one hand writes. Sending a finding into a running item breaks the calm of that rule, and was right here because the finding was about the very lines the builder was editing; waiting would have meant a second item to undo them.
+
+**Recorded:** a table under V1 (seven rows; four closed by V1.18, three as notes on V1.19, V3.10, V1.15 and V9.3).
+
+**Verified, V1.18:** `npm run check` passes (711 plan checks, 11 tests); pytest 55; no file under `src/` or `tests/` changed in this round; the O8 line names B5, Q6, B10, Q7, B3 and Q13; the chart is its own item, V1.19, with candidates and none chosen. HEAD is still `7a99bfd`; nothing committed.
+
+## 2026-11-28, checkout `leadsense-video-work`: V1.18, six pictures the product does not back
+
+**Asked:** item V1.18 of the video list, and only that one. Six pictures of the planned film show the product doing things it does not do today (rows C14 to C19 of the claims register). For each: keep it and name the product fix it waits for, change it to what the product does, or drop it. A design decision, so the agent's (O12), with reasons in the decision log. Plan first; no source code, because none of these pictures is built.
+
+**The aim behind the six.** The film should wait for as few product fixes as it can without losing what it is about. Every picture kept as "not yet" is one more thing to fix before publishing.
+
+**The decisions.**
+- The cursor presses "Force sync now": **dropped.** The button fails today (B1). It also argues against the film: beat 4 says the product checks by itself, and a hand pressing "sync" says the opposite. Before removing it, what hung on it was checked: one sound cue (gone, thirteen now); the ten frames 300 to 310 (now a hold on the dark block's sentence); the hand-off into beat 7 (needs the block and its sentence, not the button). No frame number moved.
+- The "Live sync" dot blinks: **dropped, with its badge.** Showing the badge still, as the page has it, would have cost nothing to build. But the two words say the page keeps itself up to date, and it does not. And the owner's fix for it (Q13) may remove the badge; left out, the film is right either way.
+- The panel "Your stack": **changed.** The levels are real; the screen is not, and no product item promises one. It becomes the film's own diagram, like the gauge: five rows of name and dots on the canvas, no window, no title, nothing to press. No title, because the title is what makes it a screen and the caption below already says "your stack".
+- The pill is green at 4: **kept, waits for B5.** The 4 out of 5 waits for B5 already; the page's own "High matches" card counts from 4.
+- The values on the cards: **kept, wait for Q6, B10, B5.** Each was held against how the page counts its card. 3.1 is reachable: 24 whole scores adding up to 74 or 75. A test will recompute the cards from the sample list when it is built.
+- The line draws the chart: **cannot stay as "the signal, collected"**, because the chart is sixteen fixed numbers. What the line draws instead is a design task of its own: new item **V1.19**, with five candidates and no choice yet.
+
+**A correction from the main agent, mid-item.** From the review of V1.17: a product item must not leave O8 just because a picture goes. Q7 is needed by the words "your stack" and B3 by "Best matches first.", whatever happens to the pictures. The rule now written under O8: an item is on the list for as long as any row, text or picture, waits for it. Only B1 left.
+
+**Found on the way.** The page has three more fixed texts that say what the product is meant to do: the "Engine active" badge, a paragraph in the dark block, a line under the table's heading. Nobody had listed them. The film's dashboard does not draw them: new row C20.
+
+**A hole closed in the check.** The first wording of O8 said "B1 left this list". The check looks for an item's name in that text, so a row waiting for B1 again would have passed. The sentence now stands under the O8 line, not in it. Found by trying the mutation, not by reading.
+
+**The check, extended.** A new mark, "not shown", for a picture taken out: its row stays, waits for nothing, and no text it quotes may be in the storyboard. Seen failing eight ways in a copy, then removed.
+
+**Files.** `saas-video/PRODUCTION_PLAN.md` (v1.13: sections 3, 4, 6, 7.2, 7.5, 7.6, 9, 11, 13, 17, 18, 22, header), `saas-video/TODO.md`, `saas-video/scripts/check-plan.mjs`, the three root documents. No source of the film, no test, nothing rendered: the cut stays v0.7.
+
+**Checked.** `npm run check` passes: 711 plan checks, 11 tests. pytest 55 pass.
+
+**Handed on, no word changed.** To V1.14: that it runs on the viewer's machine and only while it runs, that nothing notifies, that the levels are set in the code. To V1.11: "your stack" and "Best matches first."
+
+**State.** 19 of 99 video items done. Next in the list: V1.19. Nothing committed.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-work`: fourth round, V1.16 reviewed
+
+**Asked:** "continue". The builder took V1.17 (entry below); the reviewer checked V1.16, the fix for its own two findings.
+
+**How the two were kept apart.** V1.17 changes the plan, the list and the plan check, and no source. So the reviewer read the code, the tests and the frames live, and the documents from a frozen copy (plan v1.11). It ran `npm test` but not `npm run check`, which reads the plan.
+
+**The review of V1.16.** Done and right, no *must*. It measured the strength of every leaving line on every exit frame in the lossless frames (even steps; last drawn frames at 12.5, 11.7, 10.8 and 5.9%), compared all 1350 frames with v0.6 (194 differ, all inside an entrance or an exit; holds and swaps byte for byte the same) and put sixteen changes into a copy of the timing file, each of which turned a test red. Six *like* findings, among them: with an even fade the upward travel of an exit is hardly seen any more, and no test would notice if it were removed; the test of "even steps" only bounds the largest step.
+
+**Confirmed by the main agent:** film frames 1244 and 1245 are the same picture (row 4); the text of the even-steps test (row 2); the fade in place on a sheet of frames 262 to 269 (row 1). Recorded as a table under V1 with notes on V4.2, V3.9 and V5.12. No new item: each finding belongs to work that is already listed.
+
+**Also verified, V1.17:** `npm run check` passes with 662 plan checks (the check now has a part for claims) and 11 tests; pytest 55. The register has 19 rows and the O8 line names B1, B5, Q6, B10 and, while their pictures stay, Q13, B3 and Q7. HEAD is still `7a99bfd`; nothing committed.
+
+## 2026-11-28, checkout `leadsense-video-work`: V1.17, the claims register says what is true today
+
+**Asked:** item V1.17 of the video list, and only that one. A correction, not a design decision: make the video plan's claims register (section 6) say what the product does today, complete the text of decision O8 and of one risk row. No word, storyboard row or picture of the film was to change.
+
+**Why it was needed.** The reviewer had followed the product's code instead of its README and found the register too kind in two rows and silent about nine things on screen. Its report was the starting point, not the source: every fact written into the plan was read in the code first.
+
+**What the product does today, read line by line.**
+- The hourly check sends one request: the ten newest open issues that hold one fixed word, `fastapi` (`app/services/automation.py` line 13, `app/services/github.py` lines 23 to 29). No token.
+- Each stored issue gets the stack of that word and nothing else (`github.py` line 48), and its score is the sum of the levels for that stack (`app/services/scorer.py`). So every stored lead is `fastapi`, 4.
+- The "Force sync now" route builds a lead with `score=`; the table's field is `comfort_score` (`app/api/leads.py` line 54). It fails on every new issue.
+- The chart is sixteen numbers written into the page. "Live sync" is fixed text. The pill is green from 7; a 4 is amber.
+- Run offline with the repository's Python, no server, no network: the `TypeError` of the route's line; 4 for `fastapi`, 13 for the film's three techs; the first check is 60 minutes after start.
+
+**The register now: nineteen rows.** 6 yes (four with their condition), 3 partly, 7 not yet, 2 about the viewer's world, 1 the owner's to confirm.
+- Re-marked: C4 "partly" to "not yet"; C6 "yes" to "partly".
+- Conditions: C1 (open when found), C2 (while the process runs on the viewer's machine; first check after an hour; ten results, one word), C3 ("seen" means stored), C10 (every stored lead, not every match).
+- New: "Best matches first." (not yet); "It's buried." and "Finding it is unpaid work." (about the viewer, not the product); six pictures: the button pressed, the chart drawn, the "Your stack" panel, the "Live sync" dot, the pill green at 4, the values on the cards.
+
+**The sentence that mattered most.** Fixing B5 alone changes nothing a viewer can see: the average of one level is that level, so every score is still 4. The film's beats 5 and 6 need Q6, B10 and B5 together. The note under the table says so and lists which row waits for which item.
+
+**O8 and the risk row.** Both named B5 alone. They now name B1, B5, Q6, B10, and Q13, B3, Q7 for as long as their pictures stay. The decision is the owner's and stays open; only its text is complete. The video item that asks the owner to confirm O8 before publishing (V11.1) quotes the new text.
+
+**Where the report said more than the code.** Three places, written on the item: the request does have a time limit (the library's default, five minutes); "can only read fastapi" and "every lead scores 4" hold for leads stored by the hourly check, not for a lead posted by hand; "the same time for every lead" holds within one run of the server. None changes a verdict. Could not be confirmed by anyone here: whatever depends on GitHub's side.
+
+**A check added.** The nine missing rows had passed 569 checks, because nothing compared the register with the texts on screen. The plan check now holds: rows numbered without a gap; every text of the reading-time table quoted in a claim; one mark per row; "partly" and "not yet" name what they wait for; O8 names every such item, in the plan and in the list. Seen failing six ways in a copy, then removed. What it cannot hold is written down too: whether a row is true, and whether a picture has a row.
+
+**Files.** `saas-video/PRODUCTION_PLAN.md` (v1.12: sections 6, 17, 18, one row of 22, header), `saas-video/TODO.md`, `saas-video/scripts/check-plan.mjs`, the three root documents. No source of the film, no test, nothing rendered: the cut stays v0.7.
+
+**Checked.** `npm run check` passes: 662 plan checks, 11 tests. pytest 55 pass.
+
+**Not done here, by scope.** No word changed ("Best matches first.", "your stack": V1.11, V1.14). No picture kept, changed or dropped: V1.18.
+
+**State.** 18 of 98 video items done. Next in the list: V1.18. Nothing committed.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-work`: the film's claims checked against the code
+
+**Asked:** "continue". The builder took V1.16 (entry below). The reviewer had no finished item left to check, so it got the check the script lock needs most: is every statement of the film true of the product today?
+
+**Why now.** The register of claims (plan 6) was written by the same hands as the words. Two claims had already been wrong once ("gig"; a filter called an order). After gate G1 the words are locked, and after V2 the pictures are drawn; a false claim found later costs a revision of both.
+
+**How.** Frozen copy of the plan, the list and the timing file (the builder was editing plan 8 and the timing file). The product read live, since nobody changes it. The brief said: follow the code path, do not trust the README; do not start the server or call GitHub; mark what depends on GitHub as not checked. The reviewer wrote five offline probes with the product's own fixtures.
+
+**Found.** Eight of ten claims true as worded. Three *must*:
+- The film shows the cursor pressing "Force sync now". That route fails on every new issue (`score=` passed to a model whose field is `comfort_score`; product item B1). The register said "Yes".
+- "Scores every issue against your stack" was marked "partly". Today every synced lead gets the stack `["fastapi"]` and the score 4. Decision O8 says "publish after B5"; B5 alone leaves every score at 4.
+- The chart that the film's line draws at the end of beat 6 is sixteen fixed numbers.
+Seven *like*: conditions the words leave out (the process must run on the viewer's machine; ten results per check; "seen" means stored), and pictures that do not match the page (the "Your stack" panel, the blinking dot, green at 4, card values).
+
+**Confirmed by the main agent:** the lines in `app/api/leads.py`, `app/services/automation.py`, `app/services/github.py` and `frontend/index.html` for rows 1, 2, 3, 6 and the pill colours. Not read again: the scheduler's first run, the sort order, the skills table.
+
+**Decision: two items, not one.** V1.17 makes the register true (plan 6 only, no word of the script changes): a mechanical job with a clear end. V1.18 decides picture by picture what the film may show: a design job, and for the chart possibly a new closing picture for beat 6. Mixing them would hide the design decision inside a correction. Both are before the gate, and V1.14 (the last headline) comes after them so that it works on a true register.
+
+**What stays the owner's.** O8, publishing. Its text now needs more product items than B5. V1.17 completes the text; it does not answer it. The product faults themselves (B1, B5, Q6, B10, Q13, B3, Q7) are in the root checklist already and are not video work.
+
+**Also verified, V1.16:** `npm run check` (553 plan checks, 11 tests) and pytest (55) pass; sheets of film frames 1224 to 1235 and 262 to 273 show the headline fading out in even steps and the lock-up on frame 1228, where the frame was empty before. HEAD is still `7a99bfd`; nothing committed.
+
+## 2026-11-28, checkout `leadsense-video-work`: V1.16, exits that pop and one empty frame
+
+**Asked:** item V1.16 of the video list, and only that one: two faults the bug hunt found on screen in the words-only cut.
+
+**Fault 1: a line that leaves pops.** A leaving line faded on the `exit` curve from its `until` frame to its `gone` frame, and from `gone` on nothing is drawn. That curve keeps most of its change for the last step, and the last step was the one never drawn. So the last frame a viewer saw still had the line at 58% (headlines), about 50% (captions, the label) or 29% (the last caption of beat 6). Then nothing.
+
+**Fault 2: one empty frame in beat 7.** A line that fades in was at zero strength on its `enter` frame. The headline's `gone` and the lock-up's `enter` are the same frame, so that frame had neither. The same shift made every fading line arrive one frame later than the storyboard says.
+
+**One cause under both.** Nobody had written down what the four frame numbers of a line mean. The code read `enter` as "the curve starts here" (so: nothing yet) and `gone` as "nothing from here" (so: the curve's end is never seen). Each reading is defensible; together they lose a frame at one end and hide a step at the other.
+
+**Decision (the agent's, video decision O12).**
+- `enter` is the first frame with something to see. `gone` is the first frame with nothing. `readable` is the first frame complete and at rest; `until` the last frame at rest.
+- An entrance curve is therefore anchored one frame before `enter`; an exit curve ends on `gone`.
+- A line that leaves keeps the `exit` curve for its travel and fades in even steps.
+
+**Why even steps.** The fault was a big last step. The smallest possible biggest step is the even one: an eighth on an 8-frame exit. A soft curve has a small last step but takes a quarter in the middle.
+
+**Why not "end the exit one frame early".** It only moves the pop one frame earlier, and with an entrance still invisible on its first frame beat 7 would have had two empty frames. The brief warned of this trap; the chosen rule does not meet it, because the exit still ends on `gone` and the entrance shows on `enter`.
+
+**Why entrances keep their fast curve.** A quick start is what an entrance is for. The fault there was the frame, not the shape.
+
+**Measured on the rendered frames, last frame drawn, before and after.** Headlines 58% then 13%. Second caption of beat 4: 54% then 11%. Caption and label of beat 5: 50% then 11%. Last caption of beat 6: 29% then 6%.
+
+**Beat 7.** Film frame 1227: headline at 13%. 1228: wordmark and tagline at 46% (was empty). 1229: both at 72%. The first frame of the beat, 1140, had no words either; it now shows the first word.
+
+**Done, plan first.** Video plan v1.11 (sections 8.3, 8.4, 8.5, 16, 22, header). Video list: decision log, V1.16 ticked with its result, rows 5 and 6 of the bug hunt closed. Code: `saas-video/src/timeline.ts` (the fade, one anchor for every entrance, and two small functions for rising words and typed characters, moved out of the component so they can be tested), `saas-video/src/TextAnimatic.tsx` (draws from them), `saas-video/tests/timeline.test.mjs`. Cut name in `saas-video/HOW_TO_PLAY.md` and `saas-video/README.md`.
+
+**Tests.** Three new, 11 in all: a line can be seen on its first frame and is whole on `readable`; no step of an exit is bigger than an eighth; beat 7 has no frame without words. "Seen" means above a tenth of full strength, not merely "the function returned something". All three were seen failing on a copy with the old behaviour put back; that copy was first shown to equal the committed file at 2527 states.
+
+**A second pass on my own change.** The first version typed the address so that its last character arrived one frame before the plan's frame. No test failed and no hold got shorter, but it broke the definition just written ("`readable` is the first frame complete"). Re-anchored: first character on `enter`, last on `readable`; a test now holds it. It cut the changed frames from 224 to 194.
+
+**Checked.**
+- Every frame against the saved frames of v0.6: 1156 of 1350 byte for byte the same. The 194 that differ all lie inside an entrance or an exit, computed from the timing file frame by frame. No hold frame, no swap frame.
+- Looked at in full size: 113, 391, 1139, 1227, 1228. One-frame sheets of the last three frames of each exit, of an entrance from the left and one from below, of 1224 to 1232 and of the address's first character.
+- `saas-video/out/leadsense-text-animatic-v0.7.mp4`: 1350 frames, 45.0 s, 1920×1080, 30 fps, h264, 11 s to render. Earlier cuts left in place.
+- `npm run check` passes: 553 plan checks, 11 tests. pytest 55 pass.
+
+**Not judged.** How the even fade feels at speed: frames only. **Not done here.** The four checks that can lie (V3.9 to V3.12), the logo reveal (V5.3), the words of beat 7 (V1.14).
+
+**State.** 17 of 96 video items done. Next in the list: V1.14. Nothing committed.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-work`: bug hunt across the video
+
+**Asked:** "check for any bugs or errors in the video".
+
+**Who did what.** The builder was idle, so the reviewer read the live files this time. Its brief: defects, not taste; what the routine checks cannot see; reproduce where possible; write only into its own folder. The main agent ran the routine checks at the same time (`npm run check`: 531 plan checks and 8 tests; `npm run check:frames` on `TextAnimatic` and `LeadSensePromo`; pytest 55) and made its own sheets of the beat boundaries. All of those passed, which is the point of what follows.
+
+**Found: ten defects.**
+- On screen, small (3). Every exit in the text animatic is cut off at about half strength, because a line is removed on its `gone` frame while the exit curve keeps most of its change for the last step. One empty frame in beat 7 (film 1228) between the headline and the lock-up, because both share local frame 88 and a fading line is invisible on its first frame. In the logo reveal the resting tile jumps 108 px in one frame when the wordmark's box opens.
+- Checks that lie (4). The tests pass when lines are never drawn or drawn off the frame. The plan check passes when a reading row contradicts the storyboard. A 25 fps, 54 s film passes all tests. The frame check cannot see an empty frame in the text animatic, because the corner label is on every frame.
+- Fragile or stale (3). No colour matrix in the MP4. The contact sheet shows wrong pictures past the end. A comment and two guide lines that are no longer true.
+
+**How each was confirmed.** Rows 5 and 6 on a sheet of film frames 1224 to 1235 and 258 to 292 (the headline at about 58%, then nothing, then the lock-up at 50%). Rows 1 to 4 by reading the test, lines 136 to 141 of the plan check and the `isBlank` function, and by the main agent's own frame check, which said "empty frames: none" for a cut with 100 wordless frames. Row 7 by the curve on the box width in `LogoReveal.tsx`; the jump itself was not measured a second time. Row 8 was not checked again.
+
+**Decision: record, do not fix.** The owner's rule is one task at a time and large tasks split into the list. So the findings became a table and five new items, each small enough for one request: V1.16 (the two faults on screen in the text animatic; placed before V1.14, so it is the next item, because V1.14 changes the same beat) and V3.9 to V3.12 (one per lying check, before gate G3). The rest are notes on the items that will touch those files. Counts: 16 of 96.
+
+**Trade-off.** The four checks could have been one item. Split in four, each has one mutation that must turn it red, which is a clearer "done" than "the checks are better".
+
+**Checked afterwards:** `npm run check` and pytest pass with the new counts; HEAD is still `7a99bfd`; nothing committed.
+
+## 2026-11-28, checkout `leadsense-video-work`: second round of the two agents, V1.12 reviewed
+
+**Asked:** "continue". The same two agents got one task each: `builder` V1.13 (its own entry below), `reviewer` the check of V1.12.
+
+**Frozen copy again.** Before either started: plan v1.9, the list, the timing file, its test, the two guides, the cut v0.5 and its 1350 lossless frames went to `.venv/tmp/review/snapshot-v112/`. The first copy (v1.8, v0.4) stayed as the state before the change, so the reviewer could compare the two without reading a live file.
+
+**The review of V1.12.** Done and right, no *must*. Six *like* findings, each looked up before it was written down (the pattern of the banned-words test, plan line 98, the three "gig" in the root README). Two are strong: "Your next lead" can first be read as a person, and the cold read of V1.15 as written cannot report a first reading because it shows every frame at once. They are a table under V1 in the list, with notes on V1.14, V1.15, V1.11 and V9.3.
+
+**A conflict found, not decided.** V1.15 asks for a fresh subagent that has not seen the plan. The owner's rule is two agents and never more, and both know the plan. That is the owner's rule to keep or to bend, so the item now says it waits for the owner to name the cold reader.
+
+**Checked after both finished:** HEAD is still `7a99bfd`, nothing staged or stashed; `npm run check` passes with 8 tests; pytest 55 passed; v0.4 and v0.5 are untouched and v0.6 exists; frame 900 of v0.6 looked at ("Every lead in one dashboard." on one row).
+
+**Not done:** nothing is committed. V1.13 has not been reviewed yet.
+
+## 2026-11-28, checkout `leadsense-video-work`: V1.13, the caption over the dashboard
+
+**Asked:** item V1.13 of the video list, and only that one. Two parts: the caption "One focused pipeline." (keep it with a reason, or replace it), and four stale wordings in the plan that the review of V1.10 found.
+
+**What the product shows.** Read: `frontend/index.html` and `app/api/leads.py`. The dashboard is one page. `GET /leads/` returns every stored lead, no limit; the page loads them all, counts them in "Total opportunities" and shows eight rows at a time. The words "one focused pipeline" are the dashboard's own: they end the sentence in its dark block, and a section is headed "Pipeline health". So keeping the line had better ground than "one chart card".
+
+**Decision: replaced.** "Every lead in one dashboard."
+- It lost anyway because two readers, independently, read "pipeline" as CI/CD and found "focused" empty. The plan itself had to write "(the dashboard)" after the phrase to explain it.
+- The new line answers the beat's question, "What do I get?".
+- "Lead" is the film's noun since V1.12. What was buried in beat 2 is found here.
+- "Dashboard" is the plain name. It names the whole thing, which the camera only shows in parts.
+- "Every" is true (new claim C10), and the picture proves it when the total counts to 24.
+
+**Not taken.** "Your best leads, in one place." ("best" twice in a row with the next caption, and not yet true while every row is shown). "Every match in one dashboard." ("match" twice in a row; a third noun). "Every lead in one place." and "All your leads in one place." ("place" names nothing).
+
+**Cost, written down.** Five words where there were three, so the script has 52 words, not 50. The plan now gives the total as the sum of its script table and says why it changed; the number was not allowed to choose the line. "Every" is now in three captions. The caption still stays 188 frames and needs 56; that belongs to the items that judge long captions with the picture under them.
+
+**The four wordings.** Plan 16 and 8.2 said "script line" and "headline or caption" where the rule covers every row of the reading-time table. Plan 22 said the test file has six cases; it now says "six at first" and points to `npm test`, so it cannot go stale again. Plan 5 said the label "Comfort score" keeps the dashboard's wording; the dashboard never shows the word, it is the README's.
+
+**Done, plan first.** Video plan v1.10 (sections 2, 5, 6, 8.2, 9, 16, 22, header). Video list: decision log, V1.13 ticked with its result, rows 7, 14 and 18 of the first review and rows 3 and 4 of the review of V1.10 closed, notes on V1.11 and V3.6. Code: `saas-video/src/timeline.ts`, `saas-video/tests/timeline.test.mjs`. The cut's name in `saas-video/HOW_TO_PLAY.md` and `saas-video/README.md`.
+
+**Tests.** Still 8 cases; three extended: the caption by its words, no line may say "pipeline", a caption is one row (it has to pass through a one-row window in a swap). Seen failing twice in a scratch copy, then removed.
+
+**Checked.**
+- Every frame against the saved frames of v0.5: 1138 of 1350 byte for byte the same. The 212 that differ are 831 to 1042: the caption, from its first visible frame until the swap has pushed it out.
+- Frames 844 to 1032 are one picture: the hold, 188 frames. The swap's frames did not move.
+- Frames 900 and 1039 in full size; one-frame sheets of the entrance and of the swap. The caption spans x 144 to 1259, well inside the margins.
+- `saas-video/out/leadsense-text-animatic-v0.6.mp4`: 1350 frames, 45.0 s, 1920×1080, 30 fps, h264, 11 s to render. v0.4 and v0.5 left in place.
+- `npm run check` passes: 529 plan checks, 8 tests. pytest 55 pass.
+
+**Found on the way, not changed.** "Best matches first." appears as the cursor sets the filter "Score 4+". A filter leaves the best matches; it does not put them first. The dashboard's order is newest first unless the sort is set to "Highest score". Written onto V1.11, which decides every line word for word.
+
+**Corrected from the brief.** The 50-word total was said to be tested. It is not: only the plan states it.
+
+**State.** 16 of 91 video items done. Next in the list: V1.14. Nothing committed.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-work`: two agents set up, V1.10 reviewed
+
+**Asked:** start two agents and never more than two, reuse them, give each a role and one task at a time; a task that grows too large is split into items of the list; never look up AI models or benchmarks online; never change the history.
+
+**Set up.** This checkout had no `node_modules`, `.venv` or `out/`. Built both inside the repository (`npm ci`, `.venv` with pip and no cache), ran the baseline (`npm run check` 500 plan checks and 7 tests, pytest 55) and rendered the cut v0.4 again from the committed source.
+
+**The two agents.** `builder`: one item of `saas-video/TODO.md` per assignment, the only writer of tracked files, keeps the plan, the list and the three root documents current. `reviewer`: an independent check of one finished item, reads only, writes under the git-ignored `.venv/tmp/review/`. Both were told: one task, stay inside the repository, no git writes of any kind, nothing looked up online, no further agents. First tasks: builder V1.12 (entry below), reviewer V1.10.
+
+**Why the reviewer got a frozen copy.** The two work at the same time. A reviewer that reads `src/` or runs `npm run check` while the builder edits measures half-finished work. So plan, list, timing file, its test and the MP4 were copied to `.venv/tmp/review/snapshot/` before either started, and the builder was told to leave v0.4 alone and give its cut a new number (v0.5).
+
+**The review of V1.10.** Done and right, no *must*. Five *like* findings, each looked at again before it was written down (label timing in `src/timeline.ts`, the plan lines, the dashboard and README for the term "Comfort score", the word count from `LINES`: 40, 46, 47, 50 depending on what is counted). They are a table under V1 in the list, with notes on V1.13, V1.11, V2.6 and V3.3. No item was added and no count changed.
+
+**Checked after both finished:** `git rev-parse HEAD` is still `7a99bfd` and nothing is staged or stashed; `npm run check` passes (plan checks and 8 tests); pytest 55 passed; the v0.4 file is untouched and v0.5 exists.
+
+**Not done:** nothing is committed (decision O10, and the owner's rule on history). V1.12 itself has not been reviewed yet.
+
+## 2026-11-28, checkout `leadsense-video-work`: V1.12, the hook's claim
+
+**Asked:** item V1.12 of the video list, and only that one: the last *must* verdict of the independent review. The film opened with "Your next gig is already on GitHub." Two readers who had not seen each other's notes said it promises paid work that nothing in the film backs up. The design decision is the agent's (video decision O12).
+
+**Truth first.** Read again: `README.md`, `app/services/github.py`, `app/db/models.py`, `frontend/index.html`. The product searches GitHub for `"<keyword>" state:open type:issue` and stores what it finds. It has no way to tell a paid issue from any other. So the claim the hook really made, "paid work for you is among the open issues", had nothing to put in the "source" column of the claims register. Marked honestly it was "not backed". The register only had the weaker claim "opportunities are open issues", which is true and is not what the line said.
+
+**The three ways on the item.**
+- (a) Keep the hook, explain it in a later line. Rejected: a later line can say what is scored; it cannot make an issue paid.
+- (c) Keep it and write down why it is fair. Rejected: two readers flagged it independently, and the audience is one that distrusts marketing.
+- (b) Change the hook to what the product does. Taken.
+
+**The word.** "Your next lead is already on GitHub." One word changed.
+- True as worded: a lead is a possibility, not an offer.
+- It is the product's own word for an issue it has found: the name LeadSense, the `Lead` table, "Search leads" on the dashboard. The name that appears nine seconds later now explains itself.
+- Same seven words, same break after the subject, and "It's buried." in the next beat still has a noun to point at.
+- The stake stays where it is true: "Finding it is unpaid work." is about the searching.
+
+**Candidates not taken.** "Your next gig could be on GitHub." (a hedge, and the gig is still unexplained). "An issue on GitHub needs your stack." (reads as a call for volunteers). "Someone on GitHub needs your stack." (leaves "It's buried." without a noun). "Somewhere on GitHub, an issue fits you." (39 characters need 78 frames; the hold has 72). The two examples written on the item were eight words each, one over the plan's own rule; found by counting.
+
+**Cost, written down.** "Lead" pulls less than "gig". It can be read for a moment as a person (a team lead). And 36 characters need 72 frames where 35 needed 70: the hook's hold is 72, so its two spare frames are gone. The reading rule still holds.
+
+**Done, plan first.**
+- Video plan v1.9: claim C9 in the register, with a note on what the old hook claimed; one more rule for the words ("the words promise only what the product does"); script table, reading-time table, the concept's one-line idea, the storyboard of beat 1, the drawer of alternatives, the header rows.
+- Video list: decision log row with the reasons; V1.12 ticked with its result; row 5 of the review table closed; notes on V1.15 (what the fresh reader is asked now) and V3.3 (a sixth line with no spare frame).
+- Code: `saas-video/src/timeline.ts` (text and rows of beat 1), `saas-video/src/qa/HeadlineBreaks.tsx` (the two beat 1 candidates in the new words), `saas-video/tests/timeline.test.mjs` (one more case).
+- Cut name v0.4 changed to v0.5 in `saas-video/HOW_TO_PLAY.md` and `saas-video/README.md`.
+
+**The new test.** "The words promise only what the product does": the hook's text and rows; no line holds "gig", "paid", "free" or "open source"; no line has more than seven words. Seen failing twice in a scratch copy (removed): on the old words, and with "gigs" put into a caption.
+
+**Checked.**
+- All 1350 frames of the old cut were rendered before any code changed, and all of the new one after. 1243 are byte for byte the same. The 107 that differ are 7 to 113: the hook and nothing else.
+- Frames 34 to 106 of the new cut are one picture (the hold). Frames 18, 60 and 111 looked at in full size; a sheet of beat 1, every fourth frame; the frame check.
+- The widest row, "is already on GitHub.", has no changed word and measures the same in both cuts.
+- `saas-video/out/leadsense-text-animatic-v0.5.mp4`: 1350 frames, 45.0 s, 1920×1080, 30 fps, h264, 11 s to render. The v0.4 file was left in place.
+- `npm run check` passes: 507 plan checks, 8 tests. pytest 55 pass.
+
+**Not judged.** Whether "lead" stops the scroll, and whether it is misread. The one who chose a word cannot judge its pull; it goes to the fresh reader of V1.15.
+
+**Seen and left alone.** `README.md` calls the product a "gig-tracking platform", and the brief in the video plan says paid work exists in public issue trackers. Neither is on screen. The first is the owner's.
+
+**State.** 15 of 91 video items done. No *must* verdict is open. Next in the list: V1.13. Nothing committed.
+
+---
+
 ## 2026-11-28, checkout `leadsense-video-dev`: background tasks and automations checked, nothing to close
 
 **Asked:** close or delete any background task or automation.

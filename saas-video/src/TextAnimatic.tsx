@@ -1,25 +1,23 @@
 import type { CSSProperties } from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { displayFont, sansFont } from "./fonts";
 import {
   BEATS,
   LINES,
-  ENTER,
   RISE_PX,
   TOTAL_FRAMES,
   TYPE_SIZE,
   beatStart,
   lineBox,
   lineState,
+  typedCharacters,
   typeSize,
+  wordProgress,
   type Line,
   type LineRole,
   type LineState,
   type World,
 } from "./timeline";
-
-const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const WORD_RISE = 10;
 
 export const WORLD: Record<
   World,
@@ -59,10 +57,6 @@ const across = (line: Line): CSSProperties =>
     : { left: 0, width: 1920, textAlign: "center" };
 
 const Words = ({ line, frame }: { line: Line; frame: number }) => {
-  const count = line.rows.join(" ").split(" ").length;
-  const rise = Math.min(WORD_RISE, line.readable - line.enter);
-  const stagger =
-    count > 1 ? (line.readable - line.enter - rise) / (count - 1) : 0;
   let index = 0;
 
   return (
@@ -70,14 +64,7 @@ const Words = ({ line, frame }: { line: Line; frame: number }) => {
       {line.rows.map((row) => (
         <div key={row}>
           {row.split(" ").map((word, i) => {
-            const start = line.enter + index++ * stagger;
-            const landed =
-              line.entrance === "words"
-                ? interpolate(frame, [start, start + rise], [0, 1], {
-                    ...CLAMP,
-                    easing: ENTER,
-                  })
-                : 1;
+            const landed = wordProgress(line, index++, frame);
             return (
               <span key={word + i}>
                 {i > 0 ? " " : null}
@@ -110,17 +97,7 @@ export const LineView = ({
   state: LineState;
   world: World;
 }) => {
-  const typed =
-    line.entrance === "type"
-      ? Math.floor(
-          interpolate(
-            frame,
-            [line.enter, line.readable],
-            [0, line.text.length],
-            CLAMP,
-          ),
-        )
-      : line.text.length;
+  const typed = typedCharacters(line, frame);
   const { strong, soft } = WORLD[world];
   const box = lineBox(line);
   const windowTop = state.window ? state.window.top : 0;

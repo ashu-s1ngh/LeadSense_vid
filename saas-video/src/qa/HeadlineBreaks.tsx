@@ -32,11 +32,12 @@ const candidate = (
   },
 });
 
-// Line breaks considered for the two-line headlines (plan 5, todo V1.7).
+// Line breaks considered for the two-line headlines (plan 5, todo V1.7), in
+// the words in use: the hook says "lead" since todo V1.12.
 export const CANDIDATES = [
-  candidate("Beat 1, before", ["Your next gig is", "already on GitHub."]),
+  candidate("Beat 1, before", ["Your next lead is", "already on GitHub."]),
   candidate("Beat 1, by phrase (chosen)", [
-    "Your next gig",
+    "Your next lead",
     "is already on GitHub.",
   ]),
   candidate("Beat 2, before", ["Finding it is", "unpaid work."]),

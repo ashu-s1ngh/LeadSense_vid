@@ -1,6 +1,6 @@
 # LeadSense product video: production plan
 
-Version 1.8, 2026-11-28 (1.1: reading rule made measurable, five beats re-timed; 1.2: working method, automatic checks, a text animatic before the script is locked, gate criteria, sound decided before the timing lock; 1.3: a second round of research, papers and standards, in sections 3, 16 and 21, and owner decision O11; 1.4: the owner handed the design decisions to the agent (decision O12), gates G1 to G3 are closed by the agent after an independent review (sections 13 and 15), and tests of the timing file are specified (section 22); 1.5: a swap of two lines is one push (section 8.4; beats 2, 4 and 6), decided by the agent under O12; 1.6: the tests of the timing file exist and run inside `npm run check` (section 22); 1.7: headlines break between phrases, and the headline of beat 7 is one line at 104 px (sections 5, 7.3 and 9), decided by the agent under O12; 1.8: after the independent review of the text animatic, the rules for the words say what is meant (section 5), and the reading-time table holds every text a viewer has to read, fifteen rows, with the label on the gauge and the lock-up of the end card. The rest of the storyboard and the motion rules are not changed yet: the todo items do that, plan first). Written from the seat of the creative director and motion designer.
+Version 1.13, 2026-11-28 (1.1: reading rule made measurable, five beats re-timed; 1.2: working method, automatic checks, a text animatic before the script is locked, gate criteria, sound decided before the timing lock; 1.3: a second round of research, papers and standards, in sections 3, 16 and 21, and owner decision O11; 1.4: the owner handed the design decisions to the agent (decision O12), gates G1 to G3 are closed by the agent after an independent review (sections 13 and 15), and tests of the timing file are specified (section 22); 1.5: a swap of two lines is one push (section 8.4; beats 2, 4 and 6), decided by the agent under O12; 1.6: the tests of the timing file exist and run inside `npm run check` (section 22); 1.7: headlines break between phrases, and the headline of beat 7 is one line at 104 px (sections 5, 7.3 and 9), decided by the agent under O12; 1.8: after the independent review of the text animatic, the rules for the words say what is meant (section 5), and the reading-time table holds every text a viewer has to read, fifteen rows, with the label on the gauge and the lock-up of the end card; 1.9: the hook says "lead", not "gig", because the product cannot know whether an issue is paid (sections 4, 5, 6 and 9; claim C9), decided by the agent under O12; 1.10: the first caption of beat 6 reads "Every lead in one dashboard." in place of "One focused pipeline.", the script has 52 words (sections 2, 5, 6 and 9; claim C10), decided by the agent under O12, and four wordings left behind by 1.8 are brought up to date (sections 5, 8.2, 16 and 22); 1.11: what a frame number means, and a line that leaves fades in even steps (sections 8.3, 8.4, 8.5, 16 and 22), decided by the agent under O12 after a bug hunt found exits that pop and one empty frame in beat 7; 1.12: the claims register says what is true today, after an independent check against the product's code: C4 and C6 re-marked, conditions on C1, C2, C3 and C10, nine new rows (three texts, six pictures), and decision O8 and one risk row name every product item the film waits for (sections 6, 17 and 18); a correction, no word and no picture of the film changed; 1.13: the six pictures the product does not back today are decided one by one, by the agent under O12: the press on "Force sync now" and the "Live sync" badge are out of the film, the "Your stack" panel becomes the film's own skill list without a title, the green pill at 4 and the values on the cards stay and wait with the score, and the chart goes to an item of its own (sections 3, 4, 6, 7.2, 7.5, 7.6, 9, 11, 13, 17, 18 and 22); three sentences of the page that state what the product does are never drawn in the film (claim C20); decision O8 no longer names B1, because no row of the register waits for it any more; no word of the script and no frame number changed. The rest of the storyboard and the motion rules are not changed yet: the todo items do that, plan first). Written from the seat of the creative director and motion designer.
 This is the master document for the video. The work list that follows from it is `TODO.md` in this folder.
 
 | | |
@@ -8,8 +8,8 @@ This is the master document for the video. The work list that follows from it is
 | Working title | "Signal in the noise" |
 | Master | 45 seconds, 1920×1080, 30 fps, no voice-over, works with the sound off |
 | Made with | Remotion (React code in `src/`), rendered to MP4 |
-| Status | Plan written and machine-checked (`npm run check`). Project and review tools set up. The text animatic exists (`TextAnimatic`, 45 s, words only; v0.4: swaps fixed, headlines broken by phrase, every text a viewer reads in the cut). Its timing file has tests (`npm test`). Beat 3 (logo reveal) has a first pass. Nothing else is animated. |
-| Next gate | G1, script lock. Since decision O12 the agent closes it: swaps fixed (done), timing file tested (done), headline breaks set (done), an independent review with no "must" open (review done on v0.3: one still open, the hook's claim), O1 and O2 decided with reasons (todo V1.12 to V1.15, V1.11, then V1.5). O5 and O10 stay the owner's, on their defaults (section 17) |
+| Status | Plan written and machine-checked (`npm run check`). Project and review tools set up. The text animatic exists (`TextAnimatic`, 45 s, words only; v0.7: swaps fixed, headlines broken by phrase, every text a viewer reads in the cut, the hook true as worded, the caption of beat 6 in plain words, exits that fade and no empty frame in beat 7). Its timing file has tests (`npm test`). The claims register says what the product does today, and five of the six pictures it does not back are decided (section 6); the sixth, the chart, is todo V1.19. Beat 3 (logo reveal) has a first pass. Nothing else is animated. |
+| Next gate | G1, script lock. Since decision O12 the agent closes it: swaps fixed (done), timing file tested (done), headline breaks set (done), an independent review with no "must" open (review done on v0.3: its four are closed, the last one, the hook's claim, in v0.5; the check of the claims of 2026-11-28: the register is corrected and five of the six pictures are decided; one picture is open, the chart, in todo V1.19), O1 and O2 decided with reasons (todo V1.19, V1.14, V1.15, V1.11, then V1.5). O5 and O10 stay the owner's, on their defaults (section 17) |
 
 Contents: 1 how to use this file · 2 creative brief · 3 what the research says · 4 concept · 5 script · 6 claims register · 7 art direction · 8 motion language · 9 storyboard · 10 hand-offs between beats · 11 sound · 12 deliverables · 13 lifecycle and gates · 14 technical pipeline · 15 reviews and changes · 16 quality checks · 17 owner decisions · 18 risks · 19 publishing and measuring · 20 after delivery · 21 sources · 22 working method
 
@@ -39,7 +39,7 @@ Contents: 1 how to use this file · 2 creative brief · 3 what the research says
 **Supporting points, three at most.**
 1. It watches for you (checks GitHub every hour, skips duplicates).
 2. It scores every issue against your stack (comfort score, 0 to 5).
-3. It puts the best matches in one focused pipeline (the dashboard).
+3. It puts every lead in one dashboard, the best matches first.
 
 **What the viewer should do.** One action: open the repository. The address is on screen at the end.
 
@@ -106,8 +106,8 @@ Read this table with one caution. These studies are about subtitles, data graphi
 | R10 | **Brand early, in pulses, off-centre.** In 31 commercials seen by nearly 2,000 people, a brand in the centre of the screen increased zapping, its size did not, and showing it in short pulses instead of long blocks reduced zapping. Google's guidance from its own data: brand from the start and throughout. | Teixeira, Wedel & Pieters 2010; Google Ads Help (figures from Google and Kantar 2021: a vendor's claim) | The brand first appears at 0:09 and is absent again in beat 5. A long logo opening is still wrong (first table). A small wordmark off-centre in beats 1, 2 and 5 is a different thing and may be right. It changes the look, so it is the owner's choice: decision O11, shown as two versions of style frame SF-1. | O11, V2.2 |
 | R11 | **Say what to do.** The same guidance: include a call to action and say what the viewer should do. | Google Ads Help | The end card shows an address and no verb. A question for gate G1, with the script: for example "Get it on GitHub" above the address. | V1.5 |
 | R12 | **Sound off.** In a 2019 survey 69% said they watch video without sound in public places, and 80% said captions make them more likely to watch to the end. | Verizon Media and Publicis Media 2019, as reported by Forbes (a survey of what people say they do) | Supports the choice already made: no voice, the text carries the story. No new work. | none |
-| R13 | **How long interface motion lasts.** Most interface animation should last 100 to 500 ms: feedback about 100 ms, larger changes 200 to 300 ms. Arriving takes a little longer than leaving. Ease out when arriving, ease in when leaving. Arcs look more natural than straight diagonals. | Nielsen Norman Group 2020 | The film's own tokens (enter 400 to 600 ms, travel 600 to 800 ms) are for a viewer who watches, not a user who waits, and stay. Easing directions and arcs already match. One change: what the product itself does on screen (the click, the filter label changing, the button press) takes 3 to 9 frames, as it would in the real interface. | V4.3, V5.10, V5.11 |
-| R14 | **Colour is never the only carrier.** WCAG 1.4.1: colour must not be the only visual means of conveying information. | W3C, WCAG 2.2 | The score pill (green, amber, grey) also shows its number and the refused duplicate also gets a strike-through. To check: the row that "lights up", the tick, the "Live sync" dot. The stills are looked at in grey and with a red-green simulation. | V2.15 |
+| R13 | **How long interface motion lasts.** Most interface animation should last 100 to 500 ms: feedback about 100 ms, larger changes 200 to 300 ms. Arriving takes a little longer than leaving. Ease out when arriving, ease in when leaving. Arcs look more natural than straight diagonals. | Nielsen Norman Group 2020 | The film's own tokens (enter 400 to 600 ms, travel 600 to 800 ms) are for a viewer who watches, not a user who waits, and stay. Easing directions and arcs already match. One change: what the product itself does on screen (the click, the filter label changing, the button press; no button is pressed since todo V1.18) takes 3 to 9 frames, as it would in the real interface. | V4.3, V5.10, V5.11 |
+| R14 | **Colour is never the only carrier.** WCAG 1.4.1: colour must not be the only visual means of conveying information. | W3C, WCAG 2.2 | The score pill (green, amber, grey) also shows its number and the refused duplicate also gets a strike-through. To check: the row that "lights up", the tick, the "Live sync" dot (not in the film since todo V1.18). The stills are looked at in grey and with a red-green simulation. | V2.15 |
 | R15 | **A silent film needs a text alternative; a loop needs a stop.** WCAG 1.2.1: video without audio needs a text or audio alternative with the same information. WCAG 2.2.2: anything that moves for more than five seconds, starts by itself and sits beside other content needs a way to pause, stop or hide it. | W3C, WCAG 2.2 | The description (V10.8) is written as that alternative: every line of on-screen text and what happens, in order. The README must not hold a GIF that loops for ever, because a GIF cannot be paused: use a still that links to the video, or a player with controls. | V10.8, V10.3, V11.1 |
 | R16 | **Large moving fields.** Writers on motion sensitivity name three triggers: movement over a large part of the screen, things moving in different directions or at different speeds, and long distances covered. | Val Head 2015; also noted by Nielsen Norman Group 2020 | Beats 1 and 2 are that: rows crossing the whole frame at different speeds, then the whole world shrinking to 0.42. In beat 1 the rows are dimmed to 30% under the headline; in beat 2 they are at full strength and half as fast again. Add a top speed for a row, keep the stream dimmed whenever text is up, and never autoplay the film on a page. | V5.1, V5.2, V11.1 |
 | R17 | **About five viewers.** One round of testing needs about five people; more adds little. | Nielsen 2000 | The plan shows the animatic to one person. Make it three to five, with the questions fixed beforehand. | V3.7, V3.4 |
@@ -118,7 +118,7 @@ Read this table with one caution. These studies are about subtitles, data graphi
 
 ## 4. Concept: "Signal in the noise"
 
-**The idea in one line.** GitHub is noise; your next gig is a signal in it; LeadSense is the instrument that picks it up.
+**The idea in one line.** GitHub is noise; your next lead is a signal in it; LeadSense is the instrument that picks it up.
 
 **Why this idea.** It is already in the product. The logo is a pulse line. The tagline on the dashboard is "Keep your opportunity radar on." The dashboard's main card is a line chart. The video does not need to borrow a metaphor; it only has to follow the product's own line.
 
@@ -131,10 +131,12 @@ Read this table with one caution. These studies are about subtitles, data graphi
 | 3 Reveal | a spike: it becomes the pulse in the logo | LeadSense picks up the signal |
 | 4 Watch | a ring around the logo that fills like a clock | it checks every hour |
 | 5 Score | connectors from the issue's tech to your skills, then a gauge | it measures the fit |
-| 6 Pipeline | the chart line on the dashboard | the signal, collected |
+| 6 Pipeline | open (todo V1.19). Until then: the chart line on the dashboard, which the page draws from fixed numbers (claim C15) | the signal, collected: a meaning the chart cannot carry while it is decoration |
 | 7 Call to action | the pulse in the logo again, beating once | always on |
 
 **What the viewer feels.** Beats 1 and 2: recognition ("that's my evenings"). Beat 3: relief. Beats 4 to 6: "it actually does the thing". Beat 7: "where do I get it".
+
+**The line's last object.** In beat 6 the line was to draw the chart on the dashboard. The page draws that chart from sixteen fixed numbers, the same for any data (product item Q13), so as "the signal, collected" it would show decoration as the viewer's leads. It cannot stay under that meaning (todo V1.18). The line still has to be something in beat 6: what, a new object or this chart once the product draws it from the leads, is a design task of its own, todo V1.19.
 
 **What this concept rules out.** Mascots, people, 3D, gradient blobs, stock icons, typed-out feature lists, and any scene that does not contain the line.
 
@@ -146,30 +148,31 @@ There is no narrator. These lines are the text a viewer reads, word for word. Ch
 
 | Beat | Time | Text on screen | Words |
 |---|---|---|---|
-| 1 Hook | 0:00–0:04 | **Your next gig is already on GitHub.** | 7 |
+| 1 Hook | 0:00–0:04 | **Your next lead is already on GitHub.** | 7 |
 | 2 Problem | 0:04–0:09 | **It's buried.** then **Finding it is unpaid work.** | 2 + 5 |
 | 3 Reveal | 0:09–0:12.5 | **LeadSense** / Keep your opportunity radar on. | 1 + 5 |
 | 4 Watch | 0:12.5–0:19 | **Checks GitHub every hour.** then **Skips what you've already seen.** | 4 + 5 |
 | 5 Score | 0:19–0:27 | **Scores every issue against your stack.** and, on the gauge, the label Comfort score 4 / 5 | 6 + 3 |
-| 6 Pipeline | 0:27–0:38 | **One focused pipeline.** then **Best matches first.** | 3 + 3 |
+| 6 Pipeline | 0:27–0:38 | **Every lead in one dashboard.** then **Best matches first.** | 5 + 3 |
 | 7 Call to action | 0:38–0:45 | **Keep your opportunity radar on.** which shrinks to become the tagline of the end card: LeadSense / Keep your opportunity radar on. / github.com/ashu-s1ngh/LeadSense | 5, then 1 + the same 5 + address |
 
 Bold: headlines and captions. Plain: the other text a viewer reads, which is the wordmark, the tagline under it, the label on the gauge and the address.
 
-Total: 50 words in 45 seconds (the tagline counted once in beat 7; the address is not counted), a little over one word per second. A narrated video runs at about 2.5 words per second; text on screen must be much slower, because the viewer is also watching the picture.
+Total: 52 words in 45 seconds, the sum of the last column: 7, 7, 6, 9, 9, 8 and 6 (the tagline counted once in beat 7; the address is not counted). It was 50 until the caption of beat 6 went from three words to five (todo V1.13). A little over one word per second. A narrated video runs at about 2.5 words per second; text on screen must be much slower, because the viewer is also watching the picture.
 
 **Rules for the words.**
 - Seven words or fewer in a line. A headline is a full sentence. A caption may be a clipped sentence, without its subject ("Checks GitHub every hour.") or without a verb ("Best matches first."), as long as it reads complete beside its picture.
 - **Line breaks.** A headline on two rows breaks between phrases: after the subject, before a preposition, at a comma. It never breaks between an article and its noun, an adjective and its noun, the two parts of a compound ("opportunity radar"), a possessive and its noun ("your radar"), or an auxiliary and its verb. The rows are of similar length, the upper one the shorter if they differ. Sense comes before shape. A headline with no such break stays on one row, at the largest size that keeps it 50 px or more inside the safe margins (research R2 in section 3). The breaks in use are written into each beat in section 9.
 - One sentence to read at a time. Three things do not count as a second sentence: the wordmark with its tagline is one unit (beats 3 and 7); a label inside the picture belongs to the picture (the gauge of beat 5); and the end card holds wordmark, tagline and address together and stays to the last frame. **Reading rule:** counted from the frame its last word has landed until it starts to leave, a line stays for 2 frames per character (15 characters per second, slower than the 17 to 20 used for film subtitles) and never less than 45 frames (1.5 seconds). The storyboard tables in section 9 are timed to this rule. Every text a viewer has to read has a row in the reading-time table below, whether it is script or not.
 - The text never says what the picture already shows, and never says a thing the picture does not back up in the same moment.
-- Text inside the interface (button labels, column heads, issue titles) is product text, not script. It is copied from the real dashboard. One piece of it has to be read for the film to be understood: the label on the gauge, "Comfort score 4 / 5", the only place the film says what the number is. It keeps the product's wording and has a row in the reading-time table.
+- The words promise only what the product does. Each statement has a row in the claims register (section 6). The hook says "lead", the product's own word for an issue it has found, and not "gig": the product cannot know whether an issue is paid.
+- Text inside the interface (button labels, column heads, issue titles) is product text, not script. It is copied from the real dashboard. One text in the picture has to be read for the film to be understood: the label on the gauge, "Comfort score 4 / 5", the only place the film says what the number is. The gauge is drawn for the film, so this label is not copied from the dashboard, which heads the number "Match" and "Avg. score" and never shows the word "comfort". It uses the product's name for the number, "Comfort Score" (out of 5) in `../README.md`. It has a row in the reading-time table.
 
 **Reading-time table.** Local frames. "Readable from" is the frame the line's last word has landed; "until" is the frame it starts to leave. `npm run check` recomputes every row and compares it with the storyboard.
 
 | Beat | Line | Characters | Readable from | Until | Frames | Needed |
 |---|---|---|---|---|---|---|
-| 1 | Your next gig is already on GitHub. | 35 | 34 | 106 | 72 | 70 |
+| 1 | Your next lead is already on GitHub. | 36 | 34 | 106 | 72 | 72 |
 | 2 | It's buried. | 12 | 23 | 68 | 45 | 45 |
 | 2 | Finding it is unpaid work. | 26 | 90 | 142 | 52 | 52 |
 | 3 | LeadSense | 9 | 36 | 105 | 69 | 45 |
@@ -178,7 +181,7 @@ Total: 50 words in 45 seconds (the tagline counted once in beat 7; the address i
 | 4 | Skips what you've already seen. | 31 | 124 | 186 | 62 | 62 |
 | 5 | Scores every issue against your stack. | 38 | 22 | 222 | 200 | 76 |
 | 5 | Comfort score 4 / 5 | 19 | 170 | 222 | 52 | 45 |
-| 6 | One focused pipeline. | 21 | 34 | 222 | 188 | 45 |
+| 6 | Every lead in one dashboard. | 28 | 34 | 222 | 188 | 56 |
 | 6 | Best matches first. | 19 | 236 | 310 | 74 | 45 |
 | 7 | Keep your opportunity radar on. | 31 | 18 | 80 | 62 | 62 |
 | 7 | LeadSense | 9 | 98 | 210 | 112 | 45 |
@@ -188,30 +191,63 @@ Total: 50 words in 45 seconds (the tagline counted once in beat 7; the address i
 Fifteen rows. Twelve are script lines. Three are not: the label on the gauge in beat 5 (readable once the number 4 has landed), and the wordmark and the tagline of the end card in beat 7 (readable once the lock-up has settled). Lines that are read together, such as a wordmark and its tagline, are still timed one by one; todo V3.3 looks at that.
 
 **Alternatives kept in the drawer** (use only if the script is reopened at G1):
-- Hook: "Somewhere on GitHub, an issue fits you exactly."
+- Hook: "Somewhere on GitHub, an issue fits you exactly." Eight words, one over the rule: it would have to lose a word first.
+- Hook, as it was up to cut v0.4: "Your next gig is already on GitHub." Taken out because it promises paid work (section 6, claim C9). It can come back only when the product can tell a paid issue from the others.
 - Problem: "You'd need hours to find it."
-- Pipeline: "Your best leads, in one place."
+- Pipeline: "Your best leads, in one place." Not taken in todo V1.13: the caption after it is "Best matches first.", so "best" would be said twice in a row, and at stop A the table still shows every row.
+- Pipeline, as it was up to cut v0.5: "One focused pipeline." The dashboard's own words (the sentence in its dark block). Taken out because a developer reads "pipeline" as CI/CD and "focused" says nothing; the plan itself had to add "(the dashboard)" to explain it.
 
 ---
 
 ## 6. Claims register
 
-Every statement the video makes, where it comes from, and whether it is true of the product today.
+Every statement the video makes, in words or in a picture, where it comes from, and whether it is true of the product today. "Today" is the code in this repository, read line by line on 2026-11-28 (todo V1.17), not the README. A row is marked **Yes**, **Partly** or **Not yet**; a row marked "partly" or "not yet" names the product item in `../TODO_CHECKLIST.md` it waits for, and decision O8 (section 17) names them all. Two rows are about the viewer's world and not about the product; one waits for the owner. Two pictures were taken out of the film, and three texts of the page are never drawn in it (todo V1.18): their rows stay, marked **Not shown**, so that none of them can come in unnoticed.
 
 | # | Claim (beat) | Source | True today? |
 |---|---|---|---|
-| C1 | Opportunities are open issues on GitHub (1, 2) | `../README.md`; `app/services/github.py` searches `state:open type:issue` | Yes |
-| C2 | Checks GitHub every hour (4) | `SYNC_INTERVAL_MINUTES` default 60, `../README.md` | Yes (default setting) |
-| C3 | Skips what you've already seen (4) | README "Duplicate Prevention": URLs are checked against the database | Yes |
-| C4 | Scores every issue against your stack (5) | README "Intelligent Scoring Engine"; `app/services/scorer.py` skill table | **Partly.** See below. |
-| C5 | Comfort score is 0 to 5; `python` 5, `fastapi` 4, `sqlalchemy` 4 gives 4 (5) | Skill levels are the real values in `scorer.py`; the average rule is owner decision D1 | **Not yet.** Today the score is a sum (this stack gives 13). Checklist item B5. |
-| C6 | One dashboard with totals, high matches, average score, a table, a score filter and a "Force sync now" button (6) | `../frontend/index.html` | Yes. The "Score 4+" filter exists. The label under the average reads "/ 10" today (B5). |
-| C7 | Tagline "Keep your opportunity radar on." (3, 7) | Dashboard, dark block | Yes |
-| C8 | Address `github.com/ashu-s1ngh/LeadSense` (7) | README clone address | To confirm (decision O5) |
+| C1 | Opportunities are open issues on GitHub (1, 2) | `../app/services/github.py` line 23: the search is `"<keyword>" state:open type:issue` | An issue is open on the day it is found. Nothing looks at it again: the product only adds rows, there is no route that updates or removes one (`../app/api/leads.py`), so an issue closed later stays listed. What `type:issue` leaves out depends on GitHub, not checked. **Yes,** when found. |
+| C2 | "Checks GitHub every hour." (4) | `../app/core/config.py` line 14: `SYNC_INTERVAL_MINUTES`, default 60; `../app/main.py` lines 11 to 22: one interval job; `../README.md` line 64 | True while the API process runs on the viewer's own machine; a closed laptop checks nothing. The first check is one interval after the start, an hour. Each check is one request for the ten newest open issues that hold one fixed word, `fastapi` (`../app/services/automation.py` line 13, `github.py` lines 24 to 29), without a token. How many such requests GitHub allows depends on GitHub, not checked. **Yes,** on these conditions. More than one word waits for B10. |
+| C3 | "Skips what you've already seen." (4) | `../app/services/automation.py` lines 22 to 25: an issue whose address is already in the table is not stored again; `../app/db/models.py` line 11: the address is unique | "Seen" means stored by LeadSense, told apart by address. The product does not know what the viewer has looked at, and a stored lead stays in the list. **Yes,** in that meaning. |
+| C4 | "Scores every issue against your stack." (5), with three tech chips on one issue | `../app/services/scorer.py` lines 3 to 23: a table of skill levels, and a sum over the issue's stack | Every issue the hourly check stores gets a number (`automation.py` lines 26 to 30). Its stack is set to the search word and nothing else (`github.py` line 48), and the word is fixed. So every stored lead has the stack `fastapi` and the score 4, whatever the issue is about: nothing is compared. "Your stack" is the table written into the code. "Every issue" is the ten newest matches of each check. **Not yet.** Waits for Q6 (the stack read from the issue), B10 (more than one fixed word), B5 (the score out of 5) and Q7 (your own levels). |
+| C5 | The label "Comfort score 4 / 5": the score runs from 0 to 5, and `python` 5, `fastapi` 4, `sqlalchemy` 4 give 4 (5) | The three levels are the real values in `scorer.py` lines 4 to 6; "Comfort Score (out of 5)" is `../README.md` line 10; the average is owner decision D1 | The score is a sum: this stack gives 13. No stored issue has three techs (C4). **Not yet.** Waits for B5 and Q6. |
+| C6 | One dashboard with totals, high matches, average score, a table and a score filter (6) | `../frontend/index.html` lines 128, 141, 145, 184 and 168 to 171 | All five parts are on the page. The label under the average reads "/ 10" (line 146) and the filter offers "Score 4+" and "Score 7+"; the film's card reads "/ 5" and its cursor sets "Score 4+". Until todo V1.18 this row had a sixth part, the button "Force sync now", whose route fails; the film no longer shows the button (C14). **Partly.** Waits for B5. |
+| C7 | Tagline "Keep your opportunity radar on." (3, 7) | `../frontend/index.html` line 202, the dark block | **Yes.** The product's own sentence. Nothing notifies the viewer (`../README.md` line 126, an open roadmap line); what the last headline says is todo V1.14. |
+| C8 | Address `github.com/ashu-s1ngh/LeadSense` (7) | `../README.md` line 38, the clone address | **To confirm** (decision O5, the owner's). Whether it resolves was not checked. |
+| C9 | The hook, "Your next lead is already on GitHub.": among the open issues there is a lead for the viewer (1) | "Lead" is the product's own word for an issue it has found: the name, the table `Lead` in `../app/db/models.py`, "Search leads" on the dashboard (line 106), "leads" in `../README.md`. What it finds: C1 | **Yes,** as worded. A lead is a place to look for work, not an offer of work. The product does not know whether anyone pays for an issue, and the film does not say so. |
+| C10 | "Every lead in one dashboard." (6) | `../app/api/leads.py` lines 26 to 30: `GET /leads/` returns every stored lead, with no limit. `../frontend/index.html` line 325 loads them all into one page: "Total opportunities" counts all of them, search, filter and sort work on all of them, the table shows eight at a time | "Every lead" is every issue the product has stored, not every match on GitHub: a check brings the ten newest for one word (C2), and what it missed it never fetches. **Yes,** in that meaning. |
+| C11 | "Best matches first." (6), shown as the cursor sets the filter "Score 4+" and the rows under 4 close up | `../frontend/index.html` line 170: the filter; lines 174 to 177: the order, "Newest first" unless "Highest score" is chosen; lines 291 to 296: the sort | A filter leaves the high scores, it does not put them first. And today no order on the page means anything: every stored lead scores 4 (C4), so the filter removes nothing and "Highest score" sorts ties; "Newest first" sorts by a time that is the same for every lead stored in one run of the server (`models.py` line 16). **Not yet.** Waits for Q6, B10 and B5 (scores that differ) and B3 (the time). Filter or sort, and the caption's words: todo V1.11. |
+| C12 | "It's buried." (2) | None in the product. The brief's premise (section 2): the few issues that fit are hard to find among the many | **Not about the product:** about the viewer's world. Not measured. |
+| C13 | "Finding it is unpaid work." (2) | None in the product. True of any search done by hand: nobody pays for the looking | **Not about the product:** about the viewer's world. It is about the searching and does not say that the lead is paid (C9). |
+| C14 | Picture, taken out of the film in todo V1.18: the cursor presses "Force sync now", the label reads "Syncing GitHub…" (was 6, stop D) | The button: `../frontend/index.html` line 205; the label: line 341; the route: `../app/api/leads.py` lines 32 to 63 | For every issue not yet stored, line 54 builds a lead with `score=`; the table's field is `comfort_score`, so the route stops with an error, nothing is stored and the page says "Sync failed. Check that the backend is running." (line 348). It answers only when GitHub returns nothing new. Seen by building that object, no server started. **Not shown.** Dropped, for two reasons: the press fails today (product item B1), and a hand that presses "sync" argues against beat 4, where the product checks by itself. Stop D is the dark block with its sentence, nothing is pressed there, and the film's dashboard has no such button (section 7.5). The press may come back only once B1 is done and the film has a use for it. |
+| C15 | Picture: the line draws the chart on the dashboard, "the signal, collected" (6, stop B; device table in section 4) | `../frontend/index.html` lines 257 to 263, called once at line 359 | Sixteen numbers written into the page, the same with no leads and with a hundred. Decoration, not data. **Not yet.** Waits for Q13, which needs B3. Decided in todo V1.18: on these terms it cannot stay as "the signal, collected". It would be the only picture that keeps Q13 in decision O8, and Q13 may end with the chart removed from the page. What the line is in beat 6, a new object or this chart with its wait, is todo V1.19; until then the row keeps its mark. |
+| C16 | Picture: a list of five skill levels beside the issue, python 5, fastapi 4, sqlalchemy 4, django 3, docker 1, drawn as the film's own diagram, like the gauge: no window, no title, nothing to press (5). Until todo V1.18 it was a panel headed "Your stack" | The five levels are the real values in `scorer.py` lines 4 to 12 | The levels are in the code with these values, and the scorer reads them. The product has no screen that shows them and no setting: they are edited in the code. A panel with a title would be an invented screen (section 2), and no product item promises one: Q7 moves the levels into a file or a setting. So the film draws a diagram of the table and not a screen. Whose levels they are is said by the caption and not by this picture: that is C4, with its wait for Q7. **Yes,** as a diagram of that table. |
+| C17 | Picture, taken out of the film in todo V1.18: the green "Live sync" dot blinks (was 6, stop B) | `../frontend/index.html` line 131: fixed text | The badge is on the page and nothing in the script touches it: it reads "Live sync" with the API stopped. The page loads the leads when it opens (line 360), on the refresh button and after a manual sync; it has no timer. **Not shown.** Dropped, the dot and its badge: a blink says more than the page does, and the badge shown still, as it is on the page, would repeat two words the page cannot back. The film's card has no status badge (section 7.5), as it has no search box. The badge may come back, without a blink, once product item Q13 has tied it to the state of the API. |
+| C18 | Picture: the score pill turns green at 4 (5); in the table, pills of 4 and 5 are green (6) | `../frontend/index.html` lines 243 to 247: the pill's colours | Green starts at 7; a 4 is amber. The thresholds belong to today's score, a sum with no upper end. **Not yet.** Waits for B5, which names the colours. Kept in todo V1.18: the number 4 out of 5 waits for B5 already, so the colour adds no item; green from 4 agrees with the page's own card "High matches", which counts from 4 (line 268); and amber on the film's best score would say "middling" where the label says 4 out of 5. If B5 sets other thresholds, the film follows the product (todo V9.3). |
+| C19 | Picture: the cards read 24 opportunities, 9 high matches, average 3.1, 1 source, top stack python (6, stop B) | The five cards: `../frontend/index.html` lines 128 to 153; how they are counted: lines 265 to 279 | The cards are real, and so are "24" and "1 source" (the source is always GitHub, `github.py` line 46). The rest cannot be reached by the hourly check: every lead scores 4 with the stack `fastapi`, so high matches equals the total, the average is 4.0 and the top stack is fastapi. **Partly.** Waits for Q6, B10 and B5. Kept in todo V1.18: these are sample data, and each value is one the page can show once those three are done, held against the way its card is counted: 24 is the number of stored leads; 9 is how many of them score 4 or more; 3.1 is the mean, to one decimal, of 24 whole scores from 0 to 5 that add up to 74 or 75; python is the tech named in the most leads. Today's values (24, 24, 4.0, fastapi) would contradict beat 5 and the filter, which wait for the same three items. |
+| C20 | Text of the page that the film never draws: the badge "Engine active" and the paragraph "LeadSense checks GitHub in the background, scores every new issue, and brings the best matches into one focused pipeline." in the dark block (would be 6, stop D), and the line "Fresh GitHub issues matched to your skill matrix." under the heading of the table (would be 6, stops A and C) | `../frontend/index.html` lines 201, 203 and 164: fixed text | The badge reads the same with the API stopped, and its dot pulses either way (product item Q13). The two sentences say what the product is meant to do; "scores every new issue", "the best matches" and "matched to your skill matrix" are not true today (C4, C11). Drawn in the film they would be statements of the film: too small and too short on screen to be read in passing, but there on a paused frame. **Not shown.** The film's dashboard leaves all three out (section 7.5): what the product does is said by the film's own captions, each with a row above. The dark block keeps one sentence, the tagline (C7). |
 
-**About C4 and C5.** The video shows the scoring as designed and decided (D1), not as the code behaves today: the score is still a sum, and the tech stack of a synced issue is not really detected yet (checklist items B5 and Q6 in `../TODO_CHECKLIST.md`). The plan is to build the video now and not publish it before B5 is fixed. This is decision O8.
+**About C4, C5 and the rows that wait.** The film shows the scoring as designed and decided (owner decision D1), not as the code behaves today. Today the hourly check searches one fixed word (B10), gives every issue it stores the stack of that word alone (Q6) and adds up the levels of that stack (B5). Every lead comes out the same: `fastapi`, 4. Fixing B5 alone changes nothing a viewer can see: the average of one level is that level, so every score is still 4, nothing can be ranked and the filter removes nothing. Beats 5 and 6 need all three together: Q6 (three techs read from one issue), B10 (issues found for more than one word) and B5 (the average, the scale to 5, the colours). "Your stack" as the viewer's own levels also needs Q7. Which row waits for which item: B5: C4, C5, C6, C11, C18, C19. Q6: C4, C5, C11, C19. B10: C2 (for more than one word), C4, C11, C19. Q7: C4, for the words "your stack". B3: C11, C15. Q13: C15 alone, until todo V1.19 has decided the chart. B1: no row since todo V1.18, because the button is out of the film (C14). The plan is to build the video now and not publish it before these are fixed. That is decision O8, the owner's.
 
-**Numbers inside the dashboard** (totals, averages, issue titles) are sample data in a product demo, not claims about results. They are kept small and plausible. No real repository, user name or avatar is shown unless the owner chooses real data (decision O4).
+**Pictures without a row of their own.** A picture that shows the product doing something has a row (C14 to C19) or is the picture of a row above: the four cards and "4 new" of beat 4 (C2; a check brings ten at most), the duplicate turned away (C3), the three chips, the connectors and the gauge of beat 5 (C4 and C5), the rows under 4 closing up at the filter (C11). Text of the page that the film does draw (headings, column heads, labels on cards and controls, values) names things and claims nothing by itself; the page's sentences that say what the product does are not drawn, apart from the tagline (C20, C7).
+
+**The six pictures, decided** (todo V1.18, by the agent under O12; each reason is in the decision log in `TODO.md`). The aim: the film waits for as few product fixes as it can without losing what it is about.
+
+| Picture | Decision | Waits for |
+|---|---|---|
+| C14, the press on the sync button | Dropped. Stop D is the dark block and its sentence | nothing |
+| C15, the line draws the chart | Cannot stay as "the signal, collected". The line's object in beat 6 is todo V1.19 | Q13 and B3, until V1.19 |
+| C16, the panel "Your stack" | Changed: the film's own list of skill levels, with no window, no title and nothing to press | nothing; the words "your stack" wait for Q7 (C4) |
+| C17, the blinking status dot | Dropped, with its badge | nothing |
+| C18, the pill green at 4 | Kept | B5 |
+| C19, the values on the cards | Kept; each value held against the way its card is counted | Q6, B10, B5 |
+
+What a picture cannot correct, and only words can: that the product searches one fixed word and not the viewer's stack, that the levels are set in the code, that it runs on the viewer's own machine and only while it runs, and that nothing notifies. Those go to the words (todo V1.14 and V1.11).
+
+**What `npm run check` holds of this table.** The rows are numbered C1, C2 and so on without a gap; every text of the reading-time table (section 5) is quoted in a claim; every row carries one mark; every row marked "partly" or "not yet" says what it waits for; every product item named that way is in the text of O8, here and in `TODO.md`; and a row marked "not shown" waits for nothing, and no text quoted in its claim is in the storyboard (section 9). It cannot tell whether a row is true: that is read against the code, again at the final checks (todo V9.3).
+
+**About C9, the hook.** Up to review cut v0.4 the hook read "Your next gig is already on GitHub." A gig is paid work, so the sentence claimed that paid work for the viewer is among the open issues. Marked honestly, that claim was **not backed**: the product searches open issues for a keyword and cannot tell a paid one from the others, and no later line said why an issue would be a gig, or truthfully could. Two readers flagged it independently (todo V1.9, row 5). So the word was changed and the register was not bent (todo V1.12, decided by the agent under O12). "Lead" is true as worded, it means a possibility by itself, and it is the word inside the name the viewer reads nine seconds later. The stake stays where it is true: "Finding it is unpaid work." in beat 2 is about the searching. The film says "paid" nowhere. The brief's sentence "Paid work exists in public issue trackers" (section 2) is the belief the product was built on, not a statement of the film.
+
+**Numbers inside the dashboard** (totals, averages, issue titles) are sample data in a product demo, not claims about results. They are kept small and plausible, and they have to be numbers the product can show: which of them it cannot show today is row C19. Every number on a card is counted from one list of 24 sample leads the way the page counts it (`renderStats` in `../frontend/index.html`), and a test recomputes them when the list is built (todo V2.8). No real repository, user name or avatar is shown unless the owner chooses real data (decision O4).
 
 ---
 
@@ -245,9 +281,8 @@ Every statement the video makes, where it comes from, and whether it is true of 
 | good | `#047857` on `#ecfdf5` | score pill 4 and 5; ticks |
 | middle | `#b45309` on `#fffbeb` | score pill 2 and 3 |
 | low | `#475569` on `#f1f5f9` | score pill 0 and 1; the rejected duplicate |
-| live dot | `#34d399` | "Live sync" dot |
 
-Rule: at most one accent colour is active per moment. Green appears only when something matches.
+Rule: at most one accent colour is active per moment. Green appears only when something matches. The pill is green from 4, as the page's card "High matches" counts from 4; the page itself colours a 4 amber and turns green at 7 until product item B5 is done (claim C18, kept in todo V1.18). The token "live dot" (`#34d399`) left this table with the status badge (claim C17).
 
 **Text contrast.** Every pairing of text and background that the film uses. The rule is 4.5 or more; a row marked decorative is exempt. `npm run check` recalculates each ratio.
 
@@ -290,7 +325,9 @@ Sentence case everywhere. Full stops stay: they give the dry tone. Copy the dash
 - Line: 6 px, round caps and joins, butter on ink, ink on canvas, chart blue inside the dashboard chart.
 - Issue card: white, 40 px radius; initial badge (rounded square, `#f1f5f9`), title (DM Sans 600), a "GitHub" source tag, tech chips (pills, `#f1f5f9`), score pill.
 - Dashboard: rebuilt part by part from `../frontend/index.html` with the same texts. Simplified for video: fewer rows (six), larger type, no search box, the user name replaced by neutral initials (decision O9).
-- Cursor: a simple ink arrow with a white edge, used only in beat 6.
+- Left out of the dashboard, because a thing shown is a thing promised (todo V1.18): the button "Force sync now" in the dark block (its route fails today, product item B1, and nobody has to press anything for the film's story; claim C14), the two status badges, "Live sync" on the mist card and "Engine active" in the dark block (fixed text on the page, product item Q13; claims C17 and C20), and the page's two sentences about what the product does, the paragraph in the dark block and the line under "Latest opportunities" (claim C20): the film says what the product does in its own captions, one at a time, each with a row in the register. The dark block keeps one text, its sentence "Keep your opportunity radar on." The chart on the mist card is open (todo V1.19).
+- Skill list (beat 5): the film's own diagram, like the gauge, and not a part of the dashboard. Five rows straight on the canvas, each a tech name and its level as five dots. No card, no shadow, no window, no title, and nothing that looks as if it could be pressed or edited: the product has no such screen (claim C16).
+- Cursor: a simple ink arrow with a white edge, used only in beat 6, for one click: the score filter at stop C.
 - Sample issue titles, invented and ordinary: "Add rate limiting to the upload API", "Fix async session leak in worker", "Paginate the /reports endpoint", "Migrate settings to pydantic v2", "Add retry to the webhook sender", "Cache user lookups in SQLite".
 
 ### 7.6 Style frames
@@ -303,7 +340,7 @@ Before anything moves, each beat gets one finished still at its most important m
 | SF-2 | Problem: the wall of issues pulled back, "Finding it is unpaid work." |
 | SF-3 | Reveal: logo lock-up with tagline (exists: `out/logo-reveal-end.png`) |
 | SF-4 | Watch: tile with the clock ring closed, one card taken in, two in flight, caption |
-| SF-5 | Score: issue card, stack panel, three connectors drawn, gauge at 4, caption |
+| SF-5 | Score: issue card, skill list, three connectors drawn, gauge at 4, caption |
 | SF-6 | Pipeline: dashboard window at the table, caption |
 | SF-7 | Call to action: lock-up, tagline, address |
 
@@ -331,7 +368,7 @@ Before anything moves, each beat gets one finished still at its most important m
 | travel | 18–24 | camera moves, an object crossing the stage |
 | stagger | 2–4 between siblings, 12 in total at most | rows, chips, words |
 | swap | 14 for a caption, 22 for a headline | one line pushing another out of the same place (section 8.4) |
-| reading hold | 2 per character, 45 at least | time a headline or caption is fully readable (reading rule, section 5) |
+| reading hold | 2 per character, 45 at least | time a text is fully readable: every row of the reading-time table, script line or not (reading rule, section 5) |
 | beat | 15 | one beat at 120 BPM; every cut between beats lands on a multiple of 15 |
 
 ### 8.3 Easing tokens
@@ -343,7 +380,7 @@ Before anything moves, each beat gets one finished still at its most important m
 | move | `Easing.bezier(0.65, 0, 0.35, 1)` | camera and objects travelling between two rests; line drawing |
 | overshoot | `Easing.bezier(0.34, 1.56, 0.64, 1)` | one playful pop per beat at most (logo tile, score pill) |
 | settle | `Easing.spring({damping: 200})` | pushes with no bounce |
-| linear | none | only for constant drift and for the clock ring |
+| linear | none | only for constant drift, the clock ring, and the fade of a line that leaves (section 8.4) |
 
 Scale animations use `output: 'perceptual-scale'`.
 
@@ -352,6 +389,7 @@ Scale animations use `output: 'perceptual-scale'`.
 - **Headlines** rise word by word: each word moves up 40 px and fades in over 10 frames, 3 frames apart. They leave together, upward, in 8 frames. A headline that replaces another one does not rise word by word: it arrives in a swap.
 - **Captions** slide in from the left by 60 px with a fade, 14 frames.
 - **Swaps.** When one line replaces another in the same place (the headlines of beat 2, the captions of beats 4 and 6), the swap is one push. Both lines sit in one window: as tall as the taller of the two, plus 0.15 of the type size above and below. The window clips whatever is outside it. Over the same frames and with the same easing (`move`), both lines travel up by the height of the window: the old one out through the top, the new one in from below. Nothing fades. The two lines can therefore never share a place, and the old one is gone on the frame the new one has landed. A caption swap takes 14 frames, a headline swap 22. Why: until v1.4 the old line left with `exit`, which starts slowly, while the new one arrived with `enter`, which starts fast, so for 6 to 8 frames both were bright in the same place (text animatic v0.1, three swaps). One rule now covers headlines and captions.
+- **Leaving.** A line that leaves by itself (not in a swap) travels with `exit` and fades in even steps: from `until` to `gone` its strength falls by the same amount on every frame (the `linear` token). Travel and fade do not share a curve. Why: `exit` keeps most of its change for the last step, and that step is the one to nothing. Up to text animatic v0.6 the last frame drawn of an 8-frame exit still showed the line at 58%, of a 10-frame exit at 49%, and the next frame had nothing: a pop, not a fade. With even steps the last frame drawn holds one step, 12.5% on the shortest exit (8 frames, section 8.2). It cannot be less without a bigger step before it, and the browser blends strength in values that follow what the eye sees, so equal steps look equal. On the way in nothing changes: travel and fade share `enter`, because a fast start is wanted where the eye is meant to be caught.
 - **Cards** arrive along a slight arc, never a straight line, and rotate 2 to 4 degrees on the way.
 - **Numbers** count in whole steps with tabular figures; the last step lands with a micro pop.
 - **The line** is always drawn, never faded in: it grows from one end.
@@ -362,6 +400,7 @@ Scale animations use `output: 'perceptual-scale'`.
 ### 8.5 Technical rules
 
 - Every value comes from `useCurrentFrame()` through `interpolate()`. No CSS transitions or keyframes: the renderer does not follow the browser clock.
+- **What a frame number means.** A range in the storyboard ("in: 16–30") and the four frames of a line in `src/timeline.ts` read the same way. `enter` (16) is the first frame with something of the line to see. `readable` (30) is the first frame on which it is complete and at rest. `until` is the frame the exit starts from: the line is still at rest on it. `gone` is the first frame with nothing of it. So "in: 16–30" is fourteen frames of arriving, 16 to 29, and an exit "106–114" is drawn on 107 to 113. An entrance curve is anchored one frame before `enter` (nothing) and on `readable` (rest); an exit curve on `until` (rest) and on `gone` (nothing). Where one thing's `gone` is the next thing's `enter`, no frame between them is empty. One exception: a line that arrives in a swap is still out of sight on its `enter`, because that frame is the other line's last at rest (section 8.4). Why this is written down: up to v0.6 a fading line was drawn at zero strength on its `enter`, so everything arrived one frame late, and beat 7 had an empty frame where the headline's `gone` met the lock-up's `enter` (todo V1.16).
 - Times are written as seconds times `fps` in code, so the frame rate can change.
 - Elements that the owner may want to adjust in Remotion Studio are `Interactive` elements with literal inline styles (see `.agents/skills/remotion-interactivity/SKILL.md`).
 - Nothing flashes more than three times per second.
@@ -394,13 +433,13 @@ Below, frame numbers are local to the beat.
 |---|---|
 | 0 | Rows are already streaming. The line is already being drawn from the left. |
 | 0–18 | The line reaches the right edge. |
-| 6–34 | Rows dim to 30%. Headline rises word by word on two rows: "Your next gig" / "is already on GitHub." |
-| 34–106 | Hold (72 frames; the line needs 70). The rows keep moving. At 70 one title passing under the line turns butter for half a second and the line gives a tiny twitch: the first hint of a signal. |
+| 6–34 | Rows dim to 30%. Headline rises word by word on two rows: "Your next lead" / "is already on GitHub." |
+| 34–106 | Hold (72 frames; the line needs 72, so no frame to spare). The rows keep moving. At 70 one title passing under the line turns butter for half a second and the line gives a tiny twitch: the first hint of a signal. |
 | 106–114 | Headline leaves upward. |
 | 112–120 | Rows return to full strength and the frame starts to pull back (continues into beat 2). |
 
-**Text.** Your next gig is already on GitHub.
-**Line break.** After the subject: "Your next gig" / "is already on GitHub." Widest row x 265 to 1658.
+**Text.** Your next lead is already on GitHub.
+**Line break.** After the subject: "Your next lead" / "is already on GitHub." Widest row x 265 to 1658.
 **Sound.** Music starts on frame 0 with a sparse pulse. A soft tick on the twitch.
 **Build notes.** Rows are generated from one list of titles; speeds 2 to 5 px per frame; row height 96 px; type DM Sans 500, 44 px.
 
@@ -469,22 +508,22 @@ Below, frame numbers are local to the beat.
 
 **Purpose.** The main feature: how LeadSense knows an issue fits.
 
-**Picture.** Canvas. Product layout. Left on the stage: one large issue card. Right: a panel "Your stack" with skill levels. Between them the line makes the comparison; a gauge shows the result.
+**Picture.** Canvas. Product layout. Left on the stage: one large issue card. Right: a list of skill levels, the film's own diagram and not a screen of the product (section 7.5). Between them the line makes the comparison; a gauge shows the result.
 
 | Frames | Action |
 |---|---|
 | 0–12 | The card settles on the left half of the stage. Title: "Add rate limiting to the upload API". |
 | 8–22 | Caption in: "Scores every issue against your stack." |
 | 14–44 | Three tech chips pop onto the card, 8 frames apart: `python`, `fastapi`, `sqlalchemy`. |
-| 40–60 | The panel "Your stack" slides in from the right: python 5, fastapi 4, sqlalchemy 4, django 3, docker 1, each level shown as five dots. |
+| 40–60 | The skill list slides in from the right: python 5, fastapi 4, sqlalchemy 4, django 3, docker 1, each a name and its level as five dots, straight on the canvas. It has no window, no title and nothing to press; the caption under the stage names it. |
 | 64–136 | Three matches, 24 frames each: the line draws from a chip to its row; the row lights up; its level number pops and flies to the gauge. |
 | 136–170 | The gauge, an arc from 0 to 5 under the card's corner, sweeps to 4. The big number counts 0, 1, 2, 3, 4. The score pill turns green with a small overshoot. Label: "Comfort score", "4 / 5". |
 | 170–222 | Hold (52 frames; the label "Comfort score 4 / 5" needs 45). |
-| 222–240 | The panel leaves to the right, the connectors retract, the gauge folds into the card's score pill, and the card flattens into the shape of a table row. |
+| 222–240 | The skill list leaves to the right, the connectors retract, the gauge folds into the card's score pill, and the card flattens into the shape of a table row. |
 
 **Text.** Scores every issue against your stack. / Comfort score 4 / 5 (a label in the picture, on the gauge; it has to be read)
 **Sound.** Three rising notes for the three matches, in key with the track; a warm confirm tone when the 4 lands.
-**Build notes.** Levels are the real values from `app/services/scorer.py`. (5 + 4 + 4) / 3 = 4.3, shown as 4: the rule from owner decision D1.
+**Build notes.** Levels are the real values from `app/services/scorer.py`. (5 + 4 + 4) / 3 = 4.3, shown as 4: the rule from owner decision D1. The pill is green from 4 (section 7.2). The skill list is called that only here: no name for it is on screen.
 
 ### Beat 6: Pipeline (330 frames)
 
@@ -496,21 +535,21 @@ Below, frame numbers are local to the beat.
 |---|---|
 | 0–24 | Pull back from the row: it is the first row of "Latest opportunities". The dashboard window forms around it. |
 | 12–48 | Five more rows slide in beneath, 4 frames apart, each with its chips and score pill. **Stop A: the table.** |
-| 20–34 | Caption in: "One focused pipeline." |
+| 20–34 | Caption in: "Every lead in one dashboard." |
 | 48–96 | Hold. |
 | 96–118 | The camera travels up. **Stop B: the stat cards.** |
-| 110–170 | "Total opportunities" counts to 24, "High matches" to 9, "Avg. score" to 3.1; "Sources" shows 1 and "Top stack" shows python. In the mist card the line draws the pipeline chart from left to right, in chart blue. The green "Live sync" dot blinks once. |
+| 110–170 | "Total opportunities" counts to 24, "High matches" to 9, "Avg. score" to 3.1; "Sources" shows 1 and "Top stack" shows python. In the mist card the line draws the pipeline chart from left to right, in chart blue (open: the page draws this chart from fixed numbers, claim C15; what the line does here is todo V1.19). The card has no status badge and nothing blinks (section 7.5). |
 | 170–196 | Hold. |
 | 196–216 | The camera travels down to the table head. **Stop C: the filter.** The cursor arrives. |
 | 216–234 | The cursor clicks the score filter: "All scores" becomes "Score 4+". Rows below 4 fade and close up; the rest slide up. The caption swaps in one push (222–236) to "Best matches first." |
 | 234–280 | Hold. |
-| 280–300 | The camera travels to the dark block at the bottom. **Stop D: "Force sync now".** |
-| 300–310 | The cursor presses the button. Label: "Syncing GitHub…"; its icon turns. |
-| 310–330 | The dark block grows until it fills the frame; window and caption fade under it. Its sentence, "Keep your opportunity radar on.", grows toward headline size. |
+| 280–300 | The camera travels to the dark block at the bottom. The cursor stays behind at the filter and leaves the frame with it. **Stop D: the dark block.** |
+| 300–310 | Hold. The block's sentence, "Keep your opportunity radar on.", rests where the page has it. Nothing is pressed: the product checks by itself (beat 4). The block holds this one sentence and no other text of the page: no button, no badge, no paragraph (section 7.5). |
+| 310–330 | The dark block grows until it fills the frame; window and caption fade under it. Its sentence grows toward headline size. |
 
-**Text.** One focused pipeline. / Best matches first.
-**Sound.** Quiet interface sounds: rows as soft ticks, a click on the filter, a click on the button. The music opens up at stop B.
-**Build notes.** The largest beat: built in four parts (stops A to D). Sample numbers are consistent with each other: 24 leads, 9 of them 4 or higher.
+**Text.** Every lead in one dashboard. / Best matches first. The first caption names the whole that the camera only shows in parts (stops A to D); "Total opportunities" counting to 24 at stop B is the picture's proof of "every". The beat keeps its working name, Pipeline: the name is never on screen in the film.
+**Sound.** Quiet interface sounds: rows as soft ticks, a click on the filter. The music opens up at stop B.
+**Build notes.** The largest beat: built in four parts (stops A to D). Sample numbers are consistent with each other and are counted the way the page counts them (`renderStats` in `../frontend/index.html`; claim C19): one list of 24 leads; 9 of them score 4 or higher; the 24 whole scores add up to 74 or 75, which the page shows as 3.1; one source; python is the tech named in the most leads, and the card says in how many. Under its number, "Avg. score" reads "/ 5" (the page reads "/ 10" until product item B5 is done).
 
 ### Beat 7: Call to action (210 frames)
 
@@ -578,8 +617,9 @@ In code each beat is still its own scene. The hand-off is achieved by agreeing t
 | 5 | 166 | warm confirm |
 | 6 | 12–48 | row ticks |
 | 6 | 216 | click |
-| 6 | 300 | click |
 | 7 | 150 | soft ping |
+
+Thirteen cues. The fourteenth, a click at beat 6, frame 300, went with the button press (todo V1.18).
 
 ### Mix
 
@@ -644,7 +684,7 @@ Thirteen phases. A gate is a decision that later work relies on; work after a ga
 
 **Cost of change.** A word changed at G1 costs a minute. The same word changed after V5 can cost a rebuilt beat. That is why the gates are in this order.
 
-**Effort.** Work is counted in requests, one `TODO.md` item each: 91 items in total, of which V2 and V5 are the bulk. The phase table at the top of `TODO.md` shows where the work stands.
+**Effort.** Work is counted in requests, one `TODO.md` item each: 99 items in total, of which V2 and V5 are the bulk. The phase table at the top of `TODO.md` shows where the work stands.
 
 ---
 
@@ -717,13 +757,14 @@ Used at the internal critique (V8) and at final checks (V9).
 - No more than three product points; one call to action.
 
 **Legibility**
-- Every script line meets the reading rule in section 5: 2 frames per character, at least 45 frames.
+- Every row of the reading-time table in section 5 meets the reading rule, script line or not: 2 frames per character, at least 45 frames.
 - Nothing to read lies outside the safe margins or is in motion while it must be read.
 - Text contrast at least 4.5:1 (3:1 for type of 84 px and larger); values in section 7.2.
 - Frames scaled to 25% (phone in a feed) still read: headline, caption, score.
 
 **Motion**
 - No frame is frozen except the last 15. No dead frames between actions.
+- Nothing pops: a line that leaves fades in even steps, and a line that arrives can be seen on its first frame (sections 8.4 and 8.5).
 - At each stop of the camera the subject is whole and centred; nothing important is cut off during travel.
 - Hand-off frames match (section 10).
 - Numbers never count backwards; nothing flashes faster than three times per second.
@@ -764,7 +805,7 @@ Work continues on the default until the owner says otherwise. A different answer
 | O5 | Address on the end card | `github.com/ashu-s1ngh/LeadSense` | G1 |
 | O6 | Extra versions: 15 s cut-down, square, vertical | none; master, poster, loop and bumper only | V10 |
 | O7 | Where the final files live: git-ignored `out/`, committed to the repository, or attached to a release | `out/` | V10 |
-| O8 | The score shown (0 to 5, from the stack) is the decided design, not today's code (B5, Q6). Publish only after B5 is fixed? | build now, publish after B5 | V11 |
+| O8 | The film shows the product as designed and decided, not as the code is today: every row of the claims register marked "partly" or "not yet" (section 6). Publish only after the product items those rows wait for are fixed? They are B5 (the score out of 5 and its colours), Q6 (the stack read from the issue) and B10 (more than one fixed search word); Q7 (your own skill levels), for the words "your stack"; B3 (the time of a lead), for "Best matches first."; and Q13 (the chart), which also needs B3, for as long as the chart is what the line draws in beat 6 (todo V1.19). Until 2026-11-28 this row named B5 alone; B5 alone leaves every score equal. | build now, publish after all of them | V11 |
 | O9 | The dashboard shows the name "Aashu M." Keep it, or neutral initials? | neutral initials | G2 |
 | O10 | Version control: `saas-video/` was untracked when this plan was written and was committed on 2026-11-27 (`e4209df`). Work since then is uncommitted. Commit again at each gate? | nothing is committed until you say so | G1 |
 | O11 | Brand before 0:09 (research R10 in section 3): nothing, as planned, or a small wordmark in a corner during beats 1, 2 and 5 | nothing before 0:09 | G2 |
@@ -772,13 +813,15 @@ Work continues on the default until the owner says otherwise. A different answer
 
 **Who decides what, since O12.** Design, decided by the agent at the gate shown: O1 and O2 (G1); O4, O9 and O11 (G2); and every design choice inside a todo item (line breaks, colours, easings, timings). Still the owner's, because they are about facts, rights, files or publishing and not about design: O3 (sound, and whose track), O5 (the address), O6 (extra versions), O7 (where the files live), O8 (when to publish) and O10 (commits). Each of those stays on its default until answered, and none of them stops the work.
 
+**What O8's list holds.** A product item is on it for as long as any row of the claims register waits for it, a text or a picture (section 6; `npm run check` compares the two). It leaves only when no row does. That happened once: the item for the "Force sync now" button, B1, left on 2026-11-28, when the press went out of the film and the button out of the film's dashboard (todo V1.18). It is named here and not in the row above, so that the check would notice a row that waits for it again. Q7 and B3 are on the list for words ("your stack", "Best matches first."), whatever happens to the pictures.
+
 ---
 
 ## 18. Risks
 
 | Risk | Effect | Answer |
 |---|---|---|
-| The video promises scoring that the code does not do yet (B5, Q6) | A viewer installs it and sees different scores | Decision O8; claims register kept current |
+| The video shows things the code does not do yet: scoring against a stack (B5, Q6, B10, Q7), an order that means something (B3), a chart that means something (Q13, B3) | A viewer installs it and sees one score for every issue, a list in no order and a chart that never changes | Decision O8 names every item; the claims register says what is true today and `npm run check` holds the two together (section 6); the six pictures were decided one by one (todo V1.18): the button press and the status badge are out of the film, so it no longer waits for B1, and the chart is todo V1.19; the register is read against the code again at the final checks (todo V9.3) |
 | Scope grows (more features, more versions) | Never finished | Three product points; optional deliverables stay optional; one item per request |
 | Late script changes | Rebuilt beats | Gate G1; change table in section 15 |
 | The dashboard changes after the video is made | Video and product disagree | Dashboard parts live in one folder; maintenance rule in section 20 |
@@ -873,7 +916,7 @@ If the item shows the plan to be wrong, stop, fix the plan, run `npm run check`,
 
 | Command | What it does | When |
 |---|---|---|
-| `npm run check` | Lint, TypeScript, Prettier, `scripts/check-plan.mjs` (beat lengths and total, storyboard tables, reading rule, sound cues, text contrast, owner decisions, todo counts and order), then `npm test` | after every change to code, plan or todo list |
+| `npm run check` | Lint, TypeScript, Prettier, `scripts/check-plan.mjs` (beat lengths and total, storyboard tables, reading rule, the claims register against the texts on screen and against decision O8, pictures taken out of the film against the storyboard, sound cues, text contrast, owner decisions, todo counts and order), then `npm test` | after every change to code, plan or todo list |
 | `npm test` | The tests in `tests/` with Node's built-in runner: the timing file's own rules, under a second, no render | by itself while working on `src/timeline.ts`; otherwise through `npm run check` |
 | `npm run sheet` | Renders `out/qa/contact-sheet.png`: 30 frames of the master on one image. `-- --props='{"from":270,"step":4,"columns":6,"rows":5}'` picks the range | every item that changes motion |
 | `npm run check:frames -- <CompositionId>` | Renders every frame at quarter size and reports empty frames, frozen stretches and the five biggest frame-to-frame changes. `--strict` makes findings an error | every item that changes motion; strict at gates G4 and G5 |
@@ -889,10 +932,10 @@ For any item that changes what is on screen:
 
 ### Tests
 
-Decided in v1.4, built in todo item V1.8 (2026-11-28): `tests/timeline.test.mjs`, six cases.
+Decided in v1.4, built in todo item V1.8 (2026-11-28): `tests/timeline.test.mjs`, six cases at first. Later items add cases; `npm test` prints how many there are.
 
 - **What is tested:** logic that can be wrong while every single frame looks fine. First the timing file: `src/timeline.ts`, and the function that says where a line is and how visible it is at a given frame.
-- **What the tests assert:** the beats add up to 1350 frames and each is a multiple of 15; every line enters before it is readable and is gone after its hold; every hold is at least the line's reading time (section 5); at no frame of the film are two lines visible in the same place. The last one is the fault of the three swaps in the text animatic v0.1, which passed 388 automatic checks.
+- **What the tests assert:** the beats add up to 1350 frames and each is a multiple of 15; every line enters before it is readable and is gone after its hold; every hold is at least the line's reading time (section 5); at no frame of the film are two lines visible in the same place; and, since todo V1.12, the words: no line says a thing the claims register cannot back (section 6), and none has more than seven words; and, since todo V1.16, the two ends of a line's time on screen: a line can be seen on its `enter` frame, no step of an exit is bigger than an eighth, and beat 7 has no frame without words (section 8.5). The one about two lines in one place is the fault of the three swaps in the text animatic v0.1, which passed 388 automatic checks.
 - **How:** Node's built-in runner (`node --test`), files in `saas-video/tests/`, no new package, no network, no render. Node reads `.ts` files directly as long as they hold no JSX and no enums, so anything a test needs lives in a plain `.ts` file beside the component.
 - **When:** `npm test`, and inside `npm run check`. A fix for a fault that a test could have caught comes with that test.
 - **Proof that a test can fail:** a new test is run once against a copy in which the fault is put back (a scratch folder under `out/`, removed afterwards), and the failure message is written on the todo item. Needs Node 22.18 or newer, which reads `.ts` files without a build step.

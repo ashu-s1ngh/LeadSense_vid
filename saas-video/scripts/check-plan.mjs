@@ -159,6 +159,75 @@ for (const row of scriptTable.matchAll(
   }
 }
 
+// --- Claims register: every text has a row, every gap names its item --------
+const claims = [
+  ...between(plan, "## 6. Claims register", "## 7. Art direction").matchAll(
+    /^\| (C\d+) \| (.+?) \| (.+?) \| (.+) \|$/gm,
+  ),
+].map((m) => ({ id: m[1], claim: m[2], today: m[4] }));
+check(claims.length > 0, "claims register not found");
+claims.forEach((c, i) =>
+  check(c.id === `C${i + 1}`, `claims register: row ${i + 1} is ${c.id}`),
+);
+for (const line of new Set(reading.map((r) => r.line))) {
+  check(
+    claims.some((c) => c.claim.includes(line)),
+    `"${line}" is read on screen and is quoted in no row of the claims register`,
+  );
+}
+const MARK =
+  /\*\*(Yes|Partly|Not yet|Not shown|Not about the product|To confirm)\b/g;
+const storyboard = between(plan, "## 9. Storyboard", "## 10. Hand-offs");
+const waits = (text) =>
+  [...text.matchAll(/Waits for ([^.]+)\./g)].flatMap(
+    (m) => m[1].match(/\b[BQ]\d+\b/g) ?? [],
+  );
+const waitedFor = new Set();
+for (const c of claims) {
+  const marks = [...c.today.matchAll(MARK)].map((m) => m[1]);
+  check(
+    marks.length === 1,
+    `claim ${c.id}: needs one mark, has ${marks.length}`,
+  );
+  const items = waits(c.today);
+  items.forEach((item) => waitedFor.add(item));
+  check(
+    !["Partly", "Not yet"].includes(marks[0]) || items.length > 0,
+    `claim ${c.id} is marked "${marks[0]}" and names no product item it waits for`,
+  );
+  // A picture taken out of the film keeps its row. It waits for nothing, and
+  // the texts it quotes must be gone from the storyboard.
+  if (marks[0] === "Not shown") {
+    check(
+      items.length === 0,
+      `claim ${c.id} is marked "Not shown" and still waits for ${items.join(", ")}`,
+    );
+    const quoted = [...c.claim.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    check(
+      quoted.length > 0,
+      `claim ${c.id} is marked "Not shown" and quotes no text to look for in the storyboard`,
+    );
+    for (const text of quoted) {
+      check(
+        !storyboard.includes(text),
+        `claim ${c.id} is marked "Not shown", but "${text}" is in the storyboard (section 9)`,
+      );
+    }
+  }
+}
+const o8 = {
+  plan: plan.match(/^\| O8 \|.*$/m)?.[0] ?? "",
+  todo: todo.match(/^- \[[ x]\] O8 .*$/m)?.[0] ?? "",
+};
+for (const item of waitedFor) {
+  for (const [file, text] of Object.entries(o8)) {
+    check(
+      new RegExp(`\\b${item}\\b`).test(text),
+      `the claims register waits for ${item}; decision O8 in the ${file} does not name it`,
+    );
+  }
+}
+
 // --- Sound cues fall inside their beat --------------------------------------
 const cues = between(plan, "### Sound effects cue list", "### Mix");
 for (const row of cues.matchAll(/^\| (\d) \| ([\d–, ]+) \|/gm)) {
@@ -297,5 +366,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `Plan check passed: ${passed} checks (beats, storyboard, reading rule, sound cues, contrast, decisions, todo counts).`,
+  `Plan check passed: ${passed} checks (beats, storyboard, reading rule, claims, sound cues, contrast, decisions, todo counts).`,
 );

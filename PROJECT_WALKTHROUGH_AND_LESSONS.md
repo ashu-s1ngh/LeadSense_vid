@@ -2,7 +2,7 @@
 
 A guide to how the project works, why it is built this way, and what was learned while working on it. Updated with every task. Dated history is in `PROJECT_JOURNAL.md`; open work is in `TODO_CHECKLIST.md`.
 
-Last updated: 2026-11-28, checkout `leadsense-video-dev` (product video: the owner handed the design decisions to the agent; review by a subagent and tests planned as items; V1.6 done, a line that replaces another now pushes it out; V1.8 done, the video's timing file has tests; V1.7 done, headlines break between phrases; V1.9 done, two subagents reviewed the text animatic; V1.10 done, the plan's rules and tables agree with the script). Before that: 2026-11-28, checkout `leadsense-video-alt` (product video: text animatic made, item V1.4; second round of research written into the plan and the todo list). Before that: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
+Last updated: 2026-11-28, checkout `leadsense-video-work` (product video: V1.18 done, six pictures that showed more than the product does are decided: two dropped, one redrawn, two kept, the chart split off). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.17 done, the plan's list of claims says what the product does today and which product items the film waits for). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.16 done, lines fade out instead of popping and no frame before the end card is empty). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.13 done, the caption over the dashboard says what the viewer gets). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.12 done, the film's first line no longer promises paid work). Before that: 2026-11-28, checkout `leadsense-video-dev` (product video: the owner handed the design decisions to the agent; review by a subagent and tests planned as items; V1.6 done, a line that replaces another now pushes it out; V1.8 done, the video's timing file has tests; V1.7 done, headlines break between phrases; V1.9 done, two subagents reviewed the text animatic; V1.10 done, the plan's rules and tables agree with the script). Before that: 2026-11-28, checkout `leadsense-video-alt` (product video: text animatic made, item V1.4; second round of research written into the plan and the todo list). Before that: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
 
 ## 1. What LeadSense does
 
@@ -289,6 +289,114 @@ What was done: where one line of text replaces another, the two used to lie on t
 - **Logic out of the component, so it can be tested.** "Where is this line at frame f" used to be arithmetic inside the drawing code. It is now one function in a file with no JSX. The component got shorter and the next item can test the function without rendering anything.
 - **Say what frames cannot tell.** The push is proven not to overlap. Whether it feels right at speed is not proven, and the item says so.
 
+### Lessons from deciding the six pictures (2026-11-28, V1.18)
+
+What was done: six pictures in the planned film showed the product doing things it does not do. Each got a decision: two were dropped, one redrawn, two kept with the fix they wait for, and one was split into its own item.
+
+- **Ask what the picture argues, not only whether it is true.** The cursor pressing "sync" was untrue today. It was also wrong for the film: the film says the tool checks by itself. A picture can fail both tests, and the second one stays true after the bug is fixed.
+- **Before removing a thing, list what hangs on it.** The press carried a sound cue, ten frames, a stop's name and a hand-off. Each was checked. Only the cue went; no frame number moved.
+- **"Show it as it is" is not always honest.** A badge that says "Live sync" is on the page, so copying it looks safe. But the page's own words were untrue, and the film would repeat them. Leaving a thing out is a third choice beside keeping and changing.
+- **A title turns a diagram into a screen.** The same five skill levels are honest as the film's own drawing and dishonest as a panel with a heading, because a panel looks like part of the product.
+- **Check each sample number against the rule that counts it.** "Average 3.1" is only fair if 24 whole scores can give it. They can: a sum of 74 or 75. Then write the test that recomputes it.
+- **A decision's list follows its reasons, not its pictures.** A product fix stays on the "publish after" list while anything, a word or a picture, still needs it. Two fixes are needed by words alone.
+- **Mentioning a name can blind a check.** Writing "B1 left this list" into the checked text made the check see "B1" and pass. The sentence had to move out of the text the check reads. Trying the mutation found it; reading did not.
+- **Split when one of the parts is a design task.** Five decisions were small. The sixth needs a new object for the film's main device, so it got its own item with candidates, and nothing was chosen in a hurry.
+- **Look for the siblings of a fault.** Reading the page for one badge turned up three more fixed texts with claims in them. One rule now covers them all.
+
+### Lessons from correcting the claims register (2026-11-28, V1.17)
+
+What was done: the video plan's list of claims was rewritten to say what the product's code does today. Ten rows became nineteen; two marks were made honest; the decision about when to publish now names every product fix the film waits for.
+
+- **"Partly" is where an untrue claim hides.** "Scores every issue against your stack" was marked partly. Read in the code, nothing is compared at all: every lead gets the same stack and the same score. A soft mark needs the same proof as a hard one.
+- **Write what happens, then the mark.** A cell that says "Yes" can only be believed. A cell that says "one request, ten results, one fixed word; yes, on these conditions" can be checked.
+- **A fix can be necessary and still change nothing.** The plan said "publish after B5". B5 turns a sum into an average; the average of one number is that number. Three fixes are needed together. Ask what the viewer would see after the fix, not whether the fix is on the list.
+- **Pictures make claims too.** A cursor pressing a button says "this works". A line drawing a chart says "this is data". The register only listed sentences, so six statements had no row.
+- **Some sentences are not about the product.** "It's buried." is about the viewer's world. Giving it a row marked as that is more honest than leaving it out or marking it true.
+- **A report is a map, not a source.** Each fact went into the plan only after the line was read. Three statements in a careful report were a little stronger than the code. None changed a verdict, but the register would have repeated them.
+- **Small things can be run without running the product.** Building one object showed the error of the broken route; calling one function showed the score. No server, no network, a few seconds.
+- **When a list must agree with a decision, let a check hold them together.** The register names what it waits for; the decision must name the same items. A machine now compares them, so the next row added cannot be forgotten in the decision.
+- **Say what a new check cannot see.** It can tell that a row exists and names an item. It cannot tell that the row is true. Writing that down keeps a green check from being read as proof.
+- **Correct first, decide after.** What to do about a picture the product cannot back is a design decision with its own item. The correction was kept apart from it, so the facts are settled before anyone argues about the film.
+
+### Lessons from the popping exits and the empty frame (2026-11-28, V1.16)
+
+What was done: a line that left the screen was still at half strength on its last frame; a line that arrived was invisible on its first. Both are fixed, and the plan now says what each frame number means.
+
+- **Say whether a range includes its ends.** "In: 16 to 30" can mean 14 frames or 15, starting visible or not. The code had picked one meaning for the start and another for the end. Two small faults came from one missing sentence.
+- **An animation only shows the frames that are drawn.** A curve from 0 to 1 over 8 frames has 9 points. If the last point is "removed" and not "drawn at zero", the viewer sees the 8th, wherever the curve has got to by then. Ask what the last drawn frame looks like, not what the curve ends at.
+- **Travel and fade need not share a curve.** A slow start suits a thing that moves away. It is wrong for strength, because all the change lands in the final step. Splitting the two took one line.
+- **To make the biggest step small, make all steps equal.** A softer curve looked like the obvious fix. It shrinks the last step and grows the middle ones. The even fade is the one with the smallest largest step.
+- **Two fixes can cancel or compound.** Ending exits a frame early and leaving entrances a frame late would have doubled the empty frame. Fixing the definition fixed both ends at once and the trap never arose.
+- **"Visible" needs a number.** The old tests asked whether a function returned something. A thing at zero strength is something. The new tests say a tenth of full strength and why.
+- **Put a fault back exactly before trusting a test that catches it.** The copy with the old behaviour was first compared with the committed file at every frame. Only then did "the test fails on the old code" mean what it says.
+- **Check your own change against the rule you just wrote.** The first version typed the address one frame early. Nothing failed. Reading the new definition against every kind of entrance found it.
+- **Logic in the drawing code cannot be tested without drawing.** How words rise and characters are typed lived in the component. Moved beside the other timing, a test can ask what is on screen at a frame.
+
+### Lessons from checking the claims against the code (2026-11-28)
+
+What was done: someone who did not write the script checked every statement of the film against the product's code.
+
+- **A README is a claim too.** The register cited the README for "duplicate prevention" and "scoring engine". The code showed what those words cover today: one fixed search word, one score for everything.
+- **A picture is a statement.** Nobody had listed the button being pressed or the chart being drawn as claims, because they are not sentences. A viewer believes them more than sentences.
+- **"Partly" needs a number.** "Partly true" hid that every lead gets the same score. Write what happens today, then the mark.
+- **A condition named in one place is missing in another.** The publish decision named one product fix; the film depends on four. List what a decision waits for where the decision is.
+- **Correct first, design second.** Making the register true and deciding what to show instead are two jobs. Keeping them apart keeps the first one checkable.
+
+### Lessons from the bug hunt (2026-11-28)
+
+What was done: a second pair of eyes looked for defects in the whole video project while every routine check was green. It found ten.
+
+- **Green checks say what was asked, not what is true.** The tests asked "is there a line at this frame", never "can it be seen, and where". A line with opacity 0 passed. A test of timing needs a test of what is drawn beside it.
+- **Break it on purpose.** The fastest way to learn what a check guards is to change the thing in a copy and watch whether the check turns red. Six changes, six green runs, was the finding.
+- **A helper on screen can blind a check.** The corner label that helps a person review the cut made every frame "not empty" for the frame check.
+- **The last frame of a fade is the one to look at.** A curve that keeps its change for the end, plus "remove the line on this frame", shows a pop. Look at the last drawn frame, not the curve.
+- **Two things that share one frame number leave a hole or an overlap.** Decide whether a frame number is the first frame with something to see or the last frame without, and write it down once.
+- **One number, one place.** The frame rate stood in four places, so changing one of them changed nothing a test could notice.
+
+### Lessons from working with two agents (2026-11-28)
+
+What was done: one agent built an item (V1.12) while a second checked a finished one (V1.10).
+
+- **Give the checker a frozen copy.** Two agents in one folder at the same time means the checker can read a file the builder is halfway through. Copy what is to be judged first, and give every new render a new name.
+- **One writer.** Only the builder edits tracked files. The checker's findings are written into the list afterwards, when the builder has stopped, so two edits never meet in one file.
+- **A report is a claim.** Each finding was looked up again in the files before it went into the list, and the builder's numbers were run again.
+- **A words-only cut cannot judge a text that depends on the picture.** The label "Comfort score 4 / 5" is readable in the cut before the number it names would have landed in the film.
+- **Keep the copy from the round before.** The second review compared the new frozen copy with the first one, so it never had to read a file the builder was changing.
+- **A rule about who works can collide with a step of the method.** The cold read needs someone who has not seen the plan; with two agents that both know it, there is nobody. Found when a review asked how the cold read would be done, and left to the owner.
+- **A test that bans words shows what its author feared, not what the film must not claim.** It caught "gig" and missed "bounty".
+- **Let the finder check the fix.** The reviewer that found the pop measured the repair with the scripts it had written to find it, so "fixed" meant the same numbers, measured the same way.
+- **A fix can quietly retire a rule.** The even fade removed the pop and, with it, almost all of the visible upward travel the plan asks for. Nothing failed, because no test held the travel. After a fix, ask which other rule lived in the same lines.
+- **Split the folder by what each agent writes.** When the builder changes only documents, the checker can read code live and documents from a copy. The copy is needed only for what is being written.
+- **A review can land while the work it concerns is still open. Use it.** A finding about the lines being edited goes to the editor at once, checked first; everything else waits for the end of the round.
+- **A brief can carry the fault.** "Drop the item when its picture goes" sounded tidy and was wrong, because a caption waited for the same item. A dependency list belongs to the thing that depends, not to one of its users.
+
+### Lessons from the caption over the dashboard (2026-11-28, V1.13)
+
+What was done: the caption "One focused pipeline." became "Every lead in one dashboard." Four sentences of the plan that an earlier change had left behind were brought up to date.
+
+- **The product's own words can still be the wrong words.** "One focused pipeline" is printed on the dashboard. It was written for someone already using the product. A stranger in a feed reads "pipeline" as CI/CD. Where a phrase comes from is a reason to consider it, not a reason to keep it.
+- **If the plan has to explain a line, the viewer needs the explanation more.** The brief said "one focused pipeline (the dashboard)". The bracket was the better caption all along.
+- **Read the product before weighing the options.** The line looked weakly grounded until the dashboard was read: the exact three words are there. The case for keeping it became stronger, and the decision to replace it had to beat the stronger case.
+- **One noun, carried through.** The hook says "lead". The pay-off says "every lead". A film this short has room for one name for the thing; each new name is a new thing to the viewer.
+- **Do not let a number choose the words.** The plan said 50 words and the new line made it 52. The total was updated and explained. A line cut to fit a count would have been worse for no viewer's benefit.
+- **A count in prose goes stale; a pointer does not.** "Six cases" was wrong two items later. "`npm test` prints how many" stays right.
+- **When a rule's scope widens, search for every sentence that states the old scope.** One item widened the reading rule from "script lines" to "every text read". Three other sections still said the old thing, and only an outside reader noticed.
+- **Reading for one line finds faults in its neighbours.** "Best matches first." is shown as a filter is set; a filter does not order. It was written onto the item that owns it, not fixed in passing.
+- **Check what the brief says is tested.** The word total was said to be covered by a test. It was not. A quick search settled it before the report repeated it.
+
+### Lessons from the hook's claim (2026-11-28, V1.12)
+
+What was done: the film's first line said "Your next gig is already on GitHub." The product cannot know whether an issue is paid, so the line now says "lead". One word.
+
+- **Write down what a sentence claims before you defend it.** The claims register held "opportunities are open issues", which is true. The hook said more: that paid work is there. Written as its own row, the claim had nothing for the "source" column. That empty cell was the answer.
+- **A later line cannot make an earlier one true.** Explaining works for a vague line. For a line that says more than the product does, the only fix is the line.
+- **Take words from the product.** "Lead" is in the name, the database table and the search field. A word the product already uses needs no defence and makes the name explain itself.
+- **Change the smallest thing that removes the fault.** One word kept the length, the break, the timing and the next sentence's "it". 107 frames changed, all in one run.
+- **Count the examples too.** Both lines suggested on the item were eight words, one over the plan's rule. Nobody had counted them, because they were only examples.
+- **One character can use up the slack.** 35 characters needed 70 frames, 36 need 72, and the hold is 72. The reading-time table showed it at once; without the table it would have been a feeling.
+- **A test can guard words, not only numbers.** The timing tests now also say which words the film may not use ("gig", "paid", "free", "open source"). A later rewrite cannot bring the claim back unnoticed.
+- **The one who picks a word cannot judge its pull.** Whether "lead" stops a thumb is for a reader who has never seen "gig". It is written on the item that does that read.
+
 ### Lessons from making the rules and the script agree (2026-11-28, V1.10)
 
 What was done: three places where the plan contradicted its own script were settled. A label that had fallen between two categories got a home; two rules were reworded to say what they meant.
@@ -380,7 +488,7 @@ npm run sheet                                  # 30 frames of the film on one im
 npm run check:frames -- LeadSensePromo         # empty, frozen and jumping frames
 npm run dev                                    # live preview in the browser
 npx remotion render LeadSensePromo out/leadsense-promo.mp4 --is-production=false
-npx remotion render TextAnimatic out/leadsense-text-animatic-v0.1.mp4 --is-production=false   # the script lines alone, 45 s
+npx remotion render TextAnimatic out/leadsense-text-animatic-v0.7.mp4 --is-production=false   # the script lines alone, 45 s
 ```
 
 In a fresh checkout run `npm ci` in `saas-video/` first (same exports), and build `.venv` with the lines at the top of this section.

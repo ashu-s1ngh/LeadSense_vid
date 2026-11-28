@@ -39,7 +39,10 @@ export type LineRole =
   | "label"
   | "address";
 
-// All frames are local to the beat.
+// All frames are local to the beat. What the four frames of a line mean is in
+// plan 8.5: `enter` is the first frame with something to see, `readable` the
+// first frame complete and at rest, `until` the last frame at rest, `gone` the
+// first frame with nothing.
 export type Line = {
   readonly beat: number;
   readonly text: string;
@@ -48,14 +51,16 @@ export type Line = {
   readonly role: LineRole;
   // Type size in px when it is not the size of the role (plan 7.3).
   readonly size?: number;
-  // Entrance starts.
+  // The first frame with something of the line to see. A line that arrives in
+  // a swap is the exception: it is still out of sight on this frame.
   readonly enter: number;
   // The last word has landed ("Readable from" in the plan).
   readonly readable: number;
-  // The line starts to leave ("Until" in the plan).
+  // The exit starts from this frame; the line is still at rest on it ("Until"
+  // in the plan).
   readonly until: number;
-  // The line is off screen. Equal to `until` when a cut or the end of the film
-  // takes it away.
+  // The first frame with nothing of the line. Equal to `until` when a cut or
+  // the end of the film takes it away.
   readonly gone: number;
   // "push": the line arrives in a swap, pushing out the line that was in its
   // place. It then enters on the other line's `until` and is readable on the
@@ -70,9 +75,11 @@ export type Line = {
 // the end card are not.
 export const LINES: readonly Line[] = [
   {
+    // "Lead", not "gig": the product cannot know whether an issue is paid
+    // (plan 6, claim C9). 36 characters: the hold has no frame to spare.
     beat: 1,
-    text: "Your next gig is already on GitHub.",
-    rows: ["Your next gig", "is already on GitHub."],
+    text: "Your next lead is already on GitHub.",
+    rows: ["Your next lead", "is already on GitHub."],
     role: "headline",
     enter: 6,
     readable: 34,
@@ -182,9 +189,11 @@ export const LINES: readonly Line[] = [
     exit: "up",
   },
   {
+    // Says where the leads are (plan 6, claim C10). One row: it is pushed out
+    // through a caption window.
     beat: 6,
-    text: "One focused pipeline.",
-    rows: ["One focused pipeline."],
+    text: "Every lead in one dashboard.",
+    rows: ["Every lead in one dashboard."],
     role: "caption",
     enter: 20,
     readable: 34,
@@ -307,6 +316,8 @@ export const EXIT = Easing.bezier(0.7, 0, 0.84, 0);
 export const MOVE = Easing.bezier(0.65, 0, 0.35, 1);
 export const RISE_PX = 40;
 export const SLIDE_PX = 60;
+// Frames a word of a headline takes to rise (plan 8.4).
+const WORD_RISE = 10;
 // Room above and below the lines in a swap window, as a part of the type size:
 // descenders reach below the line box.
 const SWAP_PAD = 0.15;
@@ -360,26 +371,62 @@ export type LineState = {
   readonly window: Box | null;
 };
 
+// An entrance is anchored on the frame before `enter`, where there is nothing,
+// and on its last frame, where the line is at rest: so there is something to
+// see on `enter` itself (plan 8.5).
+const entrance = (frame: number, enter: number, landed: number) =>
+  interpolate(frame, [enter - 1, landed], [0, 1], {
+    ...CLAMP,
+    easing: ENTER,
+  });
+
+// How far the word at `index` of a line has risen and faded in at a frame, 0
+// to 1. Only headlines that rise word by word have words that differ: the
+// first word starts on `enter`, the last has landed on `readable`.
+export const wordProgress = (line: Line, index: number, frame: number) => {
+  if (line.entrance !== "words") return 1;
+  const count = line.text.split(" ").length;
+  const rise = Math.min(WORD_RISE, line.readable - line.enter);
+  const stagger =
+    count > 1 ? (line.readable - line.enter - rise) / (count - 1) : 0;
+  const start = line.enter + index * stagger;
+  return entrance(frame, start, start + rise);
+};
+
+// How many characters of a line are there at a frame. Only a line that is
+// typed has fewer than all: the first one is there on `enter`, the last one
+// arrives on `readable`.
+export const typedCharacters = (line: Line, frame: number) =>
+  line.entrance === "type"
+    ? Math.floor(
+        interpolate(
+          frame,
+          [line.enter, line.readable],
+          [1, line.text.length],
+          CLAMP,
+        ),
+      )
+    : line.text.length;
+
 // Where a line is and how visible it is at a frame local to its beat; null
-// when it is not on screen. Words that rise one by one are not counted here:
-// such a line counts as fully there from its `enter`.
+// when it is not on screen. Words that rise one by one and characters that
+// are typed are not counted here (see `wordProgress`, `typedCharacters`): such
+// a line counts as fully there from its `enter`.
 export const lineState = (line: Line, frame: number): LineState | null => {
   if (frame < line.enter || (frame >= line.gone && line.gone > line.until)) {
     return null;
   }
   const out = pushedOutBy(line);
   const pushedIn = pushesOut(line);
-  const leaving =
+  // A line that leaves by itself fades in even steps from `until` to `gone`
+  // and travels on the exit curve (plan 8.4). The exit curve keeps most of its
+  // change for the last step, which would make the fade a pop.
+  const faded =
     line.gone > line.until && !out
-      ? interpolate(frame, [line.until, line.gone], [0, 1], {
-          ...CLAMP,
-          easing: EXIT,
-        })
+      ? interpolate(frame, [line.until, line.gone], [0, 1], CLAMP)
       : 0;
-  const arrived = interpolate(frame, [line.enter, line.readable], [0, 1], {
-    ...CLAMP,
-    easing: ENTER,
-  });
+  const leaving = EXIT(faded);
+  const arrived = entrance(frame, line.enter, line.readable);
   const fadesIn = line.entrance === "left" || line.entrance === "below";
   let y =
     (line.entrance === "below" ? (1 - arrived) * RISE_PX : 0) -
@@ -398,7 +445,7 @@ export const lineState = (line: Line, frame: number): LineState | null => {
   return {
     x: line.entrance === "left" ? (arrived - 1) * SLIDE_PX : 0,
     y,
-    opacity: (fadesIn ? arrived : 1) * (1 - leaving),
+    opacity: (fadesIn ? arrived : 1) * (1 - faded),
     window,
   };
 };

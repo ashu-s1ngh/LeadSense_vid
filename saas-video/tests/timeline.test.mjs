@@ -11,6 +11,8 @@ import {
   lineState,
   pushedOutBy,
   pushesOut,
+  typedCharacters,
+  wordProgress,
 } from "../src/timeline.ts";
 
 const find = (text) => LINES.find((line) => line.text === text);
@@ -29,6 +31,24 @@ const seen = (line, frame) => {
   }
   return bottom > top ? { top, bottom } : null;
 };
+
+// How strongly a line can be seen at a local frame, 0 to 1: its opacity, if
+// it is inside its window and has a word or a character to show.
+const strength = (line, frame) => {
+  const state = lineState(line, frame);
+  if (!state || !seen(line, frame)) return 0;
+  const words = line.text
+    .split(" ")
+    .map((_, i) => wordProgress(line, i, frame));
+  const typed = typedCharacters(line, frame) > 0 ? 1 : 0;
+  return state.opacity * Math.max(...words) * typed;
+};
+// "Something to see": a tenth of full strength. On ink that is 23 of 255
+// levels between the background and the white, plain on a still frame.
+const VISIBLE = 0.1;
+// The biggest step a fade may take: an even fade over the shortest exit, 8
+// frames (plan 8.2). A smaller last step would need a bigger one before it.
+const STEP = 1 / 8;
 
 test("seven beats of 15-frame steps add up to 45 seconds", () => {
   assert.equal(BEATS.length, 7);
@@ -64,10 +84,37 @@ test("every text a viewer has to read is held for its reading time", () => {
   }
 });
 
+test("the words promise only what the product does", () => {
+  // Plan 6, claim C9: the hook says "lead", the product's word for an issue
+  // it has found. The product cannot know whether an issue is paid, and the
+  // repository has no licence file.
+  const hook = LINES.find((l) => l.beat === 1 && l.role === "headline");
+  assert.equal(hook.text, "Your next lead is already on GitHub.");
+  assert.deepEqual(hook.rows, ["Your next lead", "is already on GitHub."]);
+  for (const line of LINES) {
+    assert.doesNotMatch(
+      line.text,
+      /\b(gigs?|paid|free|open[- ]source)\b/i,
+      name(line, "any frame"),
+    );
+    // Plan 5: seven words or fewer in a line.
+    assert.ok(line.text.split(" ").length <= 7, line.text);
+  }
+  // Plan 6, claim C10: the first caption of beat 6 says where the leads are.
+  // "Pipeline" reads as CI/CD to a developer; the film does not use the word.
+  const [first] = LINES.filter((l) => l.beat === 6 && l.role === "caption");
+  assert.equal(first.text, "Every lead in one dashboard.");
+  for (const line of LINES) {
+    assert.doesNotMatch(line.text, /\bpipelines?\b/i, name(line, "any frame"));
+  }
+});
+
 test("rows spell the line, and a headline has two rows at most", () => {
   for (const line of LINES) {
     assert.equal(line.rows.join(" "), line.text);
     if (line.role === "headline") assert.ok(line.rows.length <= 2, line.text);
+    // A caption swap is a window one row high (plan 8.4).
+    if (line.role === "caption") assert.equal(line.rows.length, 1, line.text);
   }
   // The one-row headline of beat 7 is set smaller and still hangs from 540.
   const last = LINES.find((l) => l.beat === 7 && l.role === "headline");
@@ -86,6 +133,68 @@ test("a line is on screen from its entrance until it is gone", () => {
     const cut = line.gone === line.until;
     assert.equal(lineState(line, line.gone) === null, !cut, name(line, "gone"));
     assert.equal(lineState(line, last) !== null, cut || line.gone > last);
+  }
+});
+
+test("a line can be seen on its first frame and is whole on `readable`", () => {
+  for (const line of LINES) {
+    assert.equal(strength(line, line.enter - 1), 0, name(line, "before"));
+    assert.equal(strength(line, line.readable), 1, name(line, line.readable));
+    assert.equal(typedCharacters(line, line.readable), line.text.length);
+    if (line.entrance === "type") {
+      // The last character arrives on `readable`, not before.
+      assert.equal(
+        typedCharacters(line, line.readable - 1),
+        line.text.length - 1,
+      );
+    }
+    line.text.split(" ").forEach((_, i) => {
+      assert.equal(wordProgress(line, i, line.readable), 1, name(line, i));
+    });
+    // Plan 8.5, the one exception: a line that arrives in a swap is out of
+    // sight on its `enter`, the other line's last frame at rest.
+    if (line.entrance === "push") {
+      assert.equal(strength(line, line.enter), 0, name(line, line.enter));
+      continue;
+    }
+    const first = strength(line, line.enter);
+    assert.ok(
+      first > VISIBLE,
+      `${name(line, line.enter)}: strength ${first.toFixed(3)} on its first frame`,
+    );
+  }
+});
+
+test("a line that leaves fades in even steps, with no pop at the end", () => {
+  const leaving = LINES.filter((l) => l.gone > l.until && l.exit !== "push");
+  // Three headlines, three captions and the label leave by themselves.
+  assert.equal(leaving.length, 7);
+  for (const line of leaving) {
+    assert.equal(strength(line, line.until), 1, name(line, line.until));
+    for (let frame = line.until; frame < line.gone; frame++) {
+      const step = strength(line, frame) - strength(line, frame + 1);
+      assert.ok(
+        step > 0 && step <= STEP + 1e-9,
+        `${name(line, frame)}: loses ${step.toFixed(3)} to the next frame, more than ${STEP}`,
+      );
+    }
+    // The last frame drawn holds one step at most; then there is nothing.
+    const last = strength(line, line.gone - 1);
+    assert.ok(last > 0 && last <= STEP + 1e-9, name(line, line.gone - 1));
+    assert.equal(lineState(line, line.gone), null, name(line, line.gone));
+  }
+});
+
+test("beat 7 has no frame without words", () => {
+  const lines = LINES.filter((line) => line.beat === 7);
+  const from = Math.min(...lines.map((line) => line.enter));
+  const to = Math.max(...lines.map((line) => line.gone));
+  assert.equal(to, BEATS[6].length);
+  for (let frame = from; frame < to; frame++) {
+    assert.ok(
+      lines.some((line) => strength(line, frame) > VISIBLE),
+      `beat 7, frame ${frame}: nothing above ${VISIBLE} to see`,
+    );
   }
 });
 
@@ -119,7 +228,7 @@ test("the three swaps are one push each", () => {
   const swaps = [
     ["It's buried.", "Finding it is unpaid work.", 22],
     ["Checks GitHub every hour.", "Skips what you've already seen.", 14],
-    ["One focused pipeline.", "Best matches first.", 14],
+    ["Every lead in one dashboard.", "Best matches first.", 14],
   ];
   for (const [oldText, newText, frames] of swaps) {
     const leaving = find(oldText);
