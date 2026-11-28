@@ -15,11 +15,12 @@ import {
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ENTER = Easing.bezier(0.16, 1, 0.3, 1);
 const EXIT = Easing.bezier(0.7, 0, 0.84, 0);
+const MOVE = Easing.bezier(0.65, 0, 0.35, 1);
 const WORD_RISE = 10;
 const RISE_PX = 40;
 const SLIDE_PX = 60;
 
-const WORLD: Record<
+export const WORLD: Record<
   World,
   { background: string; strong: string; soft: string }
 > = {
@@ -66,19 +67,34 @@ const TYPE: Record<LineRole, CSSProperties> = {
 
 // Where each role sits (plan 7.4): brand layout is one centred column, product
 // layout has one caption line in the band below the stage, starting at x 140.
-const place = (line: Line): CSSProperties => {
+// `originY` is the top of the box the line is drawn in.
+const place = (line: Line, originY: number): CSSProperties => {
   if (line.role === "caption") {
-    return { left: 140, top: 848, whiteSpace: "nowrap" };
+    return { left: 140, top: 848 - originY, whiteSpace: "nowrap" };
   }
   const centred: CSSProperties = { left: 0, width: 1920, textAlign: "center" };
   if (line.role === "headline") {
-    return { ...centred, top: 540, translate: "0 -50%" };
+    return { ...centred, top: 540 - originY, translate: "0 -50%" };
   }
   // Beat 3 stacks wordmark and tagline; beat 7 adds the address below.
   const stackTop = line.beat === 7 ? 336 : 388;
   const offset = { wordmark: 0, tagline: 226, address: 331 }[line.role];
-  return { ...centred, top: stackTop + offset };
+  return { ...centred, top: stackTop + offset - originY };
 };
+
+// Clip boxes of a swap (plan 8.4): each line of a pair is drawn in its own box
+// at the same place and of the same size, and travels its height. The headline box holds two rows; the caption box
+// stays inside the caption band (y 800 to 980).
+const SWAP_BOX = {
+  headline: { top: 360, height: 360 },
+  caption: { top: 830, height: 120 },
+} as const;
+
+const swapBox = (line: Line) =>
+  (line.entrance === "push" || line.exit === "push") &&
+  (line.role === "headline" || line.role === "caption")
+    ? SWAP_BOX[line.role]
+    : null;
 
 const Words = ({ line, frame }: { line: Line; frame: number }) => {
   const count = line.rows.join(" ").split(" ").length;
@@ -118,20 +134,35 @@ const Words = ({ line, frame }: { line: Line; frame: number }) => {
   );
 };
 
-const LineView = ({
+// Exported for the review sheets in `qa/`, which draw a line as the cut does.
+export const LineView = ({
   line,
   frame,
   world,
+  fontSize,
 }: {
   line: Line;
   frame: number;
   world: World;
+  // Only for trying a size that plan 7.3 does not have yet.
+  fontSize?: number;
 }) => {
-  const leaving =
+  const box = swapBox(line);
+  const departed =
     line.gone > line.until
       ? interpolate(frame, [line.until, line.gone], [0, 1], {
           ...CLAMP,
-          easing: EXIT,
+          easing: line.exit === "push" ? MOVE : EXIT,
+        })
+      : 0;
+  const pushedOut = line.exit === "push" ? departed : 0;
+  const leaving = line.exit === "push" ? 0 : departed;
+  const pushedIn =
+    line.entrance === "push"
+      ? 1 -
+        interpolate(frame, [line.enter, line.readable], [0, 1], {
+          ...CLAMP,
+          easing: MOVE,
         })
       : 0;
   const arrived = interpolate(frame, [line.enter, line.readable], [0, 1], {
@@ -142,7 +173,8 @@ const LineView = ({
   const x = line.entrance === "left" ? (arrived - 1) * SLIDE_PX : 0;
   const y =
     (line.entrance === "below" ? (1 - arrived) * RISE_PX : 0) -
-    (line.exit === "up" ? leaving * RISE_PX : 0);
+    (line.exit === "up" ? leaving * RISE_PX : 0) +
+    (pushedIn - pushedOut) * (box?.height ?? 0);
   const typed =
     line.entrance === "type"
       ? Math.floor(
@@ -156,12 +188,13 @@ const LineView = ({
       : line.text.length;
   const { strong, soft } = WORLD[world];
 
-  return (
+  const text = (
     <div
       style={{
         position: "absolute",
-        ...place(line),
+        ...place(line, box?.top ?? 0),
         ...TYPE[line.role],
+        ...(fontSize ? { fontSize } : null),
         color: line.role === "tagline" ? soft : strong,
         opacity: (moves ? arrived : 1) * (1 - leaving),
         transform: `translate(${x}px, ${y}px)`,
@@ -179,6 +212,23 @@ const LineView = ({
         line.rows.map((row) => <div key={row}>{row}</div>)
       )}
     </div>
+  );
+
+  return box ? (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: box.top,
+        width: 1920,
+        height: box.height,
+        overflow: "hidden",
+      }}
+    >
+      {text}
+    </div>
+  ) : (
+    text
   );
 };
 

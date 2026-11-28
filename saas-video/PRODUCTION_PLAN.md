@@ -1,6 +1,6 @@
 # LeadSense product video: production plan
 
-Version 1.3, 2026-11-28 (1.1: reading rule made measurable, five beats re-timed; 1.2: working method, automatic checks, a text animatic before the script is locked, gate criteria, sound decided before the timing lock; 1.3: a second round of research, papers and standards, in sections 3, 16 and 21, and owner decision O11. The storyboard and the motion rules are not changed yet: the new todo items do that, plan first). Written from the seat of the creative director and motion designer.
+Version 1.6, 2026-11-28 (1.1: reading rule made measurable, five beats re-timed; 1.2: working method, automatic checks, a text animatic before the script is locked, gate criteria, sound decided before the timing lock; 1.3: a second round of research, papers and standards, in sections 3, 16 and 21, and owner decision O11. The storyboard and the motion rules are not changed yet: the new todo items do that, plan first; 1.4: a line swap is one push, in sections 8.2 to 8.4, beat 2 of section 9 and section 16, no frame of the reading-time table moved; built in the text animatic, review cut v0.2; 1.5: a rule for where a two-line headline breaks, in section 5, and the break of each such headline in section 9 (beats 1, 2 and 7), with measured row widths; beat 7 has no break that fits the rule and waits for the owner; no word and no frame changed; review cut v0.3; 1.6: the design tokens exist as `src/design/tokens.ts` and `npm run check` compares them with the tables of 7.2, 7.3, 8.2 and 8.3, in sections 14 and 22; no value of the look or the motion changed). Written from the seat of the creative director and motion designer.
 This is the master document for the video. The work list that follows from it is `TODO.md` in this folder.
 
 | | |
@@ -8,8 +8,8 @@ This is the master document for the video. The work list that follows from it is
 | Working title | "Signal in the noise" |
 | Master | 45 seconds, 1920×1080, 30 fps, no voice-over, works with the sound off |
 | Made with | Remotion (React code in `src/`), rendered to MP4 |
-| Status | Plan written and machine-checked (`npm run check`). Project and review tools set up. The text animatic exists (`TextAnimatic`, 45 s, words only). Beat 3 (logo reveal) has a first pass. Nothing else is animated. |
-| Next gate | G1, script lock: the owner watches the text animatic (`out/leadsense-text-animatic-v0.1.mp4`) on mute and answers decisions O1, O2, O5 and O10 (section 17) |
+| Status | Plan written and machine-checked (`npm run check`). Project and review tools set up. The text animatic exists (`TextAnimatic`, 45 s, words only). The design tokens exist (`src/design/tokens.ts`). Beat 3 (logo reveal) has a first pass. Nothing else is animated. |
+| Next gate | G1, script lock: the owner watches the text animatic (`out/leadsense-text-animatic-v0.3.mp4`) on mute, answers decisions O1, O2, O5 and O10 (section 17) and picks the line break of beat 7 from `out/qa/headline-breaks.png` |
 
 Contents: 1 how to use this file · 2 creative brief · 3 what the research says · 4 concept · 5 script · 6 claims register · 7 art direction · 8 motion language · 9 storyboard · 10 hand-offs between beats · 11 sound · 12 deliverables · 13 lifecycle and gates · 14 technical pipeline · 15 reviews and changes · 16 quality checks · 17 owner decisions · 18 risks · 19 publishing and measuring · 20 after delivery · 21 sources · 22 working method
 
@@ -95,7 +95,7 @@ Read this table with one caution. These studies are about subtitles, data graphi
 | Id | Finding | Source | What it means here | Todo |
 |---|---|---|---|---|
 | R1 | **Reading speed.** Viewers of subtitled film kept up at 12, 16 and 20 characters per second with no loss of comprehension. Slow subtitles were read again (about two in three at 12, one in five at 20). While a subtitle was up, viewers looked at it for 40 to 67% of that time. | Szarkowska & Gerber-Morón 2018 | The reading rule (15 characters per second, never under 1.5 s) is on the safe side and stays. Two things follow. A line left up far longer than it needs invites the eye back to words already read: the captions of beats 5 and 6 stay 2.6 and 4.2 times as long as they need. And for about half of a line's reading time the eye is not on the picture. | V3.6, V3.5 |
-| R2 | **Line breaks.** Viewers prefer a line broken between phrases, not inside one (article and noun, adjective and noun, a compound, possessive and noun, auxiliary and verb). The preference is strongest at a sentence boundary and weakest for auxiliary and verb. Guidelines quoted there: lines of similar length, the upper one shorter if they differ, sense before shape. Tested on still screenshots. | Gerber-Morón & Szarkowska 2018 | Where a headline breaks becomes a rule, not a matter of what fits. Today "Your next gig is / already on GitHub." and "Finding it is / unpaid work." leave the verb hanging at the end of line one, and "Keep your opportunity / radar on." cuts the compound "opportunity radar" in two. | V1.7 |
+| R2 | **Line breaks.** Viewers prefer a line broken between phrases, not inside one (article and noun, adjective and noun, a compound, possessive and noun, auxiliary and verb). The preference is strongest at a sentence boundary and weakest for auxiliary and verb. Guidelines quoted there: lines of similar length, the upper one shorter if they differ, sense before shape. Tested on still screenshots. | Gerber-Morón & Szarkowska 2018 | Where a headline breaks becomes a rule, not a matter of what fits. Today "Your next gig is / already on GitHub." and "Finding it is / unpaid work." leave the verb hanging at the end of line one, and "Keep your opportunity / radar on." cuts the compound "opportunity radar" in two. Since V1.7 the rule is in section 5 and the first two break after the subject (section 9); the third has no break that fits and waits for the owner. | V1.7 |
 | R3 | **Phrases, not single words.** In live subtitles, text shown phrase by phrase was easier to process than text shown word by word, which caused more eye movements between text and picture. | Rajendran et al. 2013, as reported in Gerber-Morón & Szarkowska 2018 | Headlines here rise word by word. The words follow each other at ten a second, faster than anyone reads, so the harm is probably small. A line that rises as one phrase is the tested form. Compare the two before the headline part is built. | V3.3, V4.2 |
 | R4 | **Text and the start of a movement pull the eye.** Reading text that appears on screen is close to automatic. An object that starts to move captures attention; one that is already moving does not. | d'Ydewalle et al. 1991, as cited in Szarkowska & Gerber-Morón 2018; Abrams & Christ 2003 | A caption that arrives or swaps takes the eye off the stage. The storyboard does this twice at the very moment that matters: in beat 4 the duplicate is refused (106 to 130) while the caption swaps (110 to 124); in beat 6 the filter closes the rows up (216 to 234) while the caption swaps (222 to 236). In beat 5 the first match starts at 64 while the caption, readable from 22 and needing 76 frames, is still being read. Rule to add to section 8: words first or action first, never both at once. | V3.5 |
 | R5 | **Staggering does not help the eye follow.** Staggered starts had a negligible or even negative effect on following several objects. They break the grouping of things that move together and make each start less predictable. | Chevalier, Dragicevic & Franconeri 2014 | Stagger stays for arrivals (rows, chips, words), where nothing has to be followed. Where the viewer must follow things to a new place, they start together: the rows that survive the filter in beat 6, and the parts that fold away at the end of beat 5. | V3.5, V5.7, V5.10 |
@@ -159,6 +159,10 @@ Total: about 50 words in 45 seconds, a little over one word per second. A narrat
 **Rules for the words.**
 - Each line is a full sentence of seven words or fewer.
 - One line on screen at a time. **Reading rule:** counted from the frame its last word has landed until it starts to leave, a line stays for 2 frames per character (15 characters per second, slower than the 17 to 20 used for film subtitles) and never less than 45 frames (1.5 seconds). The storyboard tables in section 9 are timed to this rule.
+- **Line-break rule.** A headline that takes two rows breaks between phrases, never inside one: not between article and noun, adjective and noun, the parts of a compound, possessive and noun, or auxiliary and verb. The two rows are of similar length; if they differ, the upper one is the shorter. Sense comes before shape: a lopsided break between phrases beats an even one inside a phrase. Every row stays inside the safe margins (7.4), measured on a rendered frame. From research R2 (section 3).
+  - The break of each two-row headline is written into its beat in section 9 ("Line break"). `rows` in `src/timeline.ts` copies it.
+  - A break moves no character and no frame, so it does not touch the reading-time table below.
+  - A headline with no break that both follows the rule and fits is not settled by what fits. Its candidates go to the owner on one image (`out/qa/headline-breaks.png`, made by `npx remotion still HeadlineBreaks out/qa/headline-breaks.png --is-production=false`).
 - The text never says what the picture already shows, and never says a thing the picture does not back up in the same moment.
 - Text inside the interface (button labels, column heads, issue titles) is product text, not script. It is copied from the real dashboard.
 
@@ -320,6 +324,7 @@ Before anything moves, each beat gets one finished still at its most important m
 | micro | 6–8 | taps, ticks, colour flips, small pops |
 | enter | 12–18 | an element arriving |
 | exit | 8–10 | an element leaving |
+| swap | 14 for a caption, 22 for a headline | one line pushing another out of its place (8.4) |
 | travel | 18–24 | camera moves, an object crossing the stage |
 | stagger | 2–4 between siblings, 12 in total at most | rows, chips, words |
 | reading hold | 2 per character, 45 at least | time a headline or caption is fully readable (reading rule, section 5) |
@@ -331,9 +336,9 @@ Before anything moves, each beat gets one finished still at its most important m
 |---|---|---|
 | enter | `Easing.bezier(0.16, 1, 0.3, 1)` | default for anything arriving |
 | exit | `Easing.bezier(0.7, 0, 0.84, 0)` | anything leaving |
-| move | `Easing.bezier(0.65, 0, 0.35, 1)` | camera and objects travelling between two rests; line drawing |
+| move | `Easing.bezier(0.65, 0, 0.35, 1)` | camera and objects travelling between two rests; line drawing; a line swap (8.4) |
 | overshoot | `Easing.bezier(0.34, 1.56, 0.64, 1)` | one playful pop per beat at most (logo tile, score pill) |
-| settle | `Easing.spring({damping: 200})` | pushes with no bounce |
+| settle | `Easing.spring({damping: 200})` | pushes of a whole panel or scene, with no bounce (a line swap uses `move`, 8.4) |
 | linear | none | only for constant drift and for the clock ring |
 
 Scale animations use `output: 'perceptual-scale'`.
@@ -341,7 +346,13 @@ Scale animations use `output: 'perceptual-scale'`.
 ### 8.4 How things move
 
 - **Headlines** rise word by word: each word moves up 40 px and fades in over 10 frames, 3 frames apart. They leave together, upward, in 8 frames.
-- **Captions** slide in from the left by 60 px with a fade, 14 frames. A caption swap is one move: the old line leaves upward while the new one arrives from below, overlapping by 6 frames.
+- **Captions** slide in from the left by 60 px with a fade, 14 frames.
+- **Swaps.** When one line takes the place of another, headline or caption, it is one push. Both lines sit in one clip box, as tall as the taller of the two with room for its descenders. The old line moves up by the height of the box while the new one comes up from below by the same distance, on the same frames, with the same `move` easing. The two are always one box apart, so no frame shows two lines sharing a place.
+  - Nothing fades. The edge of the box takes the old line away and lets the new one in. The box lies on flat ground (the caption band; the ink band of beat 2), so its edge is never seen.
+  - A headline that is swapped in arrives whole, not word by word.
+  - Length: 14 frames for a caption, 22 for a headline, which travels about three times as far. The first frame of the push is the old line's "until"; its last frame is the new line's "readable from".
+  - Why `move`, and not `exit` for one line and `enter` for the other: `exit` starts slowly and `enter` starts fast, so halfway both lines are near full strength in the same place (text animatic v0.1: 8 frames in beat 2, 6 frames in beats 4 and 6). Why not `settle`: in a 14-frame push over the 120 px caption box it has moved a caption 36 px two frames in, while the line is still being read. `move` has moved it 2.3 px by then and is within 2.3 px of rest two frames before the end, which matters because five lines have no reading frame to spare. It is also the curve the eye follows best (research R6).
+  - Principle 6 still holds: the two lines overlap in time, as one action. They never overlap in place.
 - **Cards** arrive along a slight arc, never a straight line, and rotate 2 to 4 degrees on the way.
 - **Numbers** count in whole steps with tabular figures; the last step lands with a micro pop.
 - **The line** is always drawn, never faded in: it grows from one end.
@@ -384,12 +395,13 @@ Below, frame numbers are local to the beat.
 |---|---|
 | 0 | Rows are already streaming. The line is already being drawn from the left. |
 | 0–18 | The line reaches the right edge. |
-| 6–34 | Rows dim to 30%. Headline rises word by word on two lines: "Your next gig is" / "already on GitHub." |
+| 6–34 | Rows dim to 30%. Headline rises word by word on two lines: "Your next gig" / "is already on GitHub." |
 | 34–106 | Hold (72 frames; the line needs 70). The rows keep moving. At 70 one title passing under the line turns butter for half a second and the line gives a tiny twitch: the first hint of a signal. |
 | 106–114 | Headline leaves upward. |
 | 112–120 | Rows return to full strength and the frame starts to pull back (continues into beat 2). |
 
 **Text.** Your next gig is already on GitHub.
+**Line break.** "Your next gig" / "is already on GitHub.": after the subject, before the verb. The upper row is the shorter (899 px against 1394 px at 1920 wide). The text comes no nearer than 265 px to the left edge and 261 px to the right; the safe margin is 140.
 **Sound.** Music starts on frame 0 with a sparse pulse. A soft tick on the twitch.
 **Build notes.** Rows are generated from one list of titles; speeds 2 to 5 px per frame; row height 96 px; type DM Sans 500, 44 px.
 
@@ -404,13 +416,14 @@ Below, frame numbers are local to the beat.
 | 0–24 | Pull back: the world scales from 1 to 0.42 around the centre. More rows come into view above and below. |
 | 10–23 | "It's buried." rises, centred, over a flat ink band that keeps it readable. |
 | 23–68 | Hold (45 frames; needs 45). Rows speed up by half. |
-| 68–90 | Swap: the old line leaves (68–76) while "Finding it is unpaid work." rises (68–90). |
+| 68–90 | Swap, one push (8.4): "Finding it is unpaid work." comes up whole from below and pushes "It's buried." up and out of the ink band. |
 | 90–142 | Hold (52 frames; needs 52). The line stays flat and dims to 50%: nothing found. |
 | 134–150 | The rows slow down, fade and sink, top rows first. The headline leaves last (142–150). The line returns to full strength and shortens toward the centre. |
 
 **Text.** It's buried. / Finding it is unpaid work.
+**Line break.** "Finding it" / "is unpaid work.": after the subject, before the verb. The upper row is the shorter (627 px against 1018 px). The text comes no nearer than 453 px to the left edge and 449 px to the right. "It's buried." is one row. Two rows of this size fill y 405 to 700, inside the clip box of the swap (y 360 to 720).
 **Sound.** The pulse thickens; a low swell under the pull back; the swell cuts off at 134, leaving a short silence.
-**Build notes.** One world component shared with beat 1; the pull back is a scale on the world wrapper.
+**Build notes.** One world component shared with beat 1; the pull back is a scale on the world wrapper. The ink band behind the headline is the clip box of the swap, tall enough for the two-row line.
 
 ### Beat 3: Reveal (105 frames)
 
@@ -516,6 +529,11 @@ Below, frame numbers are local to the beat.
 | 195–210 | Fully still. Frame 200 is the poster frame. |
 
 **Text.** Keep your opportunity radar on. / LeadSense / github.com/ashu-s1ngh/LeadSense
+**Line break.** Open: the owner picks at gate G1. No break follows the rule and fits. The one clean break, after the verb ("Keep" / "your opportunity radar on."), makes a lower row 1823 px wide, and there are 1640 px between the safe margins. The three candidates, measured at 1920 wide:
+- (a) "Keep your" / "opportunity radar on." keeps the compound whole and the upper row shorter, and parts "your" from its noun. Rows 686 and 1475 px; 224 px from the left edge, 221 px from the right.
+- (b) One row, no break, at 108 px instead of 150 px: the largest size in steps of 4 px that fits (112 px does not). 1584 px wide; 170 px from the left edge, 166 px from the right. A size that 7.3 does not have yet.
+- (c) "Keep your opportunity" / "radar on." cuts the compound and has the longer row on top. Rows 1552 and 599 px; 186 px from the left edge, 182 px from the right. This is what the text animatic shows until the owner picks.
+
 **Sound.** The track resolves on frame 80; a last soft ping on the heartbeat; one second of tail.
 **Build notes.** The lock-up is the same component as in beat 3.
 
@@ -621,7 +639,7 @@ Thirteen phases. A gate is a decision by the owner; work after a gate assumes th
 
 | Gate | Passed when |
 |---|---|
-| G1 script lock | The owner has watched the text animatic on mute. Words, order and length are approved. O1, O2, O5 and O10 are answered. `npm run check` passes. |
+| G1 script lock | The owner has watched the text animatic on mute. Words, order and length are approved, and so is the line break of each two-row headline (beat 7: one of three candidates picked). O1, O2, O5 and O10 are answered. `npm run check` passes. |
 | G2 look lock | The seven style frames are approved on one contact sheet. O4, O9 and O11 are answered. Contrast and safe margins pass. |
 | G3 timing lock | The animatic is approved. Every line meets the reading rule. One person outside the project can say what LeadSense does after watching it muted. O3 is answered, because the track's tempo sets the length of every beat. |
 | G4 picture lock | Review cut v0.2 is approved with no "must" note open. `npm run check:frames -- LeadSensePromo --strict` reports nothing. |
@@ -645,8 +663,8 @@ Thirteen phases. A gate is a decision by the owner; work after a gate assumes th
 | `src/LeadSensePromo.tsx` | the master timeline |
 | `src/timeline.ts` | beat lengths, the script lines with their frames, and (from V3.1) hand-off positions: one source for master, animatics and cut-downs |
 | `src/TextAnimatic.tsx` | the script lines alone on the timeline, for gate G1 |
-| `src/fonts.ts` | font loading |
-| `src/design/tokens.ts` | colours, sizes and easings for generated parts (loops, counters). Hand-editable elements keep literal inline values, as the Remotion skills ask. |
+| `src/fonts.ts` | font loading: Space Grotesk 700; DM Sans 500, 600 and 700 (the weights of the type table in 7.3) |
+| `src/design/tokens.ts` | the tables of 7.2 (colour), 7.3 (type), 8.2 (timing) and 8.3 (easing) as code, value for value; `npm run check` compares the two. For shared components, generated parts (loops, counters), stills and review tools. Hand-editable elements keep literal inline values, as the Remotion skills ask. The file imports nothing from the project, so the check can load it with plain Node. |
 | `src/components/` | the build kit: `SignalLine`, `Headline`, `Caption`, `IssueCard`, `TechChip`, `ScorePill`, `Lockup`, `Camera`, `Cursor` |
 | `src/components/dashboard/` | the rebuilt dashboard, part by part |
 | `src/scenes/` | one file per beat: `Hook`, `Problem`, `Reveal`, `Watch`, `Score`, `Pipeline`, `CallToAction` |
@@ -711,6 +729,7 @@ Used at the internal critique (V8) and at final checks (V9).
 - No frame is frozen except the last 15. No dead frames between actions.
 - At each stop of the camera the subject is whole and centred; nothing important is cut off during travel.
 - Hand-off frames match (section 10).
+- At a swap no frame shows two lines sharing a place (8.4).
 - Numbers never count backwards; nothing flashes faster than three times per second.
 
 **Brand and truth**
@@ -751,7 +770,7 @@ Work continues on the default until the owner says otherwise. A different answer
 | O7 | Where the final files live: git-ignored `out/`, committed to the repository, or attached to a release | `out/` | V10 |
 | O8 | The score shown (0 to 5, from the stack) is the decided design, not today's code (B5, Q6). Publish only after B5 is fixed? | build now, publish after B5 | V11 |
 | O9 | The dashboard shows the name "Aashu M." Keep it, or neutral initials? | neutral initials | G2 |
-| O10 | Version control: `saas-video/` was untracked when this plan was written and was committed on 2026-11-27 (`e4209df`). Work since then is uncommitted. Commit again at each gate? | nothing is committed until you say so | G1 |
+| O10 | Version control: `saas-video/` was untracked when this plan was written and was committed on 2026-11-27 (`e4209df`) and again on 2026-11-28 (`ce7b2fc`, up to the second round of research). Work since then is uncommitted. Commit again at each gate? | nothing is committed until you say so | G1 |
 | O11 | Brand before 0:09 (research R10 in section 3): nothing, as planned, or a small wordmark in a corner during beats 1, 2 and 5 | nothing before 0:09 | G2 |
 
 ---
@@ -855,7 +874,7 @@ If the item shows the plan to be wrong, stop, fix the plan, run `npm run check`,
 
 | Command | What it does | When |
 |---|---|---|
-| `npm run check` | Lint, TypeScript, Prettier, and `scripts/check-plan.mjs`: beat lengths and total, storyboard tables, reading rule, sound cues, text contrast, owner decisions, todo counts and order | after every change to code, plan or todo list |
+| `npm run check` | Lint, TypeScript, Prettier, and `scripts/check-plan.mjs`: beat lengths and total, storyboard tables, reading rule, sound cues, text contrast, the design tokens and the font weights against the tables of 7.2, 7.3, 8.2 and 8.3, owner decisions, todo counts and order. Needs Node 22.18 or newer, which imports a `.ts` file as it is | after every change to code, plan or todo list |
 | `npm run sheet` | Renders `out/qa/contact-sheet.png`: 30 frames of the master on one image. `-- --props='{"from":270,"step":4,"columns":6,"rows":5}'` picks the range | every item that changes motion |
 | `npm run check:frames -- <CompositionId>` | Renders every frame at quarter size and reports empty frames, frozen stretches and the five biggest frame-to-frame changes. `--strict` makes findings an error | every item that changes motion; strict at gates G4 and G5 |
 

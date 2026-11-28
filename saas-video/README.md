@@ -15,13 +15,14 @@ Run from this folder. The exports keep npm's cache and temp files inside the rep
 ```bash
 export TMPDIR="$PWD/../.venv/tmp" npm_config_cache="$PWD/../.venv/tmp/npm-cache" npm_config_update_notifier=false HOME="$PWD/../.venv/tmp/home"
 npm i --loglevel=error                 # once, after cloning
-npm run check                          # lint, TypeScript, Prettier, plan and todo consistency
+npm run check                          # lint, TypeScript, Prettier, plan and todo consistency, design tokens against the plan (Node 22.18 or newer)
 npm run sheet                          # contact sheet: 30 frames on one image, out/qa/contact-sheet.png
 npm run sheet -- --props='{"source":"TextAnimatic","from":120,"step":5}'   # the same for the text animatic
 npm run check:frames -- LeadSensePromo # empty, frozen and jumping frames (add --strict to fail on findings)
 npm run dev                            # live preview (Remotion Studio)
 npx remotion render LeadSensePromo out/leadsense-promo.mp4 --is-production=false
-npx remotion render TextAnimatic out/leadsense-text-animatic-v0.1.mp4 --is-production=false   # words only, 45 s, about 11 s to render
+npx remotion render TextAnimatic out/leadsense-text-animatic-v0.3.mp4 --is-production=false   # words only, 45 s, about 11 s to render
+npx remotion still HeadlineBreaks out/qa/headline-breaks.png --is-production=false            # the candidate line breaks of the headlines, for gate G1
 npx remotion render LeadSensePromo out/frames --frames=20,50,119 --image-format=png --is-production=false
 ```
 
@@ -37,7 +38,8 @@ npx remotion render LeadSensePromo out/frames --frames=20,50,119 --image-format=
 | `src/TextAnimatic.tsx` | The script lines alone on the 45 s timeline, to judge words and pace (gate G1) |
 | `src/scenes/` | One file per scene |
 | `src/fonts.ts` | Space Grotesk and DM Sans, same as the dashboard |
-| `src/qa/` | Review tools that are not part of the film (contact sheet) |
-| `scripts/` | `check-plan.mjs` (plan and todo consistency), `check-frames.mjs` (frame check) |
+| `src/design/tokens.ts` | Colours, type roles, timing and easing tokens, copied from the plan (7.2, 7.3, 8.2, 8.3) and compared with it by `npm run check` |
+| `src/qa/` | Review tools that are not part of the film (contact sheet, headline line breaks) |
+| `scripts/` | `check-plan.mjs` (plan and todo consistency; tokens and font weights against the plan), `check-frames.mjs` (frame check) |
 
 Remotion is free for individuals and teams of up to 3; larger companies need a licence.

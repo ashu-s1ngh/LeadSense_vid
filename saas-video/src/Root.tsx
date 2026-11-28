@@ -1,6 +1,7 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
 import { LeadSensePromo } from "./LeadSensePromo";
 import { ContactSheet, SHEET_WIDTH, sheetHeight } from "./qa/ContactSheet";
+import { HeadlineBreaks, headlineBreaksSize } from "./qa/HeadlineBreaks";
 import { LogoReveal } from "./scenes/LogoReveal";
 import { TextAnimatic } from "./TextAnimatic";
 import { FPS, TOTAL_FRAMES } from "./timeline";
@@ -62,6 +63,14 @@ export const RemotionRoot = () => {
             rows: 5,
           }}
           calculateMetadata={({ props }) => ({ height: sheetHeight(props) })}
+        />
+        <Still
+          id="HeadlineBreaks"
+          component={HeadlineBreaks}
+          width={1920}
+          height={1080}
+          defaultProps={{ only: null }}
+          calculateMetadata={({ props }) => headlineBreaksSize(props)}
         />
       </Folder>
     </>

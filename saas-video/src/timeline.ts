@@ -39,7 +39,9 @@ export type LineRole =
 export type Line = {
   readonly beat: number;
   readonly text: string;
-  // The text as set on screen; more than one entry means a line break.
+  // The text as set on screen; more than one entry means a line break. A
+  // headline breaks between phrases (plan 5, "Line-break rule"); each break is
+  // written into its beat in plan 9.
   readonly rows: readonly string[];
   readonly role: LineRole;
   // Entrance starts.
@@ -51,8 +53,11 @@ export type Line = {
   // The line is off screen. Equal to `until` when a cut or the end of the film
   // takes it away.
   readonly gone: number;
-  readonly entrance: "words" | "left" | "below" | "type";
-  readonly exit: "up" | "fade";
+  // "push": the line is one half of a swap (plan 8.4). The leaving line's
+  // `until` to `gone` and the arriving line's `enter` to `readable` are the
+  // same frames.
+  readonly entrance: "words" | "left" | "below" | "type" | "push";
+  readonly exit: "up" | "fade" | "push";
 };
 
 // The twelve rows of the reading-time table, in order.
@@ -60,7 +65,7 @@ export const LINES: readonly Line[] = [
   {
     beat: 1,
     text: "Your next gig is already on GitHub.",
-    rows: ["Your next gig is", "already on GitHub."],
+    rows: ["Your next gig", "is already on GitHub."],
     role: "headline",
     enter: 6,
     readable: 34,
@@ -77,20 +82,20 @@ export const LINES: readonly Line[] = [
     enter: 10,
     readable: 23,
     until: 68,
-    gone: 76,
+    gone: 90,
     entrance: "words",
-    exit: "up",
+    exit: "push",
   },
   {
     beat: 2,
     text: "Finding it is unpaid work.",
-    rows: ["Finding it is", "unpaid work."],
+    rows: ["Finding it", "is unpaid work."],
     role: "headline",
     enter: 68,
     readable: 90,
     until: 142,
     gone: 150,
-    entrance: "words",
+    entrance: "push",
     exit: "up",
   },
   {
@@ -127,22 +132,20 @@ export const LINES: readonly Line[] = [
     enter: 16,
     readable: 30,
     until: 110,
-    gone: 120,
+    gone: 124,
     entrance: "left",
-    exit: "up",
+    exit: "push",
   },
   {
-    // A caption swap takes 14 frames: the old line leaves for 10, the new one
-    // arrives for 10, overlapping by 6 (plan 8.4).
     beat: 4,
     text: "Skips what you've already seen.",
     rows: ["Skips what you've already seen."],
     role: "caption",
-    enter: 114,
+    enter: 110,
     readable: 124,
     until: 186,
     gone: 195,
-    entrance: "below",
+    entrance: "push",
     exit: "up",
   },
   {
@@ -165,25 +168,27 @@ export const LINES: readonly Line[] = [
     enter: 20,
     readable: 34,
     until: 222,
-    gone: 232,
+    gone: 236,
     entrance: "left",
-    exit: "up",
+    exit: "push",
   },
   {
     beat: 6,
     text: "Best matches first.",
     rows: ["Best matches first."],
     role: "caption",
-    enter: 226,
+    enter: 222,
     readable: 236,
     until: 310,
     gone: 330,
-    entrance: "below",
+    entrance: "push",
     exit: "fade",
   },
   {
     beat: 7,
     text: "Keep your opportunity radar on.",
+    // No break follows the rule and fits; the owner picks one of three at
+    // gate G1 (plan 9, beat 7). Until then, the break of review cut v0.2.
     rows: ["Keep your opportunity", "radar on."],
     role: "headline",
     enter: 0,

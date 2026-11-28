@@ -15,7 +15,7 @@ The finished 45-second film does not exist yet. `TODO.md` shows how far it is.
 
 ## 1. You already have the file
 
-If someone sent you `leadsense-text-animatic-v0.1.mp4`, or it is in the `out/` folder, that is all you need. It is a normal MP4.
+If someone sent you `leadsense-text-animatic-v0.3.mp4`, or it is in the `out/` folder, that is all you need. It is a normal MP4.
 
 - **Mac:** double-click it. It opens in QuickTime Player.
 - **Windows or Linux:** double-click it, or open it with [VLC](https://www.videolan.org/vlc/).
@@ -35,13 +35,13 @@ Open a terminal in this folder (`saas-video/`) and run:
 
 ```bash
 npm ci
-npx remotion render TextAnimatic out/leadsense-text-animatic-v0.1.mp4 --is-production=false
+npx remotion render TextAnimatic out/leadsense-text-animatic-v0.3.mp4 --is-production=false
 ```
 
-The file is then at `out/leadsense-text-animatic-v0.1.mp4`. On a Mac, this opens it:
+The file is then at `out/leadsense-text-animatic-v0.3.mp4`. On a Mac, this opens it:
 
 ```bash
-open out/leadsense-text-animatic-v0.1.mp4
+open out/leadsense-text-animatic-v0.3.mp4
 ```
 
 For the logo reveal, use the film's name instead:
