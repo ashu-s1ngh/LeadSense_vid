@@ -1,8 +1,12 @@
 import { AbsoluteFill, Freeze } from "remotion";
 import { sansFont } from "../fonts";
 import { LeadSensePromo } from "../LeadSensePromo";
+import { TextAnimatic } from "../TextAnimatic";
+
+const SOURCES = { LeadSensePromo, TextAnimatic };
 
 export type ContactSheetProps = {
+  readonly source: keyof typeof SOURCES;
   readonly from: number;
   readonly step: number;
   readonly columns: number;
@@ -16,10 +20,11 @@ export const SHEET_WIDTH = 1920;
 export const sheetHeight = ({ columns, rows }: ContactSheetProps) =>
   Math.round((SHEET_WIDTH / columns) * (SOURCE_HEIGHT / SOURCE_WIDTH) * rows);
 
-// Review tool, not part of the film: many frames of the master on one image,
+// Review tool, not part of the film: many frames of one timeline on one image,
 // so motion can be judged without playing the video.
 export const ContactSheet = (props: ContactSheetProps) => {
-  const { from, step, columns, rows } = props;
+  const { source, from, step, columns, rows } = props;
+  const Source = SOURCES[source];
   const cellWidth = SHEET_WIDTH / columns;
   const cellHeight = sheetHeight(props) / rows;
 
@@ -49,7 +54,7 @@ export const ContactSheet = (props: ContactSheetProps) => {
               }}
             >
               <Freeze frame={frame}>
-                <LeadSensePromo />
+                <Source />
               </Freeze>
             </div>
             <div

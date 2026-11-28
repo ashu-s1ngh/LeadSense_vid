@@ -4,6 +4,130 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
+## 2026-11-28, checkout `leadsense-video-alt`: open promises checked, none found
+
+**Asked:** go ahead if any promises were made.
+
+**Checked:** every reply of this session. None says "I will do X next". The closing "Your turn" section named the owner's gate (V1.5), which is the owner's work. The offer to delete the ALFRED routine in another chat was answered by the owner (leave it). The todo list's "next item in order" (V1.6) is the list's order, not a promise.
+
+**Before this, same session (no file changes):** asked to clear anything running: this chat had no background tasks, routines or subagents and the repo no leftover processes or ports; a routine and a test run belonging to the ALFRED project were left alone. Asked for no history changes: none made.
+
+**State.** No work started. Nothing committed. Nothing running.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-alt`: research papers and design standards, turned into todo items
+
+**Asked:** look for design research and relevant papers for better results and better practice, and add the tasks to the todo.
+
+**How.** First read what the plan already cites (section 3 and 21: six practitioner sources from 2026-11-27), so nothing was researched twice. Then searched by question, not by keyword: how fast can on-screen text be read; where should a line break; what pulls the eye; does staggering help; which easing; how do cuts stay invisible; where and when should a brand appear; what does accessibility ask of a silent film. Read the papers that could be opened, and noted for each how much was read.
+
+**Sources (eighteen).** Szarkowska and Gerber-Morón 2018 (subtitle speed); Gerber-Morón and Szarkowska 2018 (line breaks); Rajendran et al. 2013 and d'Ydewalle et al. 1991 (through those two); Abrams and Christ 2003 (motion onset); Chevalier, Dragicevic and Franconeri 2014 (staggering); Dragicevic et al. 2011 (slow in, slow out); Heer and Robertson 2007 and Tversky, Morrison and Bétrancourt 2002 (animation that helps or does not); Mayer 2008 (multimedia principles); Smith 2012 (cuts and attention); Teixeira, Wedel and Pieters 2010 (brand pulsing); Google's ABCD guidance; the Verizon Media and Publicis survey; Nielsen Norman Group on animation duration and on five test users; W3C WCAG 2.2 (1.2.1, 1.4.1, 2.2.2); Val Head on motion sensitivity. Links and how much of each was read: plan section 21.
+
+**What it showed about this film (plan section 3, findings R1 to R17).**
+1. **The caption competes with the action it describes.** In beat 4 the duplicate card is refused while the caption swaps; in beat 6 the rows close up while the caption swaps; in beat 5 the first match starts while the caption is still being read. Text that appears and things that start to move both capture the eye.
+2. **Headline breaks are in the wrong place.** Two leave a verb at the end of the first line, one splits "opportunity radar".
+3. **Two captions stay far longer than they need** (2.6 and 4.2 times), which in subtitle studies leads to reading again.
+4. **Stagger is used where things must be followed,** which a study found does not help and can hurt.
+5. **Beat 5 has two moments with four events in about a second or less.**
+6. **The brand is absent for the first nine seconds and in beat 5.** A study of commercials favours short, off-centre brand moments over long central ones.
+7. **The end card has an address and no verb.**
+8. **Accessibility:** colour must never be the only sign; a silent film needs a text alternative; a loop on a page needs a stop; large fields of rows at different speeds can make some viewers unwell.
+9. **Confirmed, no change:** the reading rule, no voice-over, the easing directions, arcs for cards, the hand-offs.
+
+**Written.**
+- Plan v1.3: second table in section 3 (R1 to R17, each with source, meaning here and todo), "read and not adopted", eighteen sources in section 21, eight check lines in section 16, decision O11 in section 17, gate G2 now names O11.
+- `saas-video/TODO.md`: five new items (V1.7, V2.15, V3.5, V3.6, V3.7), decision O11, notes on seventeen items. 81 items, 9 done. Next in order is still V1.6.
+- Root checklist, walkthrough (eight lessons) and this entry.
+
+**Decisions and why.**
+- **Nothing in the storyboard or the motion rules was changed.** Each change is an item that starts with the plan. A research pass that also re-timed three beats would be several tasks in one, and the owner has not seen the findings.
+- **The early brand cue is an owner decision, not a change.** It alters the look and contradicts a choice made in the first round. Default stays "nothing before 0:09".
+- **One audit item instead of six fixes.** The conflicts between text and action come from one missing question (where is the eye?), so one item asks it for every beat and fixes what it finds.
+- **Vendor guidance and surveys are labelled as such** in the plan, next to the peer-reviewed work.
+
+**Trade-offs.**
+- The findings are carried over from other fields. The plan says so in the table's introduction; items V3.6 and V3.7 test two of them on this film instead of assuming.
+- Five findings rest on excerpts. They are marked; none of them alone drives a new item except the easing one (R6), which only confirms the existing rule.
+
+**Debugging.** Two publisher pages (ACM, HAL) timed out; the ACM summary line from the search result was used and marked. `context7`, `deepwiki` and `semgrep` are configured here but signed out; they were not needed, ordinary web search and page reads were used.
+
+**Checks.** `npm run check` passes (counts 9 of 81, eleven decisions in plan and list, next item V1.6). pytest: 55 passed. Not checked: the findings themselves against this film; that is what the new items do.
+
+**State.** Nothing committed. Nothing running.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-alt`: review verdicts into the todo, and a guide to playing the video
+
+**Asked:** add the verdicts to the todo with anything that needs work; make a `.md` file for a user on how to play the video.
+
+**Done (documents only; no film code changed).**
+- **Measured before judging.** Eleven hold frames rendered and their text edges read from the PNGs; hold and gap figures computed from `src/timeline.ts`. Both scripts are throw-away (`.venv/tmp/v14/`).
+- **`saas-video/TODO.md`:** a section "Review of the text animatic v0.1" under V1: twelve rows, one per script line (hold against need, where the text sits, verdict, the item that handles it), and eight rows for the cut as a whole.
+- **One new item, V1.6:** the three swaps, where the arriving line lies over the leaving one (beat 2 for 8 frames, beats 4 and 6 for 6). It names two ways out and recommends one (every swap is a single push with one easing), says the plan changes first, and has a done-when that can be checked on contact sheets. It stands before the gate V1.5 in the list, so the owner can watch a clean cut; it does not block the gate.
+- **Notes on existing items** instead of new ones where the work already has a home: V1.5 (approve the headline line breaks of beats 2 and 7), V2.11 (address colour is missing from the plan; headline is tight), V2.12 (the sheet's frame number covers a corner), V3.3 (five lines with no spare frame; two long captions), V10.6 and V10.7 (the master's lines are wider than a square frame).
+- **Plan:** decision O10 and one risk row said the video folder was untracked. It was committed on 2026-11-27 (`e4209df`). Both corrected; the item count in section 13 is now 76.
+- **`saas-video/HOW_TO_PLAY.md`:** what there is to watch, how to play a file, how to make the file (it is git-ignored), how to watch it live in the browser, how to look at single frames, what can go wrong, how to give notes.
+
+**Verdicts in short.** Nine lines pass, three fail on the way in (all at swaps), none fails the reading rule, all fit the safe margins. Five lines have no frame to spare. The cut is the right length and format, and its timing file equals the plan.
+
+**Decisions and why.**
+- The swap fix is an item, not a quick change: it alters the storyboard and a motion rule, and the rule is plan first.
+- A small tool fault (the sheet's badge) went onto the item that next touches that file rather than becoming the first open item of a finished phase.
+- The guide gives the plain commands without the repo-only cache settings first, then the one line that keeps caches inside the project, because a viewer needs the first and this project's rules need the second.
+
+**Checks.** `npm run check`: passes (counts 9 of 76, next item V1.6). pytest: 55 passed. The guide's commands were run here: render, still, contact sheet and `npm run dev` (Studio answered on its port and was stopped again). Not run: opening the file in a player, which would open a window on the owner's screen.
+
+**State.** Nothing committed. Nothing running.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-alt`: video item V1.4, the text animatic
+
+**Asked:** the state of the video, what is next, then "go on".
+
+**State found.** Commit `e4209df` holds all of the video work (the earlier entries say "nothing committed"; it has been committed and pushed since). 8 of 75 video items done, next V1.4. The checkout was clean but bare: no `node_modules`, no `.venv`, no rendered files, because all are git-ignored.
+
+**Setup (no code changed).** `.venv` with `pip install -r requirements-dev.txt`, and `npm ci` in `saas-video/`, both with `TMPDIR`, `HOME` and the caches inside the repo. Baseline before any edit: `npm run check` 386 checks pass, pytest 55 pass.
+
+**Built (V1.4 only).**
+- `saas-video/src/timeline.ts`: `BEATS` (seven, with length and world), `TOTAL_FRAMES` (1350), `beatStart()`, `LINES` (the twelve rows of the plan's reading-time table) and `END_CARD_LINES` (wordmark and tagline of the end card). Each line has four local frames: `enter`, `readable`, `until`, `gone`.
+- `saas-video/src/TextAnimatic.tsx`, registered as `TextAnimatic` in a new folder `Animatics`: the beat's background colour, the beat's number and name top left, and the lines in the plan's type sizes and places (headlines 150 px centred, captions 84 px at x 140 in the caption band). Headlines rise word by word, captions slide in, the address types one character per frame.
+- `src/qa/ContactSheet.tsx` got a `source` prop (`LeadSensePromo` or `TextAnimatic`) and is now as long as the film, so the sheet can show any frame of either.
+- Render: `saas-video/out/leadsense-text-animatic-v0.1.mp4`, 1350 frames, 45.0 s, 1920×1080, h264, 11 s to render.
+
+**Decisions and why.**
+- Frame numbers live in `timeline.ts` only; the component is a pure function of the frame. Later items read the same file.
+- Where the storyboard gives no entrance frame for a swap, the caption rule of plan 8.4 was applied: the old line leaves for 10 frames, the new one arrives for 10, 6 overlapping, ending on the table's "readable from" frame.
+- Word spacing in time is worked out, not written down: the last word must land on the "readable from" frame, which gives 3 frames between words in beats 1 and 2 and 2 frames in beat 7.
+- Line breaks of the two-line headlines in beats 2 and 7 were chosen here (the plan fixes only beat 1's) and are listed for the owner.
+- Simplifications of a words-only cut: hard cuts between beats; beat 3's two lines end at the cut; the end card's shrink is shown as leave, then arrive; no blinking bar; no interface text.
+
+**Checks.**
+- By script (throw-away, `.venv/tmp/v14/verify-lines.mjs`): the file's beats equal the plan's beat table (name, length, world, absolute frames), its twelve lines equal the reading-time table (beat, words, character count, "readable from", "until"), every line's four frames are in order and inside its beat, the address is one character per frame.
+- By frames: `npm run check:frames -- TextAnimatic` on all 1350 frames: no empty frame; the frozen stretches are the holds. For eleven of twelve lines the still run starts exactly on "readable from" and ends exactly on "until". The two big changes are the cuts at 375 and 1140 (ink to canvas and back), as expected.
+- By eye: seven contact sheets, one per beat, and full-size frames at the start, the end, the holds and the swaps.
+- `npm run check`: 388 checks pass (two more than before, for the newly ticked item). pytest: 55 passed.
+
+**Found.**
+1. **Lines overlap in place at the swaps.** Beat 2, frames 188 to 196: "It's buried." and "Finding it is unpaid work." are on top of each other for 8 frames, which is what the storyboard row asks for. The caption swaps in beats 4 and 6 do the same for 6 frames. Not changed (it is a storyboard change); written on V1.5 with one way out that keeps the reading-time table.
+2. **Everything fits.** The widest headline row runs from x 180 to 1740; the longest caption ends near x 1640.
+
+**Debugging.**
+- First render of the end card: the wordmark arrived while the headline was leaving, two large words in the same place. Cause: my own stand-in for the shrink, not the plan. First fix (arrive 6 frames later) still left one bad frame, because the exit easing keeps the leaving line at about 60% until its last frame. Second fix: arrive on the frame the headline is gone. Frame 1229 viewed: clean.
+- The contact sheet showed the wrong film until it got the `source` prop, and its length had to grow from 120 to 1350 frames or later frames would be cut off.
+
+**Trade-offs.**
+- No permanent check compares `timeline.ts` with the plan yet. That is item V3.1; a note there now says to include the lines, not only the beat lengths.
+- The plan's version stays 1.2: only its status rows and file table were brought up to date.
+
+**Could not be checked.** Whether the pace feels right. That is the point of the cut and is the owner's call at gate G1.
+
+**State.** Nothing committed. Nothing running. Scratch frames under `saas-video/out/qa/` removed except the seven contact sheets.
+
+---
+
 ## 2026-11-27, checkout `leadsense-video`: second check, review tools and a working method
 
 **Asked:** check again, and improve the workflow, the planning or the lifecycle where it can be improved.

@@ -2,7 +2,7 @@
 
 A guide to how the project works, why it is built this way, and what was learned while working on it. Updated with every task. Dated history is in `PROJECT_JOURNAL.md`; open work is in `TODO_CHECKLIST.md`.
 
-Last updated: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
+Last updated: 2026-11-28, checkout `leadsense-video-alt` (product video: text animatic made, item V1.4; second round of research written into the plan and the todo list). Before that: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
 
 ## 1. What LeadSense does
 
@@ -44,7 +44,7 @@ APScheduler ───────────────► auto_sync_github_gi
 | `tests/test_smoke.py` | 9 smoke tests for the harness and the main paths. |
 | `tests/test_security.py` | One short test per security defence (S1, S14, S2, S3, S5, S6 so far). |
 | `pytest.ini`, `requirements-dev.txt` | Test settings and test-only dependencies. |
-| `saas-video/` | The product video as a Remotion (React) project, separate from the app. `PRODUCTION_PLAN.md` is the plan and `TODO.md` the work list; `src/scenes/` has one file per scene; `.agents/skills/` holds the agent skills used to write it. |
+| `saas-video/` | The product video as a Remotion (React) project, separate from the app. `PRODUCTION_PLAN.md` is the plan, `TODO.md` the work list and `HOW_TO_PLAY.md` the guide to watching it; `src/scenes/` has one file per scene; `src/timeline.ts` holds the beat lengths and the script lines with their frames; `src/TextAnimatic.tsx` shows those lines alone on the 45 s timeline; `.agents/skills/` holds the agent skills used to write it. |
 
 ## 3. Architectural decisions already in the code, with their trade-offs
 
@@ -234,6 +234,36 @@ A separate agent that had not seen these docs tested the project and reported 25
 - **A `<Still>` is one frame long.** Anything timed inside it is cut off at frame 1. A review sheet that shows other frames must be a composition as long as the film.
 - **Test the tests.** Seven deliberate errors were put into the plan to see the check fail on each.
 
+### Lessons from the text animatic (2026-11-28)
+
+What was built: `saas-video/src/timeline.ts` (seven beats, twelve script lines, each with four frames: entrance starts, last word landed, starts to leave, gone) and `saas-video/src/TextAnimatic.tsx`, which draws nothing but those lines, in the real type sizes and positions, on the ink or canvas background of each beat.
+
+- **Decision: timing is data, the film reads it.** The animatic has no timing of its own. Every frame number sits in `timeline.ts`, copied from the plan's tables, and the component is one function of the frame number. The later animatic and the beats can read the same file, so the words cannot drift between versions. Trade-off: the plan and the file now say the same thing twice until item V3.1 makes `npm run check` compare them; this time a throw-away script did it.
+- **Decision: one array for the checked lines, a second for the rest.** `LINES` is exactly the twelve rows of the reading-time table, in order, so a check can compare row by row. The wordmark and tagline of the end card are on screen but are not rows of that table; they live in `END_CARD_LINES`.
+- **A hold can be proved from pixels.** With no picture, a held line gives identical frames. The frame check's list of frozen stretches therefore showed, for eleven of twelve lines, a run that starts on the "readable from" frame and ends on the "until" frame, to the frame. A report written to find faults turned out to be a measuring tool.
+- **A slow-out exit and a fast-in entrance are both bright in the middle.** The leaving line uses an easing that starts slowly; the arriving one an easing that starts fast. Overlap them in the same place and for a few frames both are near full strength: at the beat 2 swap two headlines sit on top of each other. The table of frames could not show this; the first render did. A swap in one place needs a gap or a move apart, not only an overlap in time.
+- **Stand-ins can add faults of their own.** The first version let the end card's wordmark arrive while the headline was leaving, which put the two on top of each other for eight frames. That mess belonged to the animatic, not to the plan, so it was fixed there (the lock-up now arrives as the headline is gone) and the plan's own overlap was written down for the owner instead of being quietly changed.
+- **Node runs TypeScript files directly now.** `await import("src/timeline.ts")` works in Node 26 as long as the file has only types to strip (no enums). A check script can read the film's own numbers without a build step.
+- **Git-ignored outputs do not travel.** This checkout had the code but no `node_modules`, no `.venv` and no rendered files, because all three are ignored. The first step of any fresh checkout is the setup in section 8; the review cut is made again with one command.
+- **A review ends in verdicts, and each verdict names its work.** The first report of the animatic was prose: what was built, what was found. The second pass turned it into a table in the video's todo list: one row per line, measured (frames held against frames needed, where the text sits in pixels), a pass or a fail, and the item that deals with it. Three fails became one new item; six notes went onto items that already existed. Nothing found is left only in a journal.
+- **Measure the frame, do not estimate the font.** Whether a headline fits was first guessed from character counts. A forty-line PNG reader gave the real edges: the widest row ends 43 px inside the margin. The same numbers showed that square and vertical versions cannot reuse the master's line breaks.
+- **Zero spare is a finding too.** Five of twelve lines pass the reading rule with no frame left over. They pass, and they are where the next change will break something.
+- **A guide for a viewer is not a README for a builder.** `HOW_TO_PLAY.md` starts from "I have a file" and only then explains how to make one. The rendered file is git-ignored, so the guide has to say so and give the one command.
+- **A corner label and a corner badge collide.** On the contact sheet the frame number covers the beat name in the same corner. Harmless here (the number says which beat it is), worth remembering before putting anything that matters top left.
+
+### Lessons from the second round of research (2026-11-28)
+
+What was done: eighteen sources read (papers, the WCAG standard, two practitioner guides), seventeen findings written into section 3 of the video plan, each with what it means for this film and the todo item that acts on it.
+
+- **Research answers a neighbouring question.** No paper studies 45-second product films. The useful ones study subtitles, charts that change, interfaces and television advertising. Every finding in the plan therefore has two parts: what the study found, and what is carried over. The second part is a judgement, and the plan says so.
+- **Say how much of a source was read.** Five were read in full, six by abstract, five only as lines in search results, two through another paper. The source list says which. A finding known from one sentence should not carry a rebuilt beat.
+- **Research found what the checks could not.** The storyboard passed 395 automatic checks and a frame-by-frame review. Reading about what pulls the eye showed that in two beats the caption swaps at the exact moment of the action it describes, so a viewer reads while the thing happens. The numbers were all right; the question "where is the viewer looking?" had never been asked.
+- **A rule that fits the frame is not a rule for the reader.** The headline breaks were chosen so that the rows fit. An eye-tracking study says viewers want the break between phrases. Two of three breaks leave a verb hanging and the third cuts a compound in half.
+- **Findings that change nothing are still worth a row.** The reading rule (15 characters a second) and the choice of no voice-over are both supported. Writing that down stops the same question from being opened again.
+- **Advice can be read and declined.** "Feature people" and "brand from the first second" come from a company that sells advertising. The first was not adopted, with the reason; the second became an owner decision with two stills to compare, not a change.
+- **Turn findings into work in three sizes.** A new item where there is real new work (five). A note on an existing item where the work already has a home (seventeen). A check line in the quality list so the finding is tested at the end (eight). Nothing was changed in the storyboard itself: that is what the new items are for, and the rule is plan first.
+- **A page that would not load is a fact to record.** Two publisher pages timed out. The finding from one of them rests on a single sentence, and the source list says so.
+
 ## 7. How the tests work
 
 ```text
@@ -272,4 +302,7 @@ npm run sheet                                  # 30 frames of the film on one im
 npm run check:frames -- LeadSensePromo         # empty, frozen and jumping frames
 npm run dev                                    # live preview in the browser
 npx remotion render LeadSensePromo out/leadsense-promo.mp4 --is-production=false
+npx remotion render TextAnimatic out/leadsense-text-animatic-v0.1.mp4 --is-production=false   # the script lines alone, 45 s
 ```
+
+In a fresh checkout run `npm ci` in `saas-video/` first (same exports), and build `.venv` with the lines at the top of this section.

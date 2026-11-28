@@ -1,6 +1,8 @@
 # LeadSense TODO checklist
 
-Last updated: 2026-11-27 (checkout `leadsense-video`: Phase V, product video, now points to `saas-video/PRODUCTION_PLAN.md` and `saas-video/TODO.md`).
+Last updated: 2026-11-28 (checkout `leadsense-video-alt`, commit `e4209df`: video item V1.4, the text animatic, done and reviewed; a second round of research, papers and standards, written into the video plan and turned into five new video items and one owner decision; how to watch the video is in `saas-video/HOW_TO_PLAY.md`).
+
+Earlier: 2026-11-27 (checkout `leadsense-video`: Phase V, product video, now points to `saas-video/PRODUCTION_PLAN.md` and `saas-video/TODO.md`).
 
 Earlier: 2026-11-27 (session 1 in this checkout, seventh pass: independent test run, findings merged in; S1, S14, S2, S3, S5, S6 done; base commit `9819002`, nothing committed).
 
@@ -26,7 +28,7 @@ export TMPDIR="$PWD/.venv/tmp" PIP_CONFIG_FILE=/dev/null PIP_NO_CACHE_DIR=1
 .venv/bin/python -m pytest          # 55 passed
 ```
 
-Video (Phase V): 8 done, 67 open, listed in `saas-video/TODO.md`. Not included in the counts below.
+Video (Phase V): 9 done, 72 open, listed in `saas-video/TODO.md`. Not included in the counts below.
 
 Counts: 11 done, 65 open (29 security, 2 harness, 13 bugs, 15 quality, 6 features). One of the open security items, S12, is on hold.
 
@@ -528,7 +530,9 @@ Recommended order
 A 45-second product video for LeadSense, built as code with Remotion.
 
 - The plan (brief, concept, script, look, motion, storyboard, phases and gates): `saas-video/PRODUCTION_PLAN.md`.
-- The work list, kept up to date with every video task: `saas-video/TODO.md` (75 items in phases V0 to V12, 8 done; 10 owner decisions O1 to O10, all open with defaults).
+- The work list, kept up to date with every video task: `saas-video/TODO.md` (81 items in phases V0 to V12, 9 done; 11 owner decisions O1 to O11, all open with defaults).
+- State on 2026-11-28: the text animatic is made (V1.4): the script lines alone on the 45 s timeline, `saas-video/out/leadsense-text-animatic-v0.1.mp4` (git-ignored). It was reviewed line by line; the verdicts are in the video list under V1. Three lines fail on the way in (they lie over the line they replace), which is the new item V1.6. Then V1.5, the owner's: watch it on mute (`saas-video/HOW_TO_PLAY.md`) and answer O1, O2, O5 and O10.
+- Research on 2026-11-28: eighteen sources (subtitle reading speed and line breaks, what pulls the eye, staggered and eased motion, cuts, branding in advertising, WCAG) are in the plan's section 3 as findings R1 to R17. They added five items (V1.7 line breaks, V2.15 colour and labels, V3.5 attention audit, V3.6 long captions, V3.7 viewer test sheet), decision O11 and notes on seventeen items. The storyboard is not changed yet.
 - The video's items live only in that file, so there are not two lists to keep in step. The nine items V1 to V9 that stood here on 2026-11-27 were replaced by it; old V1 is now V0.2 and V5.0.
 - Rules for every video item: one item per request; the loop in plan section 22 (`npm run check`, the frame review, the full pytest suite) after every change; no secrets or private data on screen; new npm packages only through `npx remotion add`.
 - Links to this checklist: the video shows the comfort score as 0 to 5 (owner decision D1). It should not be published before B5 is fixed (video decision O8). Q6 (real tech-stack detection) affects the same claim.

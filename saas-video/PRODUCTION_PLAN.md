@@ -1,6 +1,6 @@
 # LeadSense product video: production plan
 
-Version 1.2, 2026-11-27 (1.1: reading rule made measurable, five beats re-timed; 1.2: working method, automatic checks, a text animatic before the script is locked, gate criteria, sound decided before the timing lock). Written from the seat of the creative director and motion designer.
+Version 1.3, 2026-11-28 (1.1: reading rule made measurable, five beats re-timed; 1.2: working method, automatic checks, a text animatic before the script is locked, gate criteria, sound decided before the timing lock; 1.3: a second round of research, papers and standards, in sections 3, 16 and 21, and owner decision O11. The storyboard and the motion rules are not changed yet: the new todo items do that, plan first). Written from the seat of the creative director and motion designer.
 This is the master document for the video. The work list that follows from it is `TODO.md` in this folder.
 
 | | |
@@ -8,8 +8,8 @@ This is the master document for the video. The work list that follows from it is
 | Working title | "Signal in the noise" |
 | Master | 45 seconds, 1920×1080, 30 fps, no voice-over, works with the sound off |
 | Made with | Remotion (React code in `src/`), rendered to MP4 |
-| Status | Plan written and machine-checked (`npm run check`). Project and review tools set up. Beat 3 (logo reveal) has a first pass. Nothing else is animated. |
-| Next gate | G1, script lock: a text animatic is made, then the owner answers decisions O1, O2, O5 and O10 (section 17) |
+| Status | Plan written and machine-checked (`npm run check`). Project and review tools set up. The text animatic exists (`TextAnimatic`, 45 s, words only). Beat 3 (logo reveal) has a first pass. Nothing else is animated. |
+| Next gate | G1, script lock: the owner watches the text animatic (`out/leadsense-text-animatic-v0.1.mp4`) on mute and answers decisions O1, O2, O5 and O10 (section 17) |
 
 Contents: 1 how to use this file · 2 creative brief · 3 what the research says · 4 concept · 5 script · 6 claims register · 7 art direction · 8 motion language · 9 storyboard · 10 hand-offs between beats · 11 sound · 12 deliverables · 13 lifecycle and gates · 14 technical pipeline · 15 reviews and changes · 16 quality checks · 17 owner decisions · 18 risks · 19 publishing and measuring · 20 after delivery · 21 sources · 22 working method
 
@@ -69,7 +69,7 @@ Contents: 1 how to use this file · 2 creative brief · 3 what the research says
 
 ## 3. What the research says
 
-Read on 2026-11-27. Sources are in section 21. Each finding is followed by what it changes here.
+Two rounds. The first, read on 2026-11-27, is what practitioners say about launch films. The second, read on 2026-11-28, is research papers and published standards. Sources are in section 21. Each finding is followed by what it changes here.
 
 | Finding | Consequence for this video |
 |---|---|
@@ -85,6 +85,34 @@ Read on 2026-11-27. Sources are in section 21. Each finding is followed by what 
 | Motion: one world with a moving camera, not cards popping into a void; hold, move, hold; no neon or glow; real UI text only. | Motion rules in section 8; hand-offs in section 10 keep one object alive across every cut. |
 | Sound: music sets the pace, small effects on UI moments make the product feel real; check the licence; web loudness about −14 LUFS. | Section 11. |
 | Useful review notes are timestamped, name the problem (not the fix), and are ranked. | Section 15. |
+
+### Second round: research papers and published guidelines (2026-11-28)
+
+The first round read what practitioners say. This round asked what published research and standards say that would make the film better. Eighteen sources; section 21 lists them and says how much of each was read (five in full, six by abstract, five by excerpt, two through another paper).
+
+Read this table with one caution. These studies are about subtitles, data graphics, interfaces and television advertising, not about 45-second product films. Each row says what is carried over. The carry-over is a judgement to be tested on this film, not a proof. Every row with work ends in an item of `TODO.md`.
+
+| Id | Finding | Source | What it means here | Todo |
+|---|---|---|---|---|
+| R1 | **Reading speed.** Viewers of subtitled film kept up at 12, 16 and 20 characters per second with no loss of comprehension. Slow subtitles were read again (about two in three at 12, one in five at 20). While a subtitle was up, viewers looked at it for 40 to 67% of that time. | Szarkowska & Gerber-Morón 2018 | The reading rule (15 characters per second, never under 1.5 s) is on the safe side and stays. Two things follow. A line left up far longer than it needs invites the eye back to words already read: the captions of beats 5 and 6 stay 2.6 and 4.2 times as long as they need. And for about half of a line's reading time the eye is not on the picture. | V3.6, V3.5 |
+| R2 | **Line breaks.** Viewers prefer a line broken between phrases, not inside one (article and noun, adjective and noun, a compound, possessive and noun, auxiliary and verb). The preference is strongest at a sentence boundary and weakest for auxiliary and verb. Guidelines quoted there: lines of similar length, the upper one shorter if they differ, sense before shape. Tested on still screenshots. | Gerber-Morón & Szarkowska 2018 | Where a headline breaks becomes a rule, not a matter of what fits. Today "Your next gig is / already on GitHub." and "Finding it is / unpaid work." leave the verb hanging at the end of line one, and "Keep your opportunity / radar on." cuts the compound "opportunity radar" in two. | V1.7 |
+| R3 | **Phrases, not single words.** In live subtitles, text shown phrase by phrase was easier to process than text shown word by word, which caused more eye movements between text and picture. | Rajendran et al. 2013, as reported in Gerber-Morón & Szarkowska 2018 | Headlines here rise word by word. The words follow each other at ten a second, faster than anyone reads, so the harm is probably small. A line that rises as one phrase is the tested form. Compare the two before the headline part is built. | V3.3, V4.2 |
+| R4 | **Text and the start of a movement pull the eye.** Reading text that appears on screen is close to automatic. An object that starts to move captures attention; one that is already moving does not. | d'Ydewalle et al. 1991, as cited in Szarkowska & Gerber-Morón 2018; Abrams & Christ 2003 | A caption that arrives or swaps takes the eye off the stage. The storyboard does this twice at the very moment that matters: in beat 4 the duplicate is refused (106 to 130) while the caption swaps (110 to 124); in beat 6 the filter closes the rows up (216 to 234) while the caption swaps (222 to 236). In beat 5 the first match starts at 64 while the caption, readable from 22 and needing 76 frames, is still being read. Rule to add to section 8: words first or action first, never both at once. | V3.5 |
+| R5 | **Staggering does not help the eye follow.** Staggered starts had a negligible or even negative effect on following several objects. They break the grouping of things that move together and make each start less predictable. | Chevalier, Dragicevic & Franconeri 2014 | Stagger stays for arrivals (rows, chips, words), where nothing has to be followed. Where the viewer must follow things to a new place, they start together: the rows that survive the filter in beat 6, and the parts that fold away at the end of beat 5. | V3.5, V5.7, V5.10 |
+| R6 | **Slow in, slow out.** Of the timing curves compared for animated transitions, slow-in and slow-out did best for following objects. | Dragicevic et al. 2011 | The `move` easing is that curve. It is the rule for anything the eye follows across the frame: the camera, cards flying into the tile, level numbers flying to the gauge. `enter` and `exit` are only for arriving and leaving. | V4.3, V3.5 |
+| R7 | **Too fast, too much.** Animation often fails to help because it is too fast or too complex to be seen accurately, and helps when its structure matches what it explains. For transitions in data graphics: split a complex change into stages, group similar moves, keep them predictable. | Tversky, Morrison & Bétrancourt 2002; Heer & Robertson 2007 | Two crowded moments in beat 5: frames 136 to 170 (the gauge sweeps, the number counts, the pill turns green and the label appears, in 34 frames) and 222 to 240 (the panel leaves, the connectors retract, the gauge folds and the card flattens, in 18 frames). Each needs an order of events, or fewer events. | V3.5, tested by V3.7 |
+| R8 | **Words at the thing, the essential marked, the rest cut.** Ten evidence-based principles for explaining with words and pictures, among them coherence, signaling, spatial contiguity, temporal contiguity and segmenting. | Mayer 2008 | Mostly met already: one idea per beat, the line as pointer, no decoration, labels at their objects ("60 min" at the ring, "4 / 5" at the gauge). The caption band is far from the stage on purpose, so a word that explains one object must sit at that object and not in the band. Checked on the style frames. | V2.15 |
+| R9 | **Cuts and attention.** Continuity across a cut depends on where the viewer's attention is. Matched action and matched exits and entrances carry it across. | Smith 2012 | Supports the hand-offs in section 10 and adds one test: at each cut the surviving object must be where the eye already is, not only match in position and size. | V3.5, V4.5 |
+| R10 | **Brand early, in pulses, off-centre.** In 31 commercials seen by nearly 2,000 people, a brand in the centre of the screen increased zapping, its size did not, and showing it in short pulses instead of long blocks reduced zapping. Google's guidance from its own data: brand from the start and throughout. | Teixeira, Wedel & Pieters 2010; Google Ads Help (figures from Google and Kantar 2021: a vendor's claim) | The brand first appears at 0:09 and is absent again in beat 5. A long logo opening is still wrong (first table). A small wordmark off-centre in beats 1, 2 and 5 is a different thing and may be right. It changes the look, so it is the owner's choice: decision O11, shown as two versions of style frame SF-1. | O11, V2.2 |
+| R11 | **Say what to do.** The same guidance: include a call to action and say what the viewer should do. | Google Ads Help | The end card shows an address and no verb. A question for gate G1, with the script: for example "Get it on GitHub" above the address. | V1.5 |
+| R12 | **Sound off.** In a 2019 survey 69% said they watch video without sound in public places, and 80% said captions make them more likely to watch to the end. | Verizon Media and Publicis Media 2019, as reported by Forbes (a survey of what people say they do) | Supports the choice already made: no voice, the text carries the story. No new work. | none |
+| R13 | **How long interface motion lasts.** Most interface animation should last 100 to 500 ms: feedback about 100 ms, larger changes 200 to 300 ms. Arriving takes a little longer than leaving. Ease out when arriving, ease in when leaving. Arcs look more natural than straight diagonals. | Nielsen Norman Group 2020 | The film's own tokens (enter 400 to 600 ms, travel 600 to 800 ms) are for a viewer who watches, not a user who waits, and stay. Easing directions and arcs already match. One change: what the product itself does on screen (the click, the filter label changing, the button press) takes 3 to 9 frames, as it would in the real interface. | V4.3, V5.10, V5.11 |
+| R14 | **Colour is never the only carrier.** WCAG 1.4.1: colour must not be the only visual means of conveying information. | W3C, WCAG 2.2 | The score pill (green, amber, grey) also shows its number and the refused duplicate also gets a strike-through. To check: the row that "lights up", the tick, the "Live sync" dot. The stills are looked at in grey and with a red-green simulation. | V2.15 |
+| R15 | **A silent film needs a text alternative; a loop needs a stop.** WCAG 1.2.1: video without audio needs a text or audio alternative with the same information. WCAG 2.2.2: anything that moves for more than five seconds, starts by itself and sits beside other content needs a way to pause, stop or hide it. | W3C, WCAG 2.2 | The description (V10.8) is written as that alternative: every line of on-screen text and what happens, in order. The README must not hold a GIF that loops for ever, because a GIF cannot be paused: use a still that links to the video, or a player with controls. | V10.8, V10.3, V11.1 |
+| R16 | **Large moving fields.** Writers on motion sensitivity name three triggers: movement over a large part of the screen, things moving in different directions or at different speeds, and long distances covered. | Val Head 2015; also noted by Nielsen Norman Group 2020 | Beats 1 and 2 are that: rows crossing the whole frame at different speeds, then the whole world shrinking to 0.42. In beat 1 the rows are dimmed to 30% under the headline; in beat 2 they are at full strength and half as fast again. Add a top speed for a row, keep the stream dimmed whenever text is up, and never autoplay the film on a page. | V5.1, V5.2, V11.1 |
+| R17 | **About five viewers.** One round of testing needs about five people; more adds little. | Nielsen 2000 | The plan shows the animatic to one person. Make it three to five, with the questions fixed beforehand. | V3.7, V3.4 |
+
+**Read and not adopted.** "Feature people" (Google's guidance): this is a 45-second product film with no cast, and adding people would break the one-world rule. A faster reading rule: the studies say 20 characters per second can be read, but those viewers had sound and a story to lean on; 15 stays. A voice-over to reinforce the text: decided against in the first round and supported by R12.
 
 ---
 
@@ -594,7 +622,7 @@ Thirteen phases. A gate is a decision by the owner; work after a gate assumes th
 | Gate | Passed when |
 |---|---|
 | G1 script lock | The owner has watched the text animatic on mute. Words, order and length are approved. O1, O2, O5 and O10 are answered. `npm run check` passes. |
-| G2 look lock | The seven style frames are approved on one contact sheet. O4 and O9 are answered. Contrast and safe margins pass. |
+| G2 look lock | The seven style frames are approved on one contact sheet. O4, O9 and O11 are answered. Contrast and safe margins pass. |
 | G3 timing lock | The animatic is approved. Every line meets the reading rule. One person outside the project can say what LeadSense does after watching it muted. O3 is answered, because the track's tempo sets the length of every beat. |
 | G4 picture lock | Review cut v0.2 is approved with no "must" note open. `npm run check:frames -- LeadSensePromo --strict` reports nothing. |
 | G5 final sign-off | Every deliverable agreed in section 12 exists and passes the technical check. O6 and O7 are answered. |
@@ -603,7 +631,7 @@ Thirteen phases. A gate is a decision by the owner; work after a gate assumes th
 
 **Cost of change.** A word changed at G1 costs a minute. The same word changed after V5 can cost a rebuilt beat. That is why the gates are in this order.
 
-**Effort.** Work is counted in requests, one `TODO.md` item each: 75 items in total, of which V2 and V5 are the bulk. The phase table at the top of `TODO.md` shows where the work stands.
+**Effort.** Work is counted in requests, one `TODO.md` item each: 81 items in total, of which V2 and V5 are the bulk. The phase table at the top of `TODO.md` shows where the work stands.
 
 ---
 
@@ -615,7 +643,8 @@ Thirteen phases. A gate is a decision by the owner; work after a gate assumes th
 |---|---|
 | `src/Root.tsx` | registers every composition and still |
 | `src/LeadSensePromo.tsx` | the master timeline |
-| `src/timeline.ts` | beat lengths and hand-off positions, one source for master, animatic and cut-downs |
+| `src/timeline.ts` | beat lengths, the script lines with their frames, and (from V3.1) hand-off positions: one source for master, animatics and cut-downs |
+| `src/TextAnimatic.tsx` | the script lines alone on the timeline, for gate G1 |
 | `src/fonts.ts` | font loading |
 | `src/design/tokens.ts` | colours, sizes and easings for generated parts (loops, counters). Hand-editable elements keep literal inline values, as the Remotion skills ask. |
 | `src/components/` | the build kit: `SignalLine`, `Headline`, `Caption`, `IssueCard`, `TechChip`, `ScorePill`, `Lockup`, `Camera`, `Cursor` |
@@ -626,7 +655,7 @@ Thirteen phases. A gate is a decision by the owner; work after a gate assumes th
 | `scripts/` | `check-plan.mjs` and `check-frames.mjs` (section 22) |
 | `public/audio/` | music and effects, each with its licence note |
 
-**Composition names.** `LeadSensePromo` (master); folder `Scenes`: one per beat; folder `StyleFrames`: `SF-1` to `SF-7`; `Animatic`; folder `Cuts`: `Bumper-6s`, `Loop-Dashboard`, `Cutdown-15s`, `Square-1x1`, `Vertical-9x16`.
+**Composition names.** `LeadSensePromo` (master); folder `Scenes`: one per beat; folder `StyleFrames`: `SF-1` to `SF-7`; folder `Animatics`: `TextAnimatic`, `Animatic`; folder `Cuts`: `Bumper-6s`, `Loop-Dashboard`, `Cutdown-15s`, `Square-1x1`, `Vertical-9x16`.
 
 **Commands** (from this folder; they keep caches inside the repository):
 
@@ -689,6 +718,16 @@ Used at the internal critique (V8) and at final checks (V9).
 - Every statement is in the claims register and marked true, or covered by decision O8.
 - No real names, avatars or repositories unless decision O4 says so; no secrets or tokens on screen.
 
+**From the research of 2026-11-28** (section 3, second round; each line counts once its todo item is done)
+- A two-line headline breaks between phrases, never inside one (V1.7).
+- No caption arrives or swaps while a must-see action starts or ends (V3.5).
+- Things the viewer has to follow start together and use the `move` easing; stagger is for arrivals only (V3.5).
+- What the product does on screen (click, label change, button press) takes 3 to 9 frames (V4.3).
+- Nothing is told by colour alone: every colour-coded state has a second cue, and the stills still read in grey (V2.15).
+- A word that explains one object sits at that object (V2.15).
+- Three to five people outside the project, asked fixed questions, can say what LeadSense does (V3.7).
+- The film is published with a text alternative, never as an endless loop that cannot be paused, and never set to play by itself (V10.8, V11.1).
+
 **Technical**
 - 1920×1080, 30 fps, 1350 frames, H.264, `yuv420p` (checked with `npx remotion ffprobe`).
 - If there is sound: about −14 LUFS, peak at most −1 dB, no clicks at cuts.
@@ -712,7 +751,8 @@ Work continues on the default until the owner says otherwise. A different answer
 | O7 | Where the final files live: git-ignored `out/`, committed to the repository, or attached to a release | `out/` | V10 |
 | O8 | The score shown (0 to 5, from the stack) is the decided design, not today's code (B5, Q6). Publish only after B5 is fixed? | build now, publish after B5 | V11 |
 | O9 | The dashboard shows the name "Aashu M." Keep it, or neutral initials? | neutral initials | G2 |
-| O10 | Version control: the whole of `saas-video/` is untracked today. Commit it, and commit again at each gate? | nothing is committed until you say so | G1 |
+| O10 | Version control: `saas-video/` was untracked when this plan was written and was committed on 2026-11-27 (`e4209df`). Work since then is uncommitted. Commit again at each gate? | nothing is committed until you say so | G1 |
+| O11 | Brand before 0:09 (research R10 in section 3): nothing, as planned, or a small wordmark in a corner during beats 1, 2 and 5 | nothing before 0:09 | G2 |
 
 ---
 
@@ -729,7 +769,7 @@ Work continues on the default until the owner says otherwise. A different answer
 | Music licence unclear | Take-down or legal exposure | Licence saved with the file; no track without one |
 | Tools from the internet | Supply-chain risk | Official Remotion skills only; third-party skill kept as text; packages only through `npx remotion add` |
 | The agent judges motion from still frames | Rhythm faults missed (two were, in the first clip) | Contact sheet and frame check on every animation item (section 22); the owner watches the cuts |
-| All video work is untracked in git | One wrong delete loses it; no history to go back to | Decision O10 |
+| Video work since the last commit is untracked in git (the folder itself was committed on 2026-11-27) | One wrong delete loses it; no history to go back to | Decision O10 |
 | Fonts are fetched from Google at render time | A render fails or changes when offline or when the font is updated | Todo V2.14: keep the font files in the project |
 | Hand-offs between separately built scenes do not line up | Visible jumps at every cut, found only at assembly | Hand-off test in V4, before any beat is animated; the frame check lists the biggest jumps |
 | The bundled ffmpeg has few filters (no tiling, no freeze detection) | Standard review tricks do not work | Own tools: `ContactSheet` composition and `scripts/check-frames.mjs` |
@@ -771,6 +811,27 @@ Read 2026-11-27.
 - Remotion, "Make videos with coding agents" and the Remotion Agent Skills: https://www.remotion.dev/docs/agents , https://github.com/remotion-dev/skills (how the video is built)
 - Liam Johnston, Remotion Motion Graphics Skills, `cinematic-camera`: https://github.com/Liamrjohnston/remotion-motion-graphics-skill (one world and a camera; hold, move, hold; no glow; real UI)
 - The product itself: `../README.md`, `../frontend/index.html`, `../app/services/scorer.py`
+
+Read 2026-11-28 (second round). After each: how much was read. "Excerpt" means only the lines shown in search results; such a finding should be read in full before much is built on it.
+
+- Szarkowska, A. and Gerber-Morón, O. (2018), "Viewers can keep up with fast subtitles: Evidence from eye movements", PLOS ONE: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0199331 (full text of the method and of experiment 1)
+- Gerber-Morón, O. and Szarkowska, A. (2018), "Line breaks in subtitling: an eye tracking study on viewer preferences", Journal of Eye Movement Research 11(3): https://pmc.ncbi.nlm.nih.gov/articles/PMC7733619/ (full text)
+- Rajendran, D. J., Duchowski, A. T., Orero, P., Martínez, J. and Romero-Fresco, P. (2013), "Effects of text chunking on subtitling", Perspectives: Studies in Translatology 21(1), 5 to 21: https://doi.org/10.1080/0907676X.2012.722651 (not read; its finding is taken from the summary in Gerber-Morón and Szarkowska)
+- d'Ydewalle, G., Praet, C., Verfaillie, K. and Van Rensbergen, J. (1991), "Watching subtitled television: automatic reading behavior", Communication Research 18(5), 650 to 666 (not read; as cited in Szarkowska and Gerber-Morón)
+- Abrams, R. A. and Christ, S. E. (2003), "Motion onset captures attention", Psychological Science 14(5), 427 to 432: https://pubmed.ncbi.nlm.nih.gov/12930472/ (abstract)
+- Chevalier, F., Dragicevic, P. and Franconeri, S. (2014), "The not-so-staggering effect of staggered animated transitions on visual tracking", IEEE Transactions on Visualization and Computer Graphics: https://pubmed.ncbi.nlm.nih.gov/26356938/ (abstract)
+- Dragicevic, P., Bezerianos, A., Javed, W., Elmqvist, N. and Fekete, J.-D. (2011), "Temporal distortion for animated transitions", CHI 2011: https://dl.acm.org/doi/10.1145/1978942.1979233 (excerpt: one sentence of the publisher's summary; the page would not load)
+- Heer, J. and Robertson, G. (2007), "Animated transitions in statistical data graphics", IEEE Transactions on Visualization and Computer Graphics 13(6), 1240 to 1247: https://pubmed.ncbi.nlm.nih.gov/17968070/ (abstract; the principles named in R7 are the paper's as widely cited, not read again today)
+- Tversky, B., Morrison, J. B. and Bétrancourt, M. (2002), "Animation: can it facilitate?", International Journal of Human-Computer Studies: https://www.sciencedirect.com/science/article/pii/S1071581902910177 (excerpt)
+- Mayer, R. E. (2008), "Applying the science of learning: evidence-based principles for the design of multimedia instruction", American Psychologist 63(8), 760 to 769: https://doi.org/10.1037/0003-066X.63.8.760 (abstract; the names of the principles are the paper's as widely cited)
+- Smith, T. J. (2012), "The attentional theory of cinematic continuity", Projections 6(1), 1 to 27: https://eprints.bbk.ac.uk/id/eprint/6679/ (abstract)
+- Teixeira, T. S., Wedel, M. and Pieters, R. (2010), "Moment-to-moment optimal branding in TV commercials: preventing avoidance by pulsing", Marketing Science 29(5), 783 to 804: https://www.hbs.edu/faculty/Pages/item.aspx?num=37527 (abstract)
+- Google Ads Help, "About the ABCDs of effective video ads": https://support.google.com/google-ads/answer/14783551 (full page; guidance from a company that sells the advertising)
+- Forbes on the Verizon Media and Publicis Media survey (2019): https://www.forbes.com/sites/tjmccue/2019/07/31/verizon-media-says-69-percent-of-consumers-watching-video-with-sound-off/ (excerpt)
+- Nielsen Norman Group, Laubheimer, P. (2020), "Executing UX Animations: Duration and Motion Characteristics": https://www.nngroup.com/articles/animation-duration/ (full page)
+- W3C, Understanding WCAG 2.2, success criteria 1.2.1, 1.4.1 and 2.2.2: https://www.w3.org/WAI/WCAG21/Understanding/audio-only-and-video-only-prerecorded.html , https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html , https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html (full pages)
+- Head, V. (2015), "Designing Safer Web Animation For Motion Sensitivity", A List Apart: https://alistapart.com/article/designing-safer-web-animation-for-motion-sensitivity/ (excerpt)
+- Nielsen, J. (2000), "Why You Only Need to Test with 5 Users", Nielsen Norman Group: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/ (excerpt)
 
 ---
 
