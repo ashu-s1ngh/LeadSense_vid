@@ -1,6 +1,9 @@
 // The film's timing in one place, copied from PRODUCTION_PLAN.md: beat lengths
 // from section 9, script lines from the reading-time table in section 5.
 // Change the plan first, then this file.
+//
+// No JSX here: Node reads this file directly for the tests.
+import { Easing, interpolate } from "remotion";
 
 export const FPS = 30;
 
@@ -33,17 +36,18 @@ export type LineRole =
   | "wordmark"
   | "tagline"
   | "caption"
+  | "label"
   | "address";
 
 // All frames are local to the beat.
 export type Line = {
   readonly beat: number;
   readonly text: string;
-  // The text as set on screen; more than one entry means a line break. A
-  // headline breaks between phrases (plan 5, "Line-break rule"); each break is
-  // written into its beat in plan 9.
+  // The text as set on screen; more than one entry means a line break.
   readonly rows: readonly string[];
   readonly role: LineRole;
+  // Type size in px when it is not the size of the role (plan 7.3).
+  readonly size?: number;
   // Entrance starts.
   readonly enter: number;
   // The last word has landed ("Readable from" in the plan).
@@ -53,14 +57,17 @@ export type Line = {
   // The line is off screen. Equal to `until` when a cut or the end of the film
   // takes it away.
   readonly gone: number;
-  // "push": the line is one half of a swap (plan 8.4). The leaving line's
-  // `until` to `gone` and the arriving line's `enter` to `readable` are the
-  // same frames.
+  // "push": the line arrives in a swap, pushing out the line that was in its
+  // place. It then enters on the other line's `until` and is readable on the
+  // other line's `gone` (plan 8.4).
   readonly entrance: "words" | "left" | "below" | "type" | "push";
+  // "push": the line is pushed out by the line that replaces it.
   readonly exit: "up" | "fade" | "push";
 };
 
-// The twelve rows of the reading-time table, in order.
+// The fifteen rows of the reading-time table, in order: every text a viewer
+// has to read. Twelve are script lines; the label of beat 5 and the lock-up of
+// the end card are not.
 export const LINES: readonly Line[] = [
   {
     beat: 1,
@@ -161,6 +168,20 @@ export const LINES: readonly Line[] = [
     exit: "up",
   },
   {
+    // A label inside the picture, on the gauge: readable once the number has
+    // counted up to 4. Here it stands alone on the empty stage.
+    beat: 5,
+    text: "Comfort score 4 / 5",
+    rows: ["Comfort score", "4 / 5"],
+    role: "label",
+    enter: 136,
+    readable: 170,
+    until: 222,
+    gone: 232,
+    entrance: "below",
+    exit: "up",
+  },
+  {
     beat: 6,
     text: "One focused pipeline.",
     rows: ["One focused pipeline."],
@@ -187,10 +208,10 @@ export const LINES: readonly Line[] = [
   {
     beat: 7,
     text: "Keep your opportunity radar on.",
-    // No break follows the rule and fits; the owner picks one of three at
-    // gate G1 (plan 9, beat 7). Until then, the break of review cut v0.2.
-    rows: ["Keep your opportunity", "radar on."],
+    // No break between phrases exists, so it stays on one row (plan 5).
+    rows: ["Keep your opportunity radar on."],
     role: "headline",
+    size: 104,
     enter: 0,
     readable: 18,
     until: 80,
@@ -198,25 +219,10 @@ export const LINES: readonly Line[] = [
     entrance: "words",
     exit: "up",
   },
-  {
-    beat: 7,
-    text: "github.com/ashu-s1ngh/LeadSense",
-    rows: ["github.com/ashu-s1ngh/LeadSense"],
-    role: "address",
-    enter: 104,
-    readable: 135,
-    until: 210,
-    gone: 210,
-    entrance: "type",
-    exit: "up",
-  },
-];
-
-// Beat 7, frames 80 to 98: the headline shrinks to tagline size under the
-// lock-up. Both stay to the last frame. They are on screen but are not rows of
-// the reading-time table. In the text animatic they arrive as the headline
-// has left (80 to 88), so the two never sit on top of each other.
-export const END_CARD_LINES: readonly Line[] = [
+  // Beat 7, frames 80 to 98: the headline shrinks to tagline size under the
+  // lock-up, and both stay to the last frame. In the text animatic they arrive
+  // as the headline has left (80 to 88), so the two never sit on top of each
+  // other.
   {
     beat: 7,
     text: "LeadSense",
@@ -241,4 +247,158 @@ export const END_CARD_LINES: readonly Line[] = [
     entrance: "below",
     exit: "up",
   },
+  {
+    beat: 7,
+    text: "github.com/ashu-s1ngh/LeadSense",
+    rows: ["github.com/ashu-s1ngh/LeadSense"],
+    role: "address",
+    enter: 104,
+    readable: 135,
+    until: 210,
+    gone: 210,
+    entrance: "type",
+    exit: "up",
+  },
 ];
+
+// Type sizes from plan 7.3, in px; `leading` is the line height as a factor.
+export const TYPE_SIZE: Record<
+  LineRole,
+  { readonly size: number; readonly leading: number }
+> = {
+  headline: { size: 150, leading: 1.05 },
+  wordmark: { size: 190, leading: 1 },
+  caption: { size: 84, leading: 1 },
+  label: { size: 56, leading: 1.2 },
+  tagline: { size: 64, leading: 1.2 },
+  address: { size: 64, leading: 1.2 },
+};
+
+export const typeSize = (line: Line) => line.size ?? TYPE_SIZE[line.role].size;
+
+export type Box = { readonly top: number; readonly height: number };
+
+// The rows of the frame a line fills when it is at rest (layout from plan
+// 7.4). Brand layout is one centred column; in the product layout the caption
+// sits in the band below the stage.
+export const lineBox = (line: Line): Box => {
+  const height =
+    line.rows.length * typeSize(line) * TYPE_SIZE[line.role].leading;
+  if (line.role === "caption") {
+    return { top: 848, height };
+  }
+  if (line.role === "label") {
+    // On the stage, where the gauge will be.
+    return { top: 420, height };
+  }
+  if (line.role === "headline") {
+    return { top: 540 - height / 2, height };
+  }
+  // Beat 3 stacks wordmark and tagline; beat 7 adds the address below.
+  const stackTop = line.beat === 7 ? 336 : 388;
+  const offset = { wordmark: 0, tagline: 226, address: 331 }[line.role];
+  return { top: stackTop + offset, height };
+};
+
+const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+// Easing tokens from plan 8.3.
+export const ENTER = Easing.bezier(0.16, 1, 0.3, 1);
+export const EXIT = Easing.bezier(0.7, 0, 0.84, 0);
+export const MOVE = Easing.bezier(0.65, 0, 0.35, 1);
+export const RISE_PX = 40;
+export const SLIDE_PX = 60;
+// Room above and below the lines in a swap window, as a part of the type size:
+// descenders reach below the line box.
+const SWAP_PAD = 0.15;
+
+// The line that pushes this one out, and the line this one pushes out.
+export const pushedOutBy = (line: Line) =>
+  line.exit === "push"
+    ? LINES.find(
+        (other) =>
+          other.beat === line.beat &&
+          other.entrance === "push" &&
+          other.enter === line.until,
+      )
+    : undefined;
+export const pushesOut = (line: Line) =>
+  line.entrance === "push"
+    ? LINES.find(
+        (other) =>
+          other.beat === line.beat &&
+          other.exit === "push" &&
+          other.until === line.enter,
+      )
+    : undefined;
+
+// A swap (plan 8.4): both lines share one window and travel up by its height
+// over the same frames with the same easing, so they cannot overlap.
+const swap = (leaving: Line, arriving: Line, frame: number) => {
+  const a = lineBox(leaving);
+  const b = lineBox(arriving);
+  const pad = Math.round(
+    SWAP_PAD * Math.max(typeSize(leaving), typeSize(arriving)),
+  );
+  // Whole pixels, so that text is drawn the same inside the window and out.
+  const top = Math.floor(Math.min(a.top, b.top) - pad);
+  const bottom = Math.ceil(Math.max(a.top + a.height, b.top + b.height) + pad);
+  const progress = interpolate(
+    frame,
+    [arriving.enter, arriving.readable],
+    [0, 1],
+    { ...CLAMP, easing: MOVE },
+  );
+  return { window: { top, height: bottom - top }, progress };
+};
+
+export type LineState = {
+  // Offset from the place of rest, in px.
+  readonly x: number;
+  readonly y: number;
+  readonly opacity: number;
+  // During a swap: the only part of the frame the line can be seen in.
+  readonly window: Box | null;
+};
+
+// Where a line is and how visible it is at a frame local to its beat; null
+// when it is not on screen. Words that rise one by one are not counted here:
+// such a line counts as fully there from its `enter`.
+export const lineState = (line: Line, frame: number): LineState | null => {
+  if (frame < line.enter || (frame >= line.gone && line.gone > line.until)) {
+    return null;
+  }
+  const out = pushedOutBy(line);
+  const pushedIn = pushesOut(line);
+  const leaving =
+    line.gone > line.until && !out
+      ? interpolate(frame, [line.until, line.gone], [0, 1], {
+          ...CLAMP,
+          easing: EXIT,
+        })
+      : 0;
+  const arrived = interpolate(frame, [line.enter, line.readable], [0, 1], {
+    ...CLAMP,
+    easing: ENTER,
+  });
+  const fadesIn = line.entrance === "left" || line.entrance === "below";
+  let y =
+    (line.entrance === "below" ? (1 - arrived) * RISE_PX : 0) -
+    (line.exit === "up" ? leaving * RISE_PX : 0);
+  let window: Box | null = null;
+  if (pushedIn && frame < line.readable) {
+    const push = swap(pushedIn, line, frame);
+    window = push.window;
+    y += (1 - push.progress) * push.window.height;
+  }
+  if (out && frame >= line.until) {
+    const push = swap(line, out, frame);
+    window = push.window;
+    y -= push.progress * push.window.height;
+  }
+  return {
+    x: line.entrance === "left" ? (arrived - 1) * SLIDE_PX : 0,
+    y,
+    opacity: (fadesIn ? arrived : 1) * (1 - leaving),
+    window,
+  };
+};

@@ -2,7 +2,7 @@
 
 A guide to how the project works, why it is built this way, and what was learned while working on it. Updated with every task. Dated history is in `PROJECT_JOURNAL.md`; open work is in `TODO_CHECKLIST.md`.
 
-Last updated: 2026-11-28, checkout `leadsense-video-main` (product video: design tokens as code and checked against the plan, item V2.1; before it headline line breaks follow the phrase, item V1.7, review cut v0.3; before that the rule for line swaps decided, item V1.6, and built, item V1.8, review cut v0.2). Before that, the same day: checkout `leadsense-video-alt` (product video: text animatic made, item V1.4; second round of research written into the plan and the todo list). Before that: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
+Last updated: 2026-11-28, checkout `leadsense-video-dev` (product video: the owner handed the design decisions to the agent; review by a subagent and tests planned as items; V1.6 done, a line that replaces another now pushes it out; V1.8 done, the video's timing file has tests; V1.7 done, headlines break between phrases; V1.9 done, two subagents reviewed the text animatic; V1.10 done, the plan's rules and tables agree with the script). Before that: 2026-11-28, checkout `leadsense-video-alt` (product video: text animatic made, item V1.4; second round of research written into the plan and the todo list). Before that: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
 
 ## 1. What LeadSense does
 
@@ -44,7 +44,7 @@ APScheduler ───────────────► auto_sync_github_gi
 | `tests/test_smoke.py` | 9 smoke tests for the harness and the main paths. |
 | `tests/test_security.py` | One short test per security defence (S1, S14, S2, S3, S5, S6 so far). |
 | `pytest.ini`, `requirements-dev.txt` | Test settings and test-only dependencies. |
-| `saas-video/` | The product video as a Remotion (React) project, separate from the app. `PRODUCTION_PLAN.md` is the plan, `TODO.md` the work list and `HOW_TO_PLAY.md` the guide to watching it; `src/scenes/` has one file per scene; `src/timeline.ts` holds the beat lengths and the script lines with their frames; `src/TextAnimatic.tsx` shows those lines alone on the 45 s timeline; `src/design/tokens.ts` holds the plan's colours, type roles, timing and easings as code, checked against the plan by `npm run check`; `.agents/skills/` holds the agent skills used to write it. |
+| `saas-video/` | The product video as a Remotion (React) project, separate from the app. `PRODUCTION_PLAN.md` is the plan, `TODO.md` the work list and `HOW_TO_PLAY.md` the guide to watching it; `src/scenes/` has one file per scene; `src/timeline.ts` holds the beat lengths and the script lines with their frames; `src/TextAnimatic.tsx` shows those lines alone on the 45 s timeline; `.agents/skills/` holds the agent skills used to write it. |
 
 ## 3. Architectural decisions already in the code, with their trade-offs
 
@@ -264,63 +264,85 @@ What was done: eighteen sources read (papers, the WCAG standard, two practitione
 - **Turn findings into work in three sizes.** A new item where there is real new work (five). A note on an existing item where the work already has a home (seventeen). A check line in the quality list so the finding is tested at the end (eight). Nothing was changed in the storyboard itself: that is what the new items are for, and the rule is plan first.
 - **A page that would not load is a fact to record.** Two publisher pages timed out. The finding from one of them rests on a single sentence, and the source list says so.
 
-### Lessons from the swap rule (2026-11-28)
+### Lessons from handing over the design (2026-11-28)
 
-What was decided: when one line of text takes the place of another, both ride one push inside a clip box (video plan 8.4, item V1.6). It was built in the next turn (item V1.8); the lessons of the build follow the lessons of the decision.
+What was done: the owner said design is not their thing and asked for fixes, a review by a subagent and tests, in small steps. The plan and the video list were changed (plan v1.4, decision O12, six new items); nothing was built.
 
-- **Two good easings can make one bad moment.** The leaving line used the exit curve (slow start) and the arriving line the entrance curve (fast start). Each is right alone. Together, halfway through, both lines are nearly full strength in the same place. A rule written per element ("how a line leaves", "how a line arrives") cannot see this; the rule has to be written for the pair.
-- **Make the fault impossible, not unlikely.** Tuning the two fades so they cross lower would still depend on numbers. In a push the two lines are always one box height apart, so they cannot overlap whatever the timing is. A check line ("no frame shows two lines sharing a place") then tests something the design already guarantees.
-- **Choose the curve with numbers, not by its name.** The plan had a token described as "pushes with no bounce". Computed frame by frame, it moves a caption 33 px in the first two frames, while that line is still being read; the travel curve moves it 2 px. Five lines have no reading frame to spare, so that decided it. The token's description was then narrowed so the next reader does not pick it by its label.
-- **A decision that fits the old windows is cheap.** The pushes fill exactly the frames the swaps already had, so the reading-time table, the sound cues and every beat length stay as they are. The other choice (no overlap in time) would have made beat 2 fifteen frames longer and moved everything after it.
-- **Trade-off taken.** A headline that is swapped in arrives whole and no longer rises word by word. One rule for headlines and captions was judged worth more than the word rise in that one place (beat 2, second line).
-- **Split where the kind of work changes.** The item was "decide, then build, then render". The decision is a document change that can be checked by reading; the build is code that is checked on rendered frames. They became two items, and the second one now lists the exact values to change.
-- **A status line can go stale without any file changing.** The list said the last work was uncommitted; it had been committed in a sync commit later the same day. Found by comparing the list with `git log`, not by reading the list.
+- **"Not my thing" is an answer to a decision nobody had written down.** The plan had eleven decisions and all of them assumed the owner would answer. The twelfth, who answers, was missing. Writing it as O12 with the owner's own words makes the hand-over a recorded fact, not a habit that crept in.
+- **Hand over the kind, not the list.** Design went to the agent. Rights (whose music), facts (the address), scope (extra versions) and acts in the owner's name (commits, publishing) did not, although nobody said so. A broad sentence should be read by what it is about.
+- **Take away an approver, add a reviewer.** The owner's look at each cut was the only check by someone who had not made it. Removing it without a replacement would leave the maker marking its own work. The replacement is a subagent that gets the frames and the plan and nothing else.
+- **A stand-in must be labelled as one.** A subagent reading ninety still frames is not a person watching a film. The gate text and the item both say it is weaker and that real viewers, when there are some, count for more.
+- **A delegated decision owes a reason.** When the owner decided, "approved" was enough. When the agent decides, the log needs what was looked at and why, or the owner cannot overrule it sensibly later.
+- **Pick the test tool that fits the code, inside the owner's rule.** The rule is offline tests with nothing to install. The timing file is TypeScript, so the tool is Node's built-in runner, not pytest. The rule was about what tests must not need, not about one tool.
+- **A test proves itself by failing once.** The item for the tests is done only when the test has been seen to fail with the old swap timing. A test that has only ever passed has shown nothing.
+- **A fresh checkout is empty in three ways.** No `node_modules`, no `.venv`, no renders. The first status answer could be given from the documents alone; checking the edits to them could not.
 
-Lessons of the build (V1.8):
+### Lessons from fixing the swaps (2026-11-28, V1.6)
 
-- **Render everything before you change anything.** All 1350 frames were written as PNG files from the old code, then again from the new code, and compared by hash. 47 differ and every one of them lies inside the three pushes. That one comparison answers three questions at once: did any hold change (no), is any letter cut by the new clip box when it rests (no, because the old cut had no box and the frames are identical), did anything else move by accident (no). Measuring pixel bounds would have answered only the second.
-- **A small check can be kinder than the truth.** The frame check runs at quarter size. There the first and last pixels of an eased push are too small to show, so it reported the holds one to two frames longer than they are. The full-size comparison is the exact one; the quarter-size check stays useful for empty frames and jumps.
-- **Carry the data, not a special case.** The push is a value of `entrance` and `exit` in the timeline file, next to `words`, `left`, `below`. The drawing code asks the line how it arrives; it has no list of "the three swaps". A fourth swap is one changed word in the data.
-- **Two equal boxes are one box.** Each line of a pair draws its own clip box at the same place and size. On screen that equals one shared box, and each line stays a self-contained element, which is what the timeline's filter ("which lines are alive on this frame") expects.
-- **What a words-only cut cannot show.** The clip box needs something visible to go behind. The animatic has a flat background, so for three frames in beat 2 a headline is sliced by an edge nobody can see. That is not fixed here: the film draws the ink band, and the note sits on the item that builds it.
+What was done: where one line of text replaces another, the two used to lie on top of each other for a moment. Now the new line pushes the old one out through a shared window.
 
-### Lessons from the headline line breaks (2026-11-28)
+- **Fix the cause, not the frames.** The overlap could have been tuned away by moving a few frame numbers. It came from two things moving on different curves through the same place. Putting both on one move makes the overlap impossible, and no number needs tuning again.
+- **Render the old version before changing anything.** All 1350 frames of the old cut were saved first. Afterwards, "what changed?" had an exact answer: 47 frames, in three runs, at the three swaps. Without the old frames the claim "nothing else moved" would be a belief.
+- **The comparison found a fault that looked like nothing.** A headline placed by its top edge at 382.5 px and one hung from its middle at 540 px are the same place on paper. The browser draws the second row a fraction of a pixel apart. No eye would catch it on a contact sheet; a byte comparison did, in 250 frames.
+- **Half pixels are where text changes.** The window's edges are whole pixels so that text is drawn the same inside it and outside. Otherwise a line would shift by a hair on the frame the window is taken away.
+- **Work the geometry for the awkward case.** With two captions of equal height, almost any travel distance works. With one row leaving and two rows arriving, the shortest safe distance shows the new line inside the window before the swap starts. The rule was written for the awkward case: travel the whole window.
+- **Logic out of the component, so it can be tested.** "Where is this line at frame f" used to be arithmetic inside the drawing code. It is now one function in a file with no JSX. The component got shorter and the next item can test the function without rendering anything.
+- **Say what frames cannot tell.** The push is proven not to overlap. Whether it feels right at speed is not proven, and the item says so.
 
-What was done: a rule for where a two-line headline breaks (video plan 5), the breaks of the three such headlines written into their beats (plan 9), two of them changed in `saas-video/src/timeline.ts`, and one image of all candidates with measured margins for the owner (item V1.7, review cut v0.3).
+### Lessons from making the rules and the script agree (2026-11-28, V1.10)
 
-- **"It fits" is not a reason.** The old breaks were the ones that filled two rows evenly. Read aloud they stumble: "Your next gig is / already on GitHub." stops after "is". The rule now asks first where the sentence pauses (after the subject, in both headlines that changed) and only then whether the rows fit. They did, with more than 120 px to spare.
-- **Some lines have no good answer, and the honest output is the choices.** "Keep your opportunity radar on." can be broken in one place between phrases, and that row is 183 px too wide. Every other way gives something up: the compound, the possessive, or the type size. That is a judgement about the brand line, so the cut keeps what it had and the owner gets three pictures with numbers, not one answer dressed as a rule.
-- **Measure the thing you will show, with the tool that draws it.** The image draws each candidate with the same component the cut uses, and each was rendered alone at full size and measured from its pixels. For the three candidates that are also in the cut, the frames of the cut gave the same columns. A separate mock-up would have measured the mock-up.
-- **A wrong picture can look plausible; a number gave it away.** The first one-row candidate was the big headline scaled down. It showed two small rows, because the text had wrapped before it was scaled. On a small sheet that could pass for a design. The measurement printed two bands of text where one was expected, and that was the alarm.
-- **Shrinking is not the same as setting smaller.** Layout happens at the real font size. To try a size, set the size; do not scale the result.
-- **A change of data deserves the same proof as a change of code.** Only two `rows` entries changed, yet all 1350 frames were compared before and after: 182 differ, all while one of the two headlines is on screen, and the still stretches are the same. That is how "the reading times did not move" became a measurement and not an expectation.
-- **Share a folder politely.** A reviewer was reading the old cut and its sheets at the same time. So the new cut has a new name, the new sheets have new names, and the one check that rewrites a shared folder was left out and said so.
-- **Trade-off taken.** The margins on the image are typed into the review file after measuring; they are not measured again on every render. A stale number is possible if a candidate changes. The file says how and when they were measured, and the gate it serves is the next step.
+What was done: three places where the plan contradicted its own script were settled. A label that had fallen between two categories got a home; two rules were reworded to say what they meant.
 
-### Lessons from working with two agents (2026-11-28)
+- **A thing that fits two categories ends up in neither.** "Comfort score 4 / 5" was interface text, so it was left out of the script's timing. It was also listed in the script. Nobody timed it and nobody showed it. The fix was not to pick a category but to ask the question behind both: does a viewer have to read it?
+- **Time everything that must be read, whatever it is called.** The reading-time table was "the script lines". It is now "every text a viewer has to read". That one change of definition added three rows and removed a second list from the code.
+- **A rule written early is a guess about the work.** "Each line is a full sentence" was written before the captions. When the work and the rule disagree, ask which one is right. Here the captions were.
+- **Shorthand rules break at the edges.** "One line at a time" was true in spirit and false twice. Spelling out what was meant took three clauses and ends the argument.
+- **A check can find luck.** The label needed 45 frames and the storyboard happened to hold for 52. It passed, but only now is that a checked fact instead of an accident.
+- **Two lists that differ by a comment should be one list.** The end card's lines lived apart because they "were not rows of the table". When the reason went away, so did the second list, and a test that had skipped them now covers them.
+- **Recount when a number says "about".** "About 50 words" hid a gap of three. With the label counted, it is exactly 50.
 
-- **One writer, one reader.** The builder changes files; the reviewer only reads and reports. Two writers on one todo list would fight over the same lines and the same counts.
-- **Review the artefact, not the moving source.** While the builder was changing headline rows, the reviewer measured the rendered cut v0.2. A render is a frozen fact; source under edit is not. For the same reason a new cut gets a new number and the old file is left alone.
-- **Keep the reviewer away from the maker's story.** It was told not to read the journal. It then measured the cut-off look at the swaps itself and found ten frames where the note said three: the note had looked at the leaving line only.
-- **Tell the reviewer what is already known.** Three known points were listed in its brief, so its findings were new ones, not repeats.
-- **A report is a claim.** Both reports were checked against the files (status, checks run again, image viewed, numbers recomputed) before anything was passed on or written down.
-- **An estimate written before the build goes stale at the build.** The plan's "110 px box" was a guess from the decision step; the built box is 120 px. Numbers in a rule should be revisited when the thing they describe exists.
+### Lessons from the independent review (2026-11-28, V1.9)
 
-### Lessons from the design tokens (2026-11-28)
+What was done: two subagents that had not built the text animatic looked at it. One had the rules, one had only the frames. Their 22 verdicts became a table and four new items.
 
-What was done: the plan's tables of colours, type, timing and easing became one file of code, `saas-video/src/design/tokens.ts`, and the plan check now compares the two on every run (video item V2.1).
+- **Two kinds of reader answer two kinds of question.** The reviewer with the rules found where the cut and the plan disagree. The reader without them said what a stranger takes away. Neither could have done the other's job: once you have read the script, you cannot un-know it.
+- **The maker's checks all pointed the same way.** Tests, frame comparisons and the first review asked "is it built as planned?". The outside readers asked "is the plan right?". The hook promises a gig; the product finds issues. Nothing built so far could have noticed that.
+- **Two readers saying the same thing without each other is strong.** The gig claim, the vague "pipeline" and the tagline shown too often each came from both. A single reader's taste is a note; an agreement is a finding.
+- **A verdict is a claim until checked.** Two "must" verdicts came from frames the reviewer had not seen. Rendering those frames took a minute: one was not a fault at all, the other was real but belonged to a later item. Both the verdict and the check are in the table.
+- **Tell a cold reader what to ignore and how to say "I don't know".** The frames carried a small label with the beat's name. The brief said to ignore it. It also said that "I can't tell" is a good answer, because a plausible guess would spoil the test.
+- **Give a reviewer the maker's own review as a claim, not as truth.** It found four things wrong with it, including that it counted 47 words against "about 50" and never asked where the other three were.
+- **Rules that the work breaks are faults of the rules, sometimes.** "Each line is a full sentence" and "one line at a time" were written before the captions and the end card existed. The fix is to say what is meant, not to bend the film.
+- **A review can find things that are not about the film.** The cold reader asked if the tool is open source. The repository has no licence file. That is the owner's matter, and it limits what the film may say.
+- **Do not fix in the item that finds.** Twenty-two verdicts invite a long evening. Each got an owner instead. Three of them are choices of wording, and a choice made as the fifteenth fix of a session is not a considered one.
 
-- **"It matches" is a claim until something can say "it does not".** Copying dozens of values by hand and reading them back proves little. The check script now loads the tokens file and reads the plan's tables, and compares them in both directions: every row has a token and every token has a row. A typo in either file stops `npm run check`.
-- **Test the test.** Twenty times one value was changed on a copy (a colour, a size, a frame count, a curve, a font weight, a row of the plan) and the check was run. Nineteen failed at once. One passed: a spring with damping 100 was accepted as damping 200.
-- **Two things that behave the same are not the same value.** The cause was not a bug in the check. Remotion draws the identical curve for any damping from 20 up, so comparing how the two curves behave could never tell 100 from 200. The fix was to keep the numbers as data next to the functions and compare both: the numbers with the plan's text, the functions with the curve rebuilt from that text. Behaviour proves the function is wired to the right numbers; only the numbers prove the numbers.
-- **Run mutation tests on a copy.** The changes were made in a throw-away folder with its own copies of the script, the tokens, the plan and the list. The real files were never wrong, not even for a second, which mattered because a second agent could render from them at any moment.
-- **A token file is for shared code, not for everything.** The Remotion skills ask that parts a person edits in Studio keep literal values in their styles. So scenes repeat the values and the tokens serve components, stills, review tools and the check. The file says so at the top, so nobody "cleans up" the scenes later.
-- **Keep the file loadable by the simplest tool.** It imports nothing from the project, so plain Node can load it for the check. The price: the check needs a Node new enough to read TypeScript directly (22.18), which is written where the command is described.
-- **Adding is not always harmless, so compare.** Loading two more font weights changes what is fetched at render time. Four stills rendered before and after are identical byte for byte, so nothing that exists moved.
-- **Do not tidy what the item does not name.** The animatic still has its own copies of colours, sizes and easings. Swapping them now would touch a cut that is waiting at the owner's gate. The copies are listed on the item that will replace them.
-- **Trade-off taken.** The check finds the font weights by the shape of today's loader call. When the fonts become local files (the next item), that shape changes and the check must change with it. A note on that item says so.
+### Lessons from the headline breaks (2026-11-28, V1.7)
+
+What was done: the three headlines that run over two rows were broken where they fitted. Two now break after the subject; the third has no good break and is set on one row, smaller.
+
+- **A rule needs a line for the case it cannot solve.** "Break between phrases" is easy to write. The last headline has no such break. The rule in the plan therefore also says what happens then: one row, at the largest size that fits with room to spare. Without that line the choice would have been made by taste on the day.
+- **When every option breaks the rule, look for the option that is not on the list.** The item listed three candidates for the last headline; two of them split a phrase. The third (one row) was listed almost as an afterthought and is the only one that splits nothing.
+- **Let the rest of the film vote.** The same sentence appears four times, three of them on one row. That settled a question the typography alone left open.
+- **Measure, do not estimate.** Each candidate was rendered and its first and last inked pixel found. The size of the one-row headline came from one measurement and a division, not from trying sizes until it looked right.
+- **Put the numbers on the picture.** The review image carries the measured margins under each candidate. A reviewer does not have to trust a table in another file.
+- **Draw candidates with the film's own component.** The review still uses the same line component as the animatic. Its rows measured the same in the still and in the rendered cut, to the pixel.
+- **Looking a thing up by its text is fragile when texts repeat.** The tagline and the last headline are the same sentence. A test found the wrong one first.
+- **Name the cost of a choice next to the choice.** One row means a smaller last headline. That is in the decision log, and it is handed to the reviewer as an open question.
+
+### Lessons from testing the timing file (2026-11-28, V1.8)
+
+What was done: six small tests of the video's timing file, run by `npm test` and at the end of `npm run check`.
+
+- **Many checks are not the same as the right check.** 388 checks passed over a film in which two lines lay on top of each other. They all compared tables. The fault was in what happens between two rows of a table.
+- **Test the question, not the numbers.** A test that says "the caption enters at 110" would only repeat the file. The test says "no two lines are ever seen in the same place", for every frame. It stays true when the numbers change, and it fails when they change wrongly.
+- **Watch a test fail before trusting it.** Both swap tests were run against a copy with the old timing and against a copy with a half-length push. Both failed, with a message that names the beat, the frame and the pixels. The second copy also confirmed a piece of geometry that had only been worked out on paper.
+- **A test that can pass on nothing is no test.** The overlap case counts how often two lines share the screen and fails if that is never. Otherwise a mistake that made every line invisible would pass it.
+- **Use what is already installed.** Node has a test runner. The rule "nothing to install, no network" was met by not adding anything.
+- **Silence one warning, do not change a global setting for it.** The cheap fix for a Node warning was a line in `package.json` that changes how every script in the folder is loaded. A flag on the one command is narrower.
+- **Say what the tests do not see.** They read the timing file. They do not look at a frame. The frame review stays.
 
 ## 7. How the tests work
+
+**The video has its own tests** (`saas-video/tests/timeline.test.mjs`, since 2026-11-28): Node's built-in runner, no fixtures, no network, no render. `npm test` from `saas-video/`, or `npm run check`, which ends with it. They import `src/timeline.ts` directly, so that file must stay free of JSX. A new test is seen failing once against a scratch copy under `out/`. The rest of this section is about the Python suite.
 
 ```text
 conftest.py (top)   set TMPDIR and pin every setting (Database_URL, CORS_ORIGINS, ...)   → then import app
@@ -358,8 +380,7 @@ npm run sheet                                  # 30 frames of the film on one im
 npm run check:frames -- LeadSensePromo         # empty, frozen and jumping frames
 npm run dev                                    # live preview in the browser
 npx remotion render LeadSensePromo out/leadsense-promo.mp4 --is-production=false
-npx remotion render TextAnimatic out/leadsense-text-animatic-v0.3.mp4 --is-production=false   # the script lines alone, 45 s
-npx remotion still HeadlineBreaks out/qa/headline-breaks.png --is-production=false            # candidate line breaks of the headlines, with measured margins
+npx remotion render TextAnimatic out/leadsense-text-animatic-v0.1.mp4 --is-production=false   # the script lines alone, 45 s
 ```
 
 In a fresh checkout run `npm ci` in `saas-video/` first (same exports), and build `.venv` with the lines at the top of this section.

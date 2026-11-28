@@ -4,208 +4,211 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
-## 2026-11-28, checkout `leadsense-video-main`: second run of the two agents; independent review of V1.7
+## 2026-11-28, checkout `leadsense-video-dev`: background tasks and automations checked, nothing to close
 
-**Asked:** okay go ahead.
+**Asked:** close or delete any background task or automation.
 
-**How it was read.** The next item in the list was the owner's gate (V1.5), which only the owner can answer. The list says work continues on the defaults until a decision is answered, so the same two agents got one task each: the builder the next item that is not the owner's (V2.1, the entry below), the reviewer the item the builder had just finished (V1.7). The gate was left open and no decision was ticked.
+**Checked.** This chat's background commands and monitors: none running (the renders and installs of this session had all exited). Routines: none, in this chat or anywhere in the account. Subagents: the two reviewers of V1.9 finished on their own and are not running. Processes and listening ports from this repository: none (no Remotion, no headless browser, no Studio, no server); the only processes naming this folder are Ink itself.
 
-**Review of V1.7: done and right; what the owner is shown is true.** The reviewer measured all 13 rows of the seven candidates on pixels (equal to the printed margins within 1 px), rendered the sheet again (identical byte for byte), compared the cells with the cut, and compared v0.3 with v0.2 (different only on frames 7 to 113 and 195 to 269). No *must*. Four *like*:
-1. A missing candidate for beat 7: the one clean break, "Keep / your opportunity radar on.", fits at 132 px. Checked here by arithmetic: 1823 px at 150 px times 132/150 is 1604 px, under the 1640 px between the margins. The sheet's sentence "no break follows the rule and fits" holds only at 150 px.
-2. The watch guide does not mention the candidates image.
-3. The check line "never inside one" has no exception, and beat 7 fails it today.
-4. An unknown candidate id renders a cropped sheet without an error.
-
-**What was done with them.** One new item before the gate, V1.9, holds all four, plan first, and leaves `timeline.ts` alone. It does not decide the exception to the rule: the owner's pick at G1 becomes the rule. The reviewer's recommendation for beat 7, (b) one row, is written with the table and on V1.5, with its reasons (the only option that splits no phrase; the sentence comes from beat 6 as one row and leaves as a one-row tagline, so two rows would reflow twice).
-
-**The builder's run (V2.1)** was checked before it was reported: `git status`, the tokens file read, the diff of `fonts.ts` and `package.json`, `npm run check` (502 checks) and pytest (55) run again, no process left.
-
-**Checks after writing the review in.** `npm run check` passes with 512 checks; `.venv/bin/python -m pytest`: 55 passed.
-
-**State.** 83 video items, 13 done; next in order V1.9, then the owner's gate V1.5; the next item after that which is not the owner's is V2.14. Both agents idle. Nothing committed. Nothing running.
+**Done.** Nothing had to be stopped or deleted. No file other than this entry changed.
 
 ---
 
-## 2026-11-28, checkout `leadsense-video-main`: video item V2.1, design tokens and fonts
+## 2026-11-28, checkout `leadsense-video-dev`: V1.10, three *must* verdicts of the review fixed
 
-**Asked:** do item V2.1, one item only: a tokens file holding the plan's colours, type, timing and easing values, matching the plan value for value, and two more weights of DM Sans in the font file. Prove the match and show the proof can fail. Do not move existing code onto the tokens. Make sure existing renders do not change. The reviewer was checking V1.7 from the rendered files at the same time, so the cut, the candidates image and the sheets had to stay untouched and the font file had to work at every save.
+**Asked:** "continue". Taken as: the next item in the video list, V1.10, and only that one.
 
-**Why this item now.** The owner's gate V1.5 is still open. The owner said to go on, and the list says work continues on the defaults, so the first item that is not the owner's was taken. V1.5 stays "next in order" in the list.
+**What the three verdicts had in common.** None was about a word a viewer reads wrongly. Each was a place where the plan and the cut disagreed with each other, so that "the script" was not one thing that could be locked.
 
-**Baseline first.** Four stills rendered before any change, into `.venv/tmp/v21/`: `TextAnimatic` frame 60 (a headline) and frame 1300 (wordmark, tagline and address, so DM Sans is on screen), the last frame of `LeadSensePromo`, and the `HeadlineBreaks` sheet.
+**Fix 1: "Comfort score 4 / 5".** The script table listed it and counted its three words. The reading-time table had no row for it. The words-only cut did not show it, on the ground that it is interface text, and the plan's rule says interface text is not script.
+- Decision: both are right, and the rule needs one more sentence. It is a label in the picture, not a caption. But it is the only place the film says what the number 4 is, so a viewer has to read it, so it needs reading time like any line. The cold reader of V1.9 confirmed the gap from the other side: asked what the score is, it could not say.
+- Frames: the gauge sweeps from 136 to 170 and the number lands at 170; the hold runs to 222. So readable from 170 to 222: 52 frames against 45 needed. No storyboard frame moved; the existing hold was already long enough, which had never been checked.
+- In the cut: a stand-in label on the empty stage (56 px, two rows), so that the words-only version holds every word.
 
-**Code.**
-- `saas-video/src/design/tokens.ts` (new). `COLOR`: 14 colours. `PILL`: the three score pills, each a text and a background colour. Together the 17 rows of plan 7.2. `TYPE`: headline, wordmark, caption, tagline, address and interface text, with face, weight, size, and line height and tracking where the plan states them. `TIMING`: the eight rows of 8.2 in frames (ranges as `min` and `max`; `swap` as 14 for a caption and 22 for a headline). `CURVE`: the six rows of 8.3 as numbers. `EASING`: the same six as functions for `interpolate()`, built from `CURVE`. The only import is `Easing` from Remotion.
-- `saas-video/src/fonts.ts`: DM Sans in 500, 600 and 700 (was 500 only).
-- `saas-video/scripts/check-plan.mjs`: a new block that imports the tokens file and compares it with the plan's four tables, and the weights in `src/fonts.ts` with the type table. 61 checks.
-- `saas-video/package.json`: the check runs Node with `--disable-warning=MODULE_TYPELESS_PACKAGE_JSON`, so importing a `.ts` file does not print a warning on every run.
+**Fix 2: "one line on screen at a time".** Broken by the wordmark with its tagline (beat 3) and by the end card (three things). Decision: the rule was shorthand for "one sentence to read at a time". It now says that, and names what is not a second sentence. The end card's wordmark and tagline also got rows in the reading-time table, which now has fifteen rows: every text a viewer has to read, script or not.
 
-**How the match is proved.** The check reads each table from the plan's text and each value from the imported file. Names are matched by rule ("chart blue" is `chartBlue`). It runs both ways: a row with no token fails, and a token with no row fails. Each easing is checked twice: the numbers in `CURVE` against the plan's cell, and the function in `EASING` against the same curve built again from the plan's text, at nineteen points.
+**Fix 3: "each line is a full sentence".** "Best matches first." has no verb; "Checks GitHub every hour." has no subject. Decision: the captions are right and the rule was written before they were. Headlines are full sentences; a caption may be clipped if it reads complete beside its picture.
 
-**Testing the test.** In a throw-away folder under `.venv/tmp/` (copies of the script, the tokens, the font file, the plan and the list, so no real file was ever wrong) twenty changes of one value each: fourteen in the tokens, one in the font file, four in the plan, one broken import. Each made the check fail and name the token.
+**A simplification on the way.** The timing file had two lists: twelve script lines, and the end card's two lines "on screen but not rows of the table". With the table now holding every text, the two lists became one, in the table's order. The reading-time test runs over all fifteen, where it used to skip three.
 
-**Found.**
-1. The first version of the easing check compared functions only, and a spring with damping 100 passed as damping 200. Not a fault in the check's logic: Remotion's spring easing is the same curve for every damping from 20 up (measured at 20, 21, 30, 50, 100, 200 and 400; at 19.9 and below it differs). So behaviour cannot prove that number. `CURVE` was added to hold the numbers, and they are compared on their own.
-2. The animatic's own type table has line heights the plan does not state (1 for wordmark and caption, 1.2 for tagline and address). The tokens hold only what the plan states. Note on V4.2: plan first.
-3. `npm run check` now needs Node 22.18 or newer, which imports a `.ts` file as it is; `package.json` still allows Node 20.19. The machine here runs Node 26. Written into the plan (section 22) and the README, not changed.
-4. The font-weight check finds the weights by the shape of the Google loader call. Item V2.14 replaces that call with local files; a note there says the check must change in the same step.
+**Checked.**
+- 1255 of 1350 frames byte for byte the same as v0.3. The 95 that differ are 707 to 801: the label, from its second frame to its last.
+- Frame 760 at full size; a sheet from 700 to 816. The label sits inside the margins (x 142 to 520).
+- `out/leadsense-text-animatic-v0.4.mp4`: 1350 frames, 45.0 s, 1920×1080, 30 fps, h264.
+- `npm run check` passes: 500 plan checks (the reading rule is now recomputed for fifteen rows), 7 tests. pytest 55 pass.
+- The word count: the plan said "about 50". Counted again with the label: 7, 7, 6, 9, 9, 6, 6 is exactly 50.
 
-**Renders.** The four stills rendered again after the change are identical byte for byte to the four from before. Text in DM Sans 600 or 700 has not been seen on screen: nothing uses those weights until the issue card (V2.4).
+**Not done here.** The fourth *must*, the hook's claim that an issue is a gig, is a change of wording and has its own item (V1.12).
+
+**State.** 14 of 91 video items done. Next in the list: V1.12. Nothing committed.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-dev`: V1.9, the text animatic reviewed by two subagents
+
+**Asked:** "continue". Taken as: the next item in the video list, V1.9, and only that one.
+
+**Why this item exists.** Since O12 the agent takes the design decisions and closes the script gate itself. The owner's look at the cut was the only check by someone who had not made it. V1.9 puts one back.
+
+**Decision: two readers, not one.** The item named one subagent and allowed two. A reviewer who has read the script and the rules can check the cut against them, but can no longer say what a stranger understands, and that is the question a script lock should answer. So: a **reviewer** (frames and rules) and a **cold reader** (eleven frames in film order, no plan, told to ignore the corner label, told to say "I can't tell" and not to guess). Two is the owner's limit.
+
+**What they were given.** Nothing about how the work was made. In `saas-video/out/qa/review-v03/`: a contact sheet per beat, the three swaps one frame per cell, one frame at half size from the middle of each line's hold, the headline candidates, the plan's sections 5, 7.4, 8.4, 15 and 16 cut into one file, and the maker's own review of v0.1, presented as a claim to check. Both were read-only and kept inside the repository.
+
+**What came back.**
+- **The cold reader understood the film.** Without the plan: it "scans GitHub issues every hour, scores each one for how well it fits my tech stack, and shows new ones in a list ranked best match first", for "freelance or contract developers". That is the sentence the brief wants remembered.
+- **Four *must* verdicts.** (1) "Comfort score 4 / 5" is in the script table but not in the words-only cut, and it is the only place the film says what the number is. (2) The rule "one line on screen at a time" is broken by the end card and by the lock-up of beat 3. (3) The rule "each line is a full sentence" is not what the captions are. (4) The hook says "your next gig" and nothing in the film says why an issue is a gig. Both readers raised the last one without knowing of each other.
+- **Fourteen *like* verdicts.** The strongest: "One focused pipeline." is vague ("pipeline" means CI to a developer); the tagline is shown three times and as the last headline it is "a wasted slot"; the viewer is never told where the tool runs or what they will find at the address.
+- **The taste question of V1.7** (one row at 104 px for the last headline): the reviewer would ship it, and objects to the words, not the size.
+
+**Checked before believing.** Two verdicts were marked "must, to check" by the reviewer, because its sheets skipped the frames.
+- "Best matches first." still at full strength 9 frames after it should start to leave. Rendered 1116 to 1145 one frame per cell: it does fade from 1120, but the `exit` easing keeps it near full for 14 frames and it is still visible at the cut. Readable longer than the table says, never shorter. A fault of the fade's shape, moved to the item that builds that moment (V5.11).
+- A possible overlap where the last headline hands over to the end card. The sheet from V1.7 (1212 to 1241) and the test from V1.8 both say no: headline out by 1227, lock-up from 1229. Closed.
+One claim was checked in the product: the search is `"<keyword>" state:open type:issue`. The product does not know which issues are paid. The reviewers were right, and the claims register had no row for what the hook promises.
+
+**Found on the way.** The repository has no licence file. The cold reader asked whether the tool is free or open source; today the film cannot truthfully say so. Written on V1.14 and reported to the owner. Not a design decision.
+
+**What the review got wrong or could not know.** It measured the caption push as about 94 px (it is 110; 94 is the visible part). It could not see that the leaving and returning tagline in beat 7 is the animatic's shortcut: in the film the headline shrinks into the lock-up. Both are noted in the table's "after checking" column, so the record shows the verdict and the check side by side.
+
+**Turned into work.** A table of 22 rows in the video list, each with an owner. `V1.10` now names its three fixes (the score label; the two rules). Four new items: `V1.12` the hook's claim, `V1.13` "One focused pipeline.", `V1.14` the last headline and the end card, `V1.15` a second cold read once the words have changed. `V1.11` shrank to the two formal decisions. Notes on ten later items. 91 items now, 13 done.
+
+**Why the fixes were not made now.** One item per request. And three of them are choices of wording that each deserve their own look.
+
+**Checked.** `npm run check` passes (plan checks and 7 tests); pytest 55 pass. No film code changed.
+
+**State.** Next in the list: V1.10. Nothing committed.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-dev`: V1.7, headlines break between phrases
+
+**Asked:** "continue". Taken as: the next item in the video list, V1.7, and only that one.
+
+**The fault.** The three two-row headlines were broken where the rows happened to fit. Research R2 (an eye-tracking study of subtitle line breaks) says viewers prefer a break between phrases. "Your next gig is / already on GitHub." and "Finding it is / unpaid work." left the verb hanging at the end of row one. "Keep your opportunity / radar on." cut the compound "opportunity radar".
+
+**Decisions (the agent's, under O12).**
+- **Beats 1 and 2: break after the subject.** "Your next gig" / "is already on GitHub." and "Finding it" / "is unpaid work." Both follow the rule as the study states it, the upper row is the shorter, and both have more room to the safe margin than they need (121 px and 309 px at the tightest).
+- **Beat 7: no break; one row at 104 px.** The sentence is a verb, its object and a particle: "keep ... on" wraps around "your opportunity radar". Every two-row break splits something. (a) "Keep your / opportunity radar on." parts the possessive from its noun. (c), the old one, cuts the compound. The rule added to the plan says what to do then: stay on one row at the largest size that keeps 50 px inside the safe margins. Measured at 100 px the row is 1466 px wide, so 14.66 px of width per px of size; the safe width is 1640; 104 px gives 1525, which is 60 and 55 px inside.
+- **A second reason for one row, from the film itself.** This sentence is seen four times: as the tagline in beat 3, in the dark block of beat 6, as this headline, and under the lock-up at the end. In three of them it is one row. As a two-row headline it would have to re-flow into one row while shrinking (frames 80 to 98). On one row it only changes size.
+- **Cost.** The last headline is smaller than the first two (104 against 150 px). It is still larger than every caption (84 px). Whether that is enough weight for the closing statement is taste; written on the item for the reviewer, with (a) beside it.
+
+**How it was built.**
+1. Plan first (v1.7): the rule in section 5, a note in the type table of 7.3, the break written into beats 1, 2 and 7 of section 9.
+2. A review still, `HeadlineBreaks` (`src/qa/HeadlineBreaks.tsx`): every candidate at headline size, drawn by the same component as the film, with the safe margins as a dashed frame. With `only` set it shows one candidate at full size, which is what gets measured.
+3. Measured each candidate from its rendered PNG (first and last pixel that is not background, per row). The numbers go back into the still as its notes, so the image carries them.
+4. `src/timeline.ts`: the `rows` of the three headlines; a line may carry its own `size`. One test added.
+5. Baseline of all frames rendered before the rows were changed; all frames again after.
+
+**Checked.**
+- 1081 of 1350 frames are byte for byte the same as v0.2. The 269 that differ are 7 to 113 (headline of beat 1), 195 to 269 (second headline of beat 2, from the frame it first shows in the swap window) and 1141 to 1227 (headline of beat 7). Nothing else moved.
+- On the rendered cut the headlines measure as on the still: x 265 to 1658, 453 to 1470, 200 to 1724.
+- Sheets looked at: the swap of beat 2 with the new rows; the headline of beat 7 leaving and the lock-up arriving.
+- `out/leadsense-text-animatic-v0.3.mp4`: 1350 frames, 45.0 s, 1920×1080, 30 fps, h264.
+- `npm run check` passes (453 plan checks, 7 tests); pytest 55 pass.
+
+**A mistake caught by the test run.** The new test first looked the headline up by its text. The same sentence is also the tagline of beat 3, which comes first in the list, so the lookup returned the tagline. Changed to look it up by beat and role.
+
+**Seen, not changed.** At frame 1228 the text animatic shows no words for one frame: the headline is gone and the lock-up has not started to show. It was the same in v0.1. In the film the headline shrinks into the lock-up, so the gap belongs to the animatic only.
+
+**State.** 12 of 87 video items done. Next in the list: V1.9 (review of the text animatic by a subagent). Nothing committed.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-dev`: V1.8, tests of the timing file
+
+**Asked:** "continue". Taken as: the next item in the video list, V1.8, and only that one.
+
+**Why tests here.** The three overlapping swaps of v0.1 passed 388 automatic checks. Those checks compare tables in the plan with each other. None of them asked the one question that mattered: at this frame, are two lines in the same place? V1.6 moved that arithmetic into a function (`lineState`), so it can now be asked without rendering anything.
+
+**Decisions.**
+- **Runner: Node's own (`node --test`).** No package to install, no network, under a second. The film's logic is TypeScript; pytest cannot import it. Node 26 reads `.ts` files directly, so there is no build step either.
+- **One file, six cases.** The owner's rule is concise tests. Each case states one rule of the plan in one sentence.
+- **`npm run check` ends with `npm test`.** One command still says whether the folder is sound; nothing new to remember.
+- **A warning silenced, not a setting changed.** Node warns that `package.json` does not say whether files are ES modules. Adding `"type": "module"` would also change how the Remotion config and the lint config are read. The test command passes `--disable-warning=MODULE_TYPELESS_PACKAGE_JSON` instead.
+- **Strict on purpose.** A line that rises word by word counts as fully there from its first frame. The test can then call an overlap one frame before the eye would. Better than a threshold that someone has to tune.
+
+**The six cases.** Beats (seven, multiples of 15, 1350). Order of each line's four frames, inside its beat. Reading time of the twelve script lines. On screen exactly from entrance to gone. No two lines seen in the same place at any frame. The three swaps by name.
+
+**Proof that they can fail (in scratch copies under `out/qa/scratch/`, removed afterwards).**
+1. The v0.1 frames and marks put back: cases 5 and 6 fail. `beat 2 "It's buried." at 68 lies over "Finding it is unpaid work." by 157.5 px`.
+2. The fix kept, the travel of the push halved: the same two fail, `... by 55.25 px`. This is the geometry worked out by hand in V1.6 (half the travel starts the new line inside the window), now confirmed by a machine.
+In both copies the other four pass, which is right: neither change touches beats, order or reading time.
+
+**Changed.** New `saas-video/tests/timeline.test.mjs`. `package.json`: `test` script; `check` runs Prettier on `tests` and ends with `npm test`. Plan v1.6: section 22 (command table, "Tests", the loop). `README.md`: the command and the folder. No film code, nothing rendered.
+
+**Checked.** `npm run check`: lint, TypeScript, Prettier, 448 plan checks, 6 tests pass. pytest: 55 pass.
+
+**Limits, written on the item.** The tests know the timing file, not the pixels: a fault in how the component draws is still for the frame review. Whether the file equals the plan's tables is a separate item (V3.1).
+
+**State.** 11 of 87 video items done. Next in the list: V1.7 (headline line breaks). Nothing committed.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-dev`: V1.6, the three swaps are one push each
+
+**Asked:** "continue". Taken as: the next item in the video list, V1.6, and only that one.
+
+**The fault.** In the text animatic v0.1, wherever one line replaced another in the same place, both were bright there for 6 to 8 frames: the two headlines of beat 2, the two captions of beat 4, the two captions of beat 6. The old line left with the `exit` easing (slow start) while the new one arrived with `enter` (fast start), so in the middle both were near full strength.
+
+**Decision (the agent's, under O12).** Two ways were written on the item. (a) One push: both lines ride the same move. (b) The new line waits until the old one is gone. Chosen: (a).
+- (b) keeps the word-by-word rise but has no room: in beat 2 it leaves 14 frames for five words, one frame apart, under the plan's own stagger of 2 to 4; or the second line lands later and its hold drops under the 52 frames it needs; or the beat grows by 15 frames and the film is no longer 45 s.
+- (a) moves no frame of the reading-time table, cannot overlap by construction, and is one rule for headlines and captions.
+- Cost of (a): "Finding it is unpaid work." arrives as a block, not word by word. Accepted: a second line answering the first reads as one thought.
+
+**The rule (plan 8.4, plan v1.5).** Both lines sit in one window, as tall as the taller of the two plus 0.15 of the type size above and below. Both travel up by the window's height, over the same frames, with the `move` easing. The window clips them. Nothing fades. Headline swap 22 frames, caption swap 14.
+
+**Why the window is as tall as the taller line, and the travel as long as the window.** First idea: travel by half the sum of the two heights, which is the least that keeps them apart. Worked through for beat 2 (one row leaving, two rows arriving), that puts the top of the new line inside the window before the swap has begun. Travelling the whole window height starts the new line fully outside and ends the old one fully outside.
+
+**How it was built.**
+1. Plan first: 8.2 (a `swap` timing token), 8.4 (the rule), the swap rows of beats 2, 4 and 6. The reading-time table did not change.
+2. `src/timeline.ts`: lines in a swap are marked `exit: "push"` and `entrance: "push"`; the old line's `gone` is the new line's `readable`; the new line's `enter` is the old line's `until` (captions: 110 and 222, were 114 and 226). New here: type sizes, `lineBox` (the rows a line fills at rest), the easing tokens, and `lineState(line, frame)`: offset, opacity and window, or nothing when the line is off screen. It has no JSX, so the tests of V1.8 can import it.
+3. `src/TextAnimatic.tsx`: draws what `lineState` says and wraps a line in the window during a swap. The per-line arithmetic that used to live here is gone.
+
+**A fault found by comparing every frame.** Before touching the code, all 1350 frames of v0.1 were rendered to PNG. After the change, 297 frames differed, not the expected 47. The extra ones were every two-row headline at rest: the second row had moved by a fraction of a pixel. Cause: the headline used to hang from its middle (`top: 540` with a shift of minus half its height); the new code gave it a computed top edge (382.5). The same place on paper; the browser rounds the rows differently. Put back the hanging from the middle, made the window's edges whole pixels, rendered again: 47 frames differ, 189 to 209, 486 to 498, 1033 to 1045.
+
+**Checked.**
+- 1303 of 1350 frames byte for byte the same as v0.1. The first and last frame of each swap are among them, so no hold lost a frame and the window clips no ink of a line at rest.
+- From the timing file, every frame: 424 times two lines are on screen together; smallest gap 26 px; no overlap.
+- Contact sheets, one frame per cell, of the three swaps; frames 199 and 492 at full size. No cell has two lines in one place.
+- `npm run check:frames -- TextAnimatic`: no empty frame; the frozen stretches are the holds; the biggest changes are the two hard cuts between worlds, then the headline push (7.5, about the same as a headline leaving, 7.1).
+- `out/leadsense-text-animatic-v0.2.mp4`: 1350 frames, 45.0 s, 1920×1080, 30 fps, h264; rendered in 11 s.
+- `npm run check` passes (446 checks); pytest 55 pass.
+
+**Not checked.** How the push feels when played. Frames cannot say. Written on the item for the reviewer of V1.9. Seen on the frames: for about three frames in the middle of a caption swap both lines are cut by the window at once.
+
+**State.** 10 of 87 video items done. Next in the list: V1.8 (tests of the timing file). Nothing committed.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-dev`: design handed to the agent; fixes, review and tests split into items
+
+**Asked (first):** what is the state of the video and what comes next. Answered from the video list and its log, nothing run: 9 of 81 done, at gate G1, three lines of the text animatic fail at the swaps, next V1.6, V1.7, then the owner's gate.
+
+**Asked (second):** "fix whatever needs to be fixed, design is not my thing. review ur works with a subagent if needed, make tests if needed too, but dont do all of these at once, split and add into todo".
+
+**What that changes.** Until now every gate was the owner's: watch the cut, answer the open decisions. The plan was waiting at G1 for answers about length, wording and line breaks, which are design. The owner has now said those are not theirs to give. So the question became: who closes a design gate, and what replaces the second pair of eyes that the owner was?
 
 **Decided, and why.**
-- Tokens are for shared components, stills, review tools and the check. Scene parts that are edited in Studio keep literal values, as the Remotion skills ask and plan 8.5 says. The file says so at the top.
-- No existing code was moved onto the tokens. `src/TextAnimatic.tsx` keeps `WORLD`, `TYPE` and three easing constants; it is the cut waiting at the gate. The note is on V4.2, which builds the shared headline and caption.
-- Layout numbers (plan 7.4) and shapes (7.5) are not in the file: the item names four tables, and the first still (V2.2) will show which of them are needed. Note on V2.2.
-- The plan went to v1.6 for sections 14 and 22 only. No value of the look or the motion changed.
-- The item was not split.
+- **O12, new and answered:** the agent takes the design decisions (wording, look, layout, timing, motion). That covers O1, O2, O4, O9, O11 and the choices inside items (line breaks, colours, easings). Each one is written into the decision log with a reason, so the owner can read later why a thing is as it is and overrule it.
+- **Not handed over:** O3 (sound and whose track: rights), O5 (the address: a fact), O6 (extra versions: scope), O7 (where files live), O8 (when to publish), O10 (commits). "Design is not my thing" does not say "publish for me" or "commit for me". They stay on their defaults and stop nothing.
+- **Gates G1 to G3 are closed by the agent; G4 and G5 stay the owner's.** G4 is one look at the finished film and G5 is the sign-off before publishing. Those are approvals of a product, not design choices.
+- **An independent review before each design gate.** The maker judging its own work is how two faults reached the first clip. A subagent that did not build the work gets the frames and the plan sections, nothing about how it was made, and reports *must* and *like* verdicts. Two subagents at most (the owner's standing limit). At G3 a second one sees only frames and answers the viewer-test questions cold, as a stand-in for real viewers; the plan says plainly that this is weaker than people.
+- **Tests: Node's own runner, on the timing file.** The owner's rule is offline tests with no extra setup. The film's logic is TypeScript, so pytest cannot import it; `node --test` needs no package and no network, and Node 26 reads `.ts` files directly. First target: `src/timeline.ts`, with the case the 388 checks missed: no two lines visible in the same place at any frame.
 
-**Docs.** `saas-video/TODO.md`: V2.1 ticked with its result, notes on V2.14, V2.2 and V4.2, log row; 82 items, 13 done; "next in order" stays V1.5. `saas-video/README.md`: the file and the Node version. `TODO_CHECKLIST.md` pointer and state; walkthrough: lessons and the file map.
+**Trade-offs.**
+- Fewer stops for the owner, more weight on written reasons. A decision log that says only "kept the default" would be worthless; each entry has to name what was looked at.
+- A subagent reads stills. It cannot feel pace. Kept as a limit in V3.8 and in the gate text.
+- Test first or fix first? The test needs a plain function for "where is this line at frame f", which does not exist yet (it is inside the component). So V1.6 makes the fix and the function, V1.8 tests it and proves the test by undoing the fix once in a scratch copy.
 
-**Checks.** `npm run check` passes with 502 checks (lint, types, formatting, plan, tokens and todo). `.venv/bin/python -m pytest`: 55 passed.
+**Done (documents only).**
+- Plan v1.4: sections 13 (who closes which gate; new criteria for G1, G2, G3; roles), 15 ("Independent review"), 17 (O12, and who decides what), 22 ("Tests"; records), the header table, one risk row.
+- Video list: 87 items (was 81), 9 done. New: V1.8 tests, V1.9 review by a subagent, V1.10 fix its *must* verdicts, V1.11 the agent's decisions for G1, V2.16 review of the style frames, V3.8 review of the animatic with a cold read. Changed: V1.5, V2.13, V3.4 are no longer the owner's; one line each on V1.6, V1.7, V2.1, V2.2, V3.1, V3.7; the owners of four review verdicts.
+- Order in V1: V1.6, V1.8, V1.7, V1.9, V1.10, V1.11, V1.5.
 
-**State.** Uncommitted. New: `saas-video/src/design/tokens.ts`. Changed in this item: `src/fonts.ts`, `scripts/check-plan.mjs`, `package.json`, the plan, the list, the README and the three root documents. The throw-away folder and the eight test stills are deleted. Nothing running.
+**Setup of this checkout.** It had no `node_modules`, no `.venv` and no renders (`out/` is git-ignored). `npm ci` in `saas-video/` and the Python `.venv`, both inside the repository.
 
----
+**Checked.** `npm run check`: lint, TypeScript, Prettier and the plan check, 443 checks pass (414 before; the extra ones come from the new items and references). pytest: 55 pass.
 
-## 2026-11-28, checkout `leadsense-video-main`: two agents set up; independent review of V1.8
-
-**Asked:** start two agents, each on one task at a time and nothing more, divide the roles between them, never more than two, and keep reusing them.
-
-**Roles.** *Builder*: does one todo item per assignment; the only one that changes tracked files; keeps the plan, the list and the three root documents current. *Reviewer*: checks one finished item per assignment, independently; writes only under `.venv/tmp/review/`; was told not to read this journal or the walkthrough, so that it does not start from the builder's conclusions; at most eight findings, each with evidence and *must* or *like*; given a short list of what is already known. Both carry the standing rules (one task, split if too big, stay inside the repository, the checks after every change, no commits, no further agents). They are reused by name; a third is never started.
-
-**Why this split and not two builders.** Two writers would edit the same files (`TODO.md`, the plan, this journal) and the counts the check script verifies. One writer and one reader cannot collide. It also gives every item a second pair of eyes that did not make it.
-
-**Running at once without stepping on each other.** The reviewer judged V1.8 from what was rendered (the MP4 of cut v0.2, the three sheets), not from source the builder was changing for V1.7. The builder was told not to overwrite those files, so its new cut is v0.3. The review's findings were written into the list only after the builder had finished.
-
-**Result of the review of V1.8.** Done and right. No *must*. Five *like*, each checked again here before it was accepted:
-1. The cut-off look at the swaps is longer than the note said: the arriving headline of beat 2 is sliced by the lower box edge for ten frames (195 to 204), not three; the captions for four frames each (491 to 494, 1038 to 1041). The earlier note had looked only at the leaving line. Now a point for the owner at the gate (V1.5) and notes on V5.2, V5.5 and V5.10, with two remedies named: a drawn band, or a soft edge (which needs the plan changed first, because 8.4 says nothing fades).
-2. A push on a line that is neither headline nor caption would do nothing, silently. Note on V3.1 (the check of the timeline file).
-3. Nothing checks that the two lines of a swap share their frames. Note on V3.1.
-4. Plan 8.4 argued with a 110 px box, an estimate from before the build; the box is 120 px. Corrected: `move` has moved a caption 2.3 px two frames in, `settle` 36 px (recomputed with Remotion's `Easing`).
-5. Two stale wordings, corrected: "the code still fades" under the ticked V1.8, and a code comment that said "the same box".
-
-**What the reviewer confirmed from the cut itself:** no frame with two lines in one place; 22 and 14 frames; nothing fades; no glyph cut at rest; all twelve holds; positions on the `move` curve within 1 px. It could not reproduce the comparison with v0.1 (no v0.1 frames existed any more), and said so.
-
-**The builder's run** is the next entry below (V1.7). Checked here before reporting it: `git status`, the new composition, the image `out/qa/headline-breaks.png` viewed, the cut probed (1350 frames, 45.0 s), `npm run check` and pytest run again.
-
-**Checks.** After the corrections: `npm run check` passes with 435 checks; `.venv/bin/python -m pytest`: 55 passed.
-
-**State.** Both agents idle, to be reused. Nothing committed. Nothing running.
-
----
-
-## 2026-11-28, checkout `leadsense-video-main`: video item V1.7, headline line breaks by phrase, review cut v0.3
-
-**Asked:** do item V1.7, one item only, plan first: write the rule for headline line breaks into the plan, change the breaks in the timeline file, measure every row against the safe margins on rendered frames, and make one image of all candidates for the owner. Do not decide beat 7 for the owner. A second agent was reviewing cut v0.2 at the same time, so that cut and the three swap sheets had to stay untouched.
-
-**Task.** Research finding R2: viewers prefer a line broken between phrases. The three two-line headlines were broken by what fits. Two of them left "is" hanging at the end of the upper row; the third cut "opportunity radar" in two.
-
-**Baseline first.** Before any change, all 1350 frames of the cut were rendered at full size into `.venv/tmp/v17/before` (git-ignored). A small scratch script (`.venv/tmp/v17/measure.mjs`, a PNG reader copied from `scripts/check-frames.mjs`) reads, for each row of text in a frame, the first and the last pixel column that is not background. On the old frames it gave the numbers the review of v0.1 had recorded (335 to 1586, 527 to 1399, 186 to 1737), so the tool and the old review agree.
-
-**Plan (now v1.5), before the code.**
-- Section 5, "Rules for the words": a new "Line-break rule". Break between phrases, never inside one (article and noun, adjective and noun, the parts of a compound, possessive and noun, auxiliary and verb). Rows of similar length, the shorter on top. Sense before shape. Every row inside the safe margins, measured on a rendered frame. A break moves no character and no frame, so the reading-time table does not change. A headline with no break that follows the rule and fits goes to the owner with its candidates.
-- Section 9: a "Line break" line in beats 1, 2 and 7, with the measured row widths. Beat 1: "Your next gig / is already on GitHub.". Beat 2: "Finding it / is unpaid work.". Beat 7: open, three candidates.
-- Also: the version line, the "Next gate" row (v0.3 and the image), the R2 row of section 3, and the G1 line of the gate criteria (the breaks are approved there).
-
-**Code.**
-- `saas-video/src/timeline.ts`: `rows` of the headlines of beats 1 and 2. Beat 7 keeps its `rows`, with a comment that the owner picks.
-- `saas-video/src/qa/HeadlineBreaks.tsx` (new) and its registration in `saas-video/src/Root.tsx` as the still `HeadlineBreaks`: seven candidates, each drawn at the first frame of its hold, half size, with the safe margins as yellow lines and the measured margins written underneath. With `--props='{"only":"7a"}'` it draws one candidate alone at 1920×1080 with nothing added, which is what was measured.
-- `saas-video/src/TextAnimatic.tsx`: `LineView` and `WORLD` are exported so the sheet draws a line exactly as the cut does; `LineView` takes an optional `fontSize`, used only by candidate (b).
-
-**Measured (first and last text column per row; the safe margins are columns 140 and 1779).**
-- Beat 1, new: 508 to 1406 and 265 to 1658. Old: 437 to 1482 and 335 to 1586.
-- Beat 2, new: 650 to 1276 and 453 to 1470. Old: 579 to 1349 and 527 to 1399.
-- Beat 7 (a) "Keep your / opportunity radar on.": 622 to 1307 and 224 to 1698.
-- Beat 7 (b) one row at 108 px: 170 to 1753.
-- Beat 7 (c) as now: 186 to 1737 and 664 to 1262.
-- Every row is inside. For beats 1, 2 and 7 (c) the same numbers were then read from frames of the new cut itself (frames 34, 105, 210, 261, 1158).
-
-**Found.**
-1. Beat 7 really has no clean break. The only break between phrases is after the verb, "Keep / your opportunity radar on."; its lower row is 1823 px wide (columns 52 to 1874) and there are 1640 px between the margins. "Keep your opportunity radar / on." does not fit on two rows at all.
-2. One row at the headline size is wider than the frame. It fits at 108 px (30 and 26 px inside the margins); at 112 px it ends 4 px outside on the right. So (b) is shown at 108 px, the largest size in steps of 4 px. That size is not in the type table (plan 7.3); if the owner picks (b), the plan changes first.
-3. The first try at (b) scaled the 150 px headline down. Wrong: the row had already wrapped at 150 px, so the picture showed two small rows. Seen on the measurement (two bands instead of one), fixed by giving the line a real font size.
-4. The clip box of the swap in beat 2 still fits. The rows are wider now but not taller: y 405 to 700, box y 360 to 720.
-
-**Comparison with v0.2, every frame at full size.** 182 of 1350 frames differ: absolute 7 to 113 (the headline of beat 1 is on screen) and 195 to 269 (the second headline of beat 2, from the frame it enters the clip box). The other 1168 are identical byte for byte. The still stretches are the same in both sets (beat 1: 34 to 106; beat 2: 209 to 262), so no hold moved.
-
-**Looked at.** The image of candidates; two contact sheets, one frame per cell: `out/qa/breaks-b1.png` (frames 4 to 39: the words still rise in reading order across the new break) and `out/qa/breaks-b2.png` (186 to 215: the push, no cell with two lines in one place, nothing cut at rest).
-
-**Decided, and why.**
-- Beats 1 and 2 break after the subject. It is the strongest boundary in both sentences, the upper row is the shorter, and both fit with more than 120 px to spare.
-- Beat 7 is not decided here. Each candidate breaks one part of the rule or the type table, which is a matter of taste and of the brand line, so it is the owner's. The cut keeps (c), the break it had, so nothing is pre-judged.
-- The item was not split. The cut and its file name follow from the two changed rows; there was no second kind of work.
-- `npm run check:frames` was not run: it rewrites `out/qa/frames-TextAnimatic` while the reviewer may be reading `out/qa/`. The full-size comparison is the stricter test.
-
-**Cut.** `saas-video/out/leadsense-text-animatic-v0.3.mp4`: h264, 1920×1080, 30 fps, 1350 frames, 45.0 s (`npx remotion ffprobe`), render time 11 s. v0.2 and the three swap sheets are untouched.
-
-**Docs.** `saas-video/TODO.md`: V1.7 ticked with its result, V1.5 names v0.3 and lists the three choices for beat 7, verdict rows 1, 3 and 11 carry the v0.3 note, log row; 82 items, 12 done, next V1.5. The file name is v0.3 in `saas-video/HOW_TO_PLAY.md`, `saas-video/README.md` (which also lists the new command) and the plan's "Next gate" row. `TODO_CHECKLIST.md` pointer and state; walkthrough: lessons.
-
-**Checks.** `npm run check` passes with 431 checks (lint, types, formatting, plan and todo). `.venv/bin/python -m pytest`: 55 passed.
-
-**State.** Eleven files changed or new (three source files changed, one new, seven documents), uncommitted. The cut, the image and the two sheets are in `saas-video/out/` (git-ignored). The two full-size frame folders are deleted. Nothing running.
-
----
-
-## 2026-11-28, checkout `leadsense-video-main`: video item V1.8, the swaps built, review cut v0.2
-
-**Asked:** go on.
-
-**Task.** V1.8, the second half of the split: build the push decided in V1.6 into the text animatic and render v0.2.
-
-**Baseline first.** Before touching code: `npm run check:frames -- TextAnimatic` on the old code, and all 1350 frames rendered at full size as PNG files into `out/qa/v01` (88 MB, git-ignored, deleted at the end).
-
-**Code.**
-- `saas-video/src/timeline.ts`: `"push"` added to the `entrance` and `exit` types. Six lines changed, no `readable` or `until` moved. Beat 2: "It's buried." `gone` 76 to 90, exit `push`; "Finding it is unpaid work." entrance `push`. Beat 4: first caption `gone` 120 to 124, exit `push`; second caption `enter` 114 to 110, entrance `push`. Beat 6: first caption `gone` 232 to 236, exit `push`; second caption `enter` 226 to 222, entrance `push`. The comment about a 6-frame overlap is gone.
-- `saas-video/src/TextAnimatic.tsx`: a `MOVE` easing; `SWAP_BOX` (headline y 360 to 720, caption y 830 to 950); a line that takes part in a swap is drawn inside an `overflow: hidden` box at that place and travels the box height, out as its `until` to `gone` runs, in as its `enter` to `readable` runs. Opacity stays 1. `place()` takes the top of the box it draws in.
-
-**How the box sizes were set.** Headline: two rows of 157.5 px are 315 px; 360 px leaves 22.5 px above and below for ascenders and descenders. Caption: the 84 px line sits at y 848 to 932; the box y 830 to 950 leaves 18 px each side and stays inside the caption band (800 to 980). Then tested, not trusted: see the comparison.
-
-**Comparison with v0.1, every frame at full size.** 47 of 1350 frames differ: absolute 189 to 209, 486 to 498 and 1033 to 1045. Those are the insides of the three pushes (188 to 210, 485 to 499, 1032 to 1046; the first and last frame of each are identical to v0.1 because nothing has moved yet or everything has landed). The other 1303 frames are identical byte for byte. So: all twelve holds are unchanged, no glyph is cut at rest, nothing else moved.
-
-**Looked at.** Three contact sheets, one frame per cell, from absolute frames 186, 487 and 1034 (`out/qa/swap-b2.png`, `swap-b4.png`, `swap-b6.png`). No cell has two lines in one place. In beat 2 the old line barely moves for six frames (188 to 194), most of the travel happens in the next seven, and the new line settles over the last eight. In beats 4 and 6 both captions are in the box together for about three frames, one above the other.
-
-**Found.** (1) In beat 2 the box edge cuts the headline in mid-air for about three frames (198 to 200), because the animatic has no band behind it. Not a fault of the rule; the film draws the band. Note written on V5.2. (2) The quarter-size frame check reports the holds one to two frames longer at each push (for example 146 to 189 instead of 146 to 188): the first pixels of an eased move do not show at that size. The full-size comparison is the exact one.
-
-**Cut.** `saas-video/out/leadsense-text-animatic-v0.2.mp4`: h264, 1920×1080, 30 fps, 1350 frames, 45.0 s, `yuv420p` (`npx remotion ffprobe`).
-
-**Docs.** `saas-video/TODO.md`: V1.8 ticked with its result, verdict rows 3, 7 and 10 marked fixed in v0.2, V1.5 names v0.2, notes on V5.2 and V5.5, log row; 82 items, 11 done, next V1.7. The file name is v0.2 in `saas-video/HOW_TO_PLAY.md`, `saas-video/README.md` and the plan's "Next gate" row. `TODO_CHECKLIST.md` pointer and state; walkthrough: lessons of the build.
-
-**Checks.** `npm run check` passes with 423 checks (lint, types, formatting, plan and todo). `.venv/bin/python -m pytest`: 55 passed.
-
-**State.** Nine files changed (two source files, seven documents), uncommitted. The two full-size frame folders are deleted; the cut and the three sheets are in `saas-video/out/` (git-ignored). Nothing running.
-
----
-
-## 2026-11-28, checkout `leadsense-video-main`: video item V1.6 split, the swap rule decided
-
-**Asked:** first, the state of the video and what is next; then whether a guide for watching it exists (make one only if not); then: pick one task from the todo and continue, splitting it if it gets too big.
-
-**State found.** Fresh checkout at `ce7b2fc`, clean. That commit holds everything from `leadsense-video-alt` (V1.4, the review, the research round), although the todo list still said that work was uncommitted. 9 of 81 video items done, next V1.6. No `node_modules`, no `out/`, no `.venv`.
-
-**The guide.** `saas-video/HOW_TO_PLAY.md` exists, covers a viewer (play the MP4) and a developer (render it, Studio, single frames, troubleshooting), and is linked from `saas-video/README.md`. Nothing new was made.
-
-**Setup.** `npm ci` in `saas-video/` and the Python `.venv`, both in the background with `TMPDIR`, the npm cache and `HOME` inside `.venv/tmp`. Baseline before any edit: `npm run check` 414 checks, pytest 55 passed.
-
-**The task: V1.6 (swaps).** At three places a line replaces another in the same spot and for 6 to 8 frames both are bright there. The item said: plan first, then `timeline.ts` and `TextAnimatic.tsx`, then render v0.2. That is a decision plus a build, so it was split. Done now: the decision, in the plan. Left as new item V1.8: the build and the cut.
-
-**Decision (plan v1.4, section 8.4, "Swaps").** One push. Both lines sit in one clip box as tall as the taller line. The old one moves up by the box height while the new one comes up from below by the same distance, same frames, same easing. They are always one box apart, so they cannot share a place. Nothing fades; the box edge does the hiding, and the box lies on flat ground (the caption band, the ink band in beat 2). A swapped-in headline arrives whole. 14 frames for a caption, 22 for a headline.
-
-**Why this and not the other choice.** "No overlap in time" (new line starts when the old one is gone) leaves 14 frames for five words in beat 2, or makes the beat 15 frames longer and moves every later beat and sound cue. The push fits the windows the swaps already have (beat 2: 68 to 90; beat 4: 110 to 124; beat 6: 222 to 236), so no frame in the reading-time table moves.
-
-**Why the `move` easing.** The plan had two candidates: `move` (travel between two rests) and `settle` (described as "pushes with no bounce"). Computed per frame with Remotion's own `Easing`, for a 14-frame push over 110 px: `move` gives 0, 0, 2, 5, 11, 20, 34, 55, 76, 90, 99, 105, 108, 110, 110; `settle` gives 0, 12, 33, 54, 71, 83, 92, 98, 103, 105, 107, 108, 109, 109, 110. With `settle` the old line is 33 px away two frames in, while it is still being read; with `move` it is 2 px away, and the new line is within 2 px of rest two frames before the end. Five of twelve lines have no reading frame to spare, so the quiet ends matter. `move` is also the slow-in, slow-out curve of research finding R6. The use of `settle` in 8.3 now says "a whole panel or scene".
-
-**Written.**
-- `saas-video/PRODUCTION_PLAN.md` v1.4: "Swaps" bullet in 8.4 (replaces the sentence "overlapping by 6 frames"); token `swap` in 8.2; uses of `move` and `settle` in 8.3; beat 2, the 68–90 row and the build notes; one line under Motion in section 16; decision O10 names the second commit.
-- `saas-video/TODO.md`: V1.6 ticked as "the rule"; new V1.8 "the build" right after it, with the six lines of `timeline.ts` and their new values, the clip box, the files that name the cut, and when it is done; verdict rows 3, 7 and 10 point to V1.8; O10 and one verdict row corrected about the commit. 82 items, 10 done; next V1.8.
-- This file, `TODO_CHECKLIST.md` (pointer counts and state) and `PROJECT_WALKTHROUGH_AND_LESSONS.md` ("Lessons from the swap rule").
-
-**Not changed.** No film code. The cut is still v0.1 and still shows the overlaps. The swap windows themselves: item V3.5 (captions must not swap while the action they describe happens) may move them later; the rule holds wherever they sit.
-
-**Open question for the gate.** The second headline of beat 2 no longer rises word by word. If the owner wants the word rise back there, the only way is the longer beat.
-
-**Checks.** `npm run check` passes with 420 checks (414 before; lint, types, formatting, plan and todo consistency, including the reading-time table against the storyboard). `.venv/bin/python -m pytest`: 55 passed. Nothing was rendered, because no film code changed.
-
-**State.** Five files changed, all documents, uncommitted. Nothing running.
+**Not done.** Nothing is fixed yet, no test exists, no subagent was started, no film code changed, nothing rendered here. Nothing committed.
 
 ---
 

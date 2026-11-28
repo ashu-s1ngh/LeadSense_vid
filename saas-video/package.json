@@ -28,7 +28,8 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "check": "npm run lint && prettier --check src scripts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-plan.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/",
+    "check": "npm run lint && prettier --check src scripts tests && node scripts/check-plan.mjs && npm test",
     "check:frames": "node scripts/check-frames.mjs",
     "sheet": "remotion still ContactSheet out/qa/contact-sheet.png --is-production=false"
   },
