@@ -4,7 +4,7 @@ Every rule and preference the owner has given for this project, in one place. An
 
 Each rule has the date it was given and, where the owner's words left room, how it is read. The owner's own words win over this file.
 
-Last updated: 2026-11-29 (checkout `leadsense-video-try`: one task for each agent in the round that started them, section 4; the rule on small tasks said again, section 3).
+Last updated: 2026-11-29 (checkout `leadsense-video-edit`: the hourly test routine removed on the owner's word, and the rule said again, section 11). Before that: 2026-11-29 (checkout `leadsense-video-edit`: an hourly test routine asked for by the owner, section 11). Before that: 2026-11-29 (checkout `leadsense-video-try`: one task for each agent in the round that started them, section 4; the rule on small tasks said again, section 3).
 
 ## 1. Replies
 
@@ -72,3 +72,5 @@ Last updated: 2026-11-29 (checkout `leadsense-video-try`: one task for each agen
 ## 11. Background work
 
 - Nothing is left running after a turn: no background tasks, monitors, routines or agents. (2026-11-28.)
+- **The one exception is a routine the owner asks for by name.** "You can set up automated tests for an interval of 1 hour and run one of those once right now" (2026-11-29, checkout `leadsense-video-edit`). Read as: one hourly routine that runs pytest and `npm run check`, changes nothing, says nothing when both pass and reports in a few lines when one fails. Its id is given to the owner and written in the journal, so that it is easy to remove; it is removed as soon as the owner says so. Nothing else is left running.
+- **Said again, and the routine removed.** "I don't want anything in the background. Close or delete them ... They just should not be there." (2026-11-29, a few minutes after the routine was set up.) The routine was deleted before its first scheduled run. Read as: the rule above holds with no exception standing; when the owner asks to clean up, check routines across the whole account, background tasks, monitors, agents, processes from this folder, open ports and the git stash, remove what is this project's, and name what belongs to other work without touching it.
