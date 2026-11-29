@@ -4,6 +4,302 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
+## 2026-11-28, checkout `leadsense-video-lab`: the independent review of V1.23, after an interruption
+
+**Asked:** "continue where we got interrupted". The round had been: `builder` V1.23 (entry below), then the `reviewer` checks it. The builder finished. The reviewer's turn, and two turns of the main agent after it, did not run: the account that pays for the model was out of credit. The owner's "wrap up" in between was not received by a working turn.
+
+**State found:** nothing lost. The tree held the builder's finished V1.23, the checks passed, both frozen copies were in place, no report from the reviewer existed, no scratch folder was left, nothing was running. The reviewer was marked failed and could be resumed.
+
+**Done:** the same task sent to the same reviewer again, with the brief repeated in full so that nothing depended on what it remembered. Still two agents.
+
+**How the review was set up:** the reviewer was told to read the code first and write its own list of outside hosts before opening the builder's row. Then compare. That way the row could not lead it.
+
+**Verdict:** right. Its list is the same four hosts with the same files and lines: `api.github.com` from the API, and `cdn.tailwindcss.com`, `fonts.googleapis.com`, `fonts.gstatic.com` from the page. Every line the row cites shows what the row says. The tagline's count is three wherever the plan gives one.
+
+**Found:**
+- The API still serves FastAPI's two built-in help pages, `/docs` and `/redoc`. If someone opens them, they load from `cdn.jsdelivr.net` and `fastapi.tiangolo.com`. The product does not open them itself. But `/docs` is the first thing many developers try.
+- The row says the search request "sends none" of headers. The product passes none; the library adds its own, with a user agent that names Python and aiohttp. No token, so the conclusion holds.
+- A slip in the item about the version line.
+
+**Decided:**
+- The second is recorded as *must*, small, by the same rule as before: a sentence in the plan that is not true as written. Four words fix it.
+- No new item this time. Both plan fixes are notes on V1.11, which is the item that confirms the last headline and must not do so before they are done. Reason: the review of V1.14 put its two small corrections there in the same way, and a new item for four words would be the list feeding itself.
+- The help pages are also noted on V10.8 (the description). Turning them off is a product matter and the owner's.
+
+**Checked by the main agent:** the cited lines in the installed `fastapi` and `aiohttp` packages; `app/main.py` sets no `docs_url`. `npm run check` and pytest pass. Before the review, the main agent had made its own search of the page and `app/` for outside addresses: the same four.
+
+**Files:** `saas-video/TODO.md` (a line under V1.23, the table "Independent review of V1.23", notes on V1.11 and V10.8, progress line, log), `TODO_CHECKLIST.md` (the "Last updated" line), this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. The plan is not touched (v1.23).
+
+**State:** 26 of 105 video items done. Next in the list: V1.24, V1.25, V1.11, V1.5. Open *must* verdicts: three (V1.24: the two from the cold read; V1.11: one, small). HEAD is `02fce23`; nothing committed, no history touched.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-lab`: V1.23, two corrections of fact in the video plan
+
+**Asked:** "continue". The `builder` got item V1.23 and only that: two small *must* from the review of V1.14, both facts and not decisions. Plan only: no code, no test, no new cut, no word of the film.
+
+**1. What "your own machine" leaves unsaid.** The film's last headline is "It runs on your own machine." The plan's note on that claim (row C21) named one outside address, GitHub. Read from the code, not the README, there are four:
+- `api.github.com`, while the API runs: one search request for each hourly check, and one for each call of the manual sync route (`app/services/github.py` line 17, sent at line 32).
+- `cdn.tailwindcss.com`, each time the dashboard page is opened: the styling script (`frontend/index.html` line 8; product item S13).
+- `fonts.googleapis.com`, each time the page is opened: the stylesheet for the two fonts (lines 9 and 11; S23).
+- `fonts.gstatic.com`, each time the page is opened: a connection for the font files (line 10; S23).
+
+**Token and account.** The search sends neither. The request is made without headers, and the settings have no place for a token. So the product asks for no GitHub account. Whether GitHub keeps answering such requests is GitHub's and was not checked.
+
+**How it was looked for.** Every file under `app/` was searched for addresses and for anything that makes a request; the page was searched for every script, stylesheet, font, image, link and request. The page's own two requests go to the local API. Its icons are drawn inside the page; it loads no image. A lead's title is a link to the issue on GitHub and is followed only when clicked.
+
+**Found on the way.** `temp.py` at the repository's root calls the Hacker News API when it is run. Nothing imports it, and product item S8 already removes it. The row says so, so that a reader who greps for addresses does not take it for a fifth host.
+
+**Not read, and said in the row:** what the installed Python packages and the loaded styling script do by themselves, and which font files Google's stylesheet asks for.
+
+**The claim stays "Yes".** The sentence is true: you start it yourself, and the leads are kept in a file on that machine. The row now says what a developer who reads "own machine" as "talks to nobody" would want to know. The text beside the film carries it (V10.8).
+
+**2. How often the tagline is shown.** The plan said "twice in the film". That counted the film's own text. The film also shows the dashboard's dark block, which holds the same sentence. Now the plan says in each place: three times, twice as the film's own text under the name (the reveal and the end card) and once inside a picture of the product's page. Three places were changed: the end card in the storyboard, the claim's row (C7), and the list of unused lines. Older records that say "twice" were left as they are; they are history.
+
+**Files:** `saas-video/PRODUCTION_PLAN.md` (v1.23: rows C21 and C7, the drawer in section 5, "The end card" in section 9, the version line, the "Next gate" row), `saas-video/TODO.md`, `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. No file under `app/`, `frontend/`, `saas-video/src/` or `saas-video/tests/` was changed in this item.
+
+**Checked:** `npm run check` passes: 918 plan checks, 13 tests. pytest 55. Each file and line in the row was held against the code after writing.
+
+**State:** 26 of 105 video items done. Next in the list: V1.24 (the opening lines after the cold read). HEAD is `02fce23`; nothing committed, no history touched. Not yet reviewed by the second agent.
+
+## 2026-11-28, checkout `leadsense-video-lab`: V1.11 cut into small items
+
+**Asked:** "continue". Next in the list was V1.11.
+
+**Looked at:** the item as it stood. It had collected notes from nine other items and reviews: four *must* verdicts (two small corrections of fact, two readings from the cold read), a caption that is not true today, the count of the words, and the two owner decisions O1 and O2. One agent in one sitting would have to decide three wordings and correct two facts, and the reviewer would get all of it at once.
+
+**Decided** (the owner's rule: a task that is too large is cut into small items, one at a time; task assignment is the main agent's):
+- V1.23: the two corrections from the review of V1.14. Facts, not decisions. First, because it is the smallest and blocks nothing.
+- V1.24: the hook and the third line, together. Reason for one item and not two: the cold reader's sense of "lead" was made by the first three lines as a group, so changing one changes how the other reads.
+- V1.25: "Best matches first."
+- V1.11 keeps O1, O2 for the remaining lines, and the count of words.
+- V1.24 and V1.25 decide and write the reason. They change no word. If a line is reworded, the change (timing file, tests, tables, a new cut) is a new item. Reason: a decision can be reviewed before frames are rendered for it.
+
+**Not done:** the old notes on V1.11 were not moved or rewritten. They stay where they were written, and the new items name them.
+
+**Files:** `saas-video/TODO.md` (three new items before V1.11, a line under V1.11, counts, progress line, log), `saas-video/PRODUCTION_PLAN.md` (v1.22: version line, "Next gate" row, 105 in section 13), `TODO_CHECKLIST.md`, this journal.
+
+**Checked:** `npm run check` passes; pytest 55.
+
+**State:** 25 of 105 video items done. Next in the list: V1.23, V1.24, V1.25, V1.11, V1.5. HEAD is `02fce23`; nothing committed, no history touched.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-lab`: the independent review of V1.22
+
+**Asked:** "okay assign v1.22 to builder and start the reviewer with its relevant role and job". The `builder` did V1.22 (entry below). The reviewer's role is the independent check of a finished item, so it was started on V1.22 the moment the builder had stopped. Told to the owner before the round.
+
+**How:** as for V1.21: a frozen copy of the state before and after, the diffs, the builder's report, the reviewer's own last report. Three questions in order: are your seven rows closed; is every changed sentence exactly true of the test; did the change break or open anything. The brief said this is meant to be the last round, gave the rule for a *must*, and asked for no rows that only say "one more line could be added".
+
+**Verdict:** right. No new findings.
+
+**What the reviewer did to get there:** ran every mutation of its last review again (all fail now); put every code point of Unicode through the clean-up and compared the result with the plan's sentence, character by character (it matches); compared pattern, exceptions and clean-up with the state it reviewed last (identical); counted the lists (107 and 21; 52, 5, 2, 4).
+
+**Looked at and left:** a row ending on a dash used as punctuation fails the new assertion. The plan says so, no line does it, and a dash can open the next row. A word split over two rows with no hyphen passes. Nobody sets a headline that way and the plan does not claim it.
+
+**Decided:** nothing to add to the list. The test of banned words is closed after three rounds: V1.20 (what it guards), V1.21 (a real hole), V1.22 (wording). No item, no count, no plan sentence changed by this review.
+
+**Checked by the main agent:** `npm run check` on the live files: 892 plan checks, 13 tests. pytest 55. The test's diff against the state before V1.22 holds only comments, thirteen list lines, one count and the new assertion. The journal was only added to. Both agents have stopped; nothing is running.
+
+**Files:** `saas-video/TODO.md` (a line under V1.22, a short section "Independent review of V1.22", the progress line, the log), `TODO_CHECKLIST.md` (the "Last updated" line), this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. The plan is not touched (v1.21).
+
+**State:** 25 of 102 video items done. Next in the list: V1.11, then V1.5 (gate G1). Open *must* verdicts: four, all on V1.11 (two from the cold read, two from the review of V1.14). HEAD is `02fce23`; nothing committed, no history touched.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-lab`: V1.22, the loose ends of the test of banned words
+
+**Asked:** item V1.22, given to the `builder` by name, and only that: the seven rows of the review of V1.21. Two small *must*, both a sentence of the plan that said more than the test does, and five *like*. The brief: keep it small, add no banned word, write fewer and narrower sentences.
+
+**Looked at:** the reviewer's report (`.venv/tmp/review/v121-review.md`, read only); the two sentences; the rows of the fifteen lines in use, none of which ends on a hyphen.
+
+**Decided** (the agent's, O12; plan first, then the test).
+1. **A word split over two rows.** The plan said a row break could hide a term in one way only. A single word split with a hyphen ("Fully li-" / "censed work.") stood in the text as "li- censed" and passed. The film's own rule forbids such a break, but no test held it. Now one does: in the test of the rows, no row but the last may end on a hyphen. The plan's sentence says what the pattern covers (the two terms) and what that test covers (the rest).
+2. **"The characters of no width."** The clean-up removes five of them. The smaller true fix was taken: the plan names every character the clean-up handles and says any other stays and can hide a word. The clean-up was not widened.
+
+**Why the two were fixed in opposite ways.** In the first case a rule existed and had no test, so the test was added. In the second the test was fine for its purpose and the sentence was too wide, so the sentence was cut down. Widening the clean-up to "every invisible character" would have meant one more claim to keep exactly true, for characters nobody types.
+
+**The five smaller rows.** Thirteen example lines: one for each part of the clean-up and of the word boundary that could be narrowed unnoticed, a currency sign that is not one of the four named, two harmless lines the new rule makes fail ("Offers one dashboard for leads.", "Token-free, on your machine."), two for examples the plan named without a line. The test now knows there are four signs. One sentence in the plan says what an allowed compound lets through ("Hands-free of charge.").
+
+**Trade-off.** A pasted invisible character inside a banned word still hides it. The plan says so plainly; that was judged better than a wider rule.
+
+**Files:** `saas-video/PRODUCTION_PLAN.md` (v1.21: section 22, the version line, the "Next gate" row), `saas-video/tests/timeline.test.mjs`, `saas-video/TODO.md`, `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. Not touched: `saas-video/src/`, the pattern, the list of banned words, the plan check, anything under `.venv/tmp/review/`.
+
+**Checked:**
+- `npm run check` passes: 892 plan checks, 13 tests (two extended). pytest 55.
+- Seen failing on a copy under `.venv/tmp/builder/` (removed afterwards), twelve ways. Four with a headline set on rows that end on a hyphen: `row "Fully li-" ends on a hyphen`. Eight with the test narrowed, the reviewer's own eight: each now fails, seven on the line added for it and one on the number of signs.
+- The fifteen lines in use pass. Nothing was rendered: no frame can differ.
+
+**State:** 25 of 102 video items done. Next in the list: V1.11 (the last wordings, O1 and O2). HEAD is `02fce23`; nothing committed, no history touched. Not yet reviewed by the second agent.
+
+## 2026-11-28, checkout `leadsense-video-lab`: the independent review of V1.21
+
+**Asked:** "okay u decide which to assign to which agent and continue". Decided and told before the round: the `builder` takes V1.21 (entry below), and the `reviewer` checks it as soon as it is finished. One list item this round.
+
+**How:** the reviewer got two frozen copies, the state before V1.21 and the state after, with the diffs between them, the builder's report and its own first report. The brief asked two things: is each of your seven rows really closed, and what did the fix break or open. It listed what the plan already admits. It also said when a finding counts as a *must*.
+
+**Verdict:** right. All seven rows closed, every mutation of the first review now fails, no line on the wrong list. Seven new findings; the reviewer rated all of them *like*.
+
+**Found:**
+- A single word broken with a hyphen over two rows is hidden from the test: "Fully li-" / "censed work." passes. The plan says a row break can hide a term in one way only. Plan 5 forbids such a break, but no test holds that rule.
+- The plan says "the characters of no width are taken out". Five are. Others stay and split a word.
+- Six ways to narrow the clean-up leave every test passing, because no example line asks for more.
+- "Every other currency sign" has no line, and the number of signs is not held.
+- An allowed compound is cut out whatever follows it: "Hands-free of charge." passes.
+- The harmless lines the new rule makes fail have no example: "Offers one dashboard for leads.", "Token-free, on your machine."
+- Two slips in the texts.
+
+**Decided:**
+- Two of the seven are recorded as *must*, small: the two sentences of the plan that say more than the test does. Reason: the brief's own rule (a statement in the plan that is false is a *must*), and the same rule was used for the review of V1.14. The reviewer said itself that a strict reading gives this. Each is one sentence or one assertion.
+- One new item, V1.22, small, right after V1.21, so it is next. No new banned word in it: where the list stops was decided in V1.21.
+- Nothing fixed in this turn.
+
+**Checked by the main agent:** rows 1, 3, 4, 5 and 6 with the pattern taken from the live test ("Fully li- censed work." trips on nothing; "Hands-free of charge." passes; "Pa" + U+200E + "id issues." passes; "¥500 an issue." is caught as the pattern stands). And that the six lines of the first *must* now fail while "Duplicate-free." and "Finding it is unpaid work." pass.
+
+**Trade-off, said plainly.** This is the third round on one test for a film of fifteen lines, and the list is at 102. The findings are getting smaller each round: first a real hole, now wording. V1.22 is kept to two sentences, one assertion and a handful of lines, and it adds no words to the list, so that the next review has little left to find.
+
+**Files:** `saas-video/TODO.md` (a line under V1.21, the new item V1.22, the table "Independent review of V1.21", counts, log), `saas-video/PRODUCTION_PLAN.md` (v1.20: version line, "Next gate" row, 102 in section 13), `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`.
+
+**Checked:** `npm run check` passes with 884 plan checks and 13 tests; pytest 55. Both agents have stopped; nothing is running.
+
+**State:** 24 of 102 video items done. Next in the list: V1.22, then V1.11, then V1.5 (gate G1). Open *must* verdicts: six (V1.22: two, small; V1.11: two from the cold read and two from the review of V1.14). HEAD is `02fce23`; nothing committed, no history touched.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-lab`: V1.21, the test of banned words after its review
+
+**Asked:** "continue". The `builder` got item V1.21 and only that: the seven rows of the review of V1.20. One *must* ("free" after a hyphen) and six *like*. The item allows splitting rows 3 to 7 off if it grows; it did not, so all seven were done here.
+
+**Looked at:** the reviewer's report with its mutations (`.venv/tmp/review/v120-review.md`, read only); every line it quoted, run against the test as it stood; which of them the old four-word pattern had caught.
+
+**Decided** (the agent's, O12; written into plan section 22 before the test was touched).
+1. **"Free" fails after a hyphen too.** Two compounds are let through and written out, in the plan and in the test: "duplicate-free" and "hands-free". In them "-free" means "without", and each says a thing the plan's list of claims backs: an issue is not stored twice, and the product checks by itself. Anything else fails until someone adds it with a reason. Safe unless allowed.
+2. **The text is cleaned before it is read,** to what the viewer sees. Soft hyphens and characters without width are removed, every kind of dash becomes a plain hyphen, any white space becomes one space. "Open source" and "public domain" count in every spelling, also broken over two rows at the hyphen.
+3. **A word ends where the next character is not a letter.** Before, a digit or an underscore hid a word ("job1", "paid_work").
+4. **Every word has a line.** The list of lines that must fail is now the second copy of the words: 52 words, 5 terms, 4 currency signs, each with a line, and the test checks that and knows the numbers. A word taken out of the pattern fails its line. A word added without a line fails the test.
+5. **Where the list stops.** Eleven words added, each for a reason other than "it is a synonym": "offer" (the plan's own word for the claim), "costing" and "incomes" (forms of listed words), and money written in words (cash, dollar, euro, USD, EUR). The rest of what the reviewer found passing (payout, paycheck, charge, sponsored, funded) stays out, and the plan now names it as passing.
+
+**Why not the reviewer's closer fix for "-free".** It proposed passing "-free" after a first half that is plainly harmless, or failing it after an adverb or a number. Both need the test to know kinds of word. A list of harmless first halves would be longer than a list of allowed compounds, and less easy to read against the plan.
+
+**What was wrong in the first version, said plainly.** The plan gave a reason for letting "-free" pass: the claim is in the first half, and the first half is read like any other word. That holds only if the first half is on the list. "Forever" is not. The item also said every word of the old pattern was still banned; it was not, after a hyphen. The plan's sentence is replaced. The ticked item keeps its sentence and has a dated line under it.
+
+**Trade-offs.** The list is longer: 52 words where there were 41, and nine harmless lines fail by decision where there were four ("Client-side only.", "Patience pays off.", a shell prompt `$`). A typed command on the end card would trip on its prompt; the plan says that this decision is reopened then. "Cost-free." now trips twice. Nothing reads the plan's table against the test; they are held together by three numbers and by a reader (noted on V3.10).
+
+**Debugging step worth keeping.** With the clean-up switched off, "Open  source." with two spaces still failed, only with another word in the message. The pattern allows any number of spaces between the halves, so the clean-up is not what catches it. The no-break space and the no-break hyphen are the cases that need the clean-up, and each has its own line.
+
+**Files:** `saas-video/PRODUCTION_PLAN.md` (v1.19: section 22, the version line, the "Next gate" row), `saas-video/tests/timeline.test.mjs`, `saas-video/TODO.md`, `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. Not touched: `saas-video/src/` (no word of the film changed), the plan check, anything under `.venv/tmp/review/`.
+
+**Checked:**
+- `npm run check` passes: 864 plan checks, 13 tests (one extended). pytest 55.
+- Seen failing on a copy under `.venv/tmp/builder/` (removed afterwards), 24 ways. Eight with a script line changed, the reviewer's own first: `beat 5 "Scores every issue. Royalty-free." at any frame says "free"`. Sixteen with the pattern or the lists changed, for example the thirteen words taken out: `"Hire yourself out on GitHub." must fail on hire; it trips on nothing`. "Duplicate-free, every hour." as a caption passes, typed with either hyphen.
+- The fifteen lines in use pass. Nothing was rendered: no frame can differ.
+- Not checked: whether 52 is the right number of words. That is a judgement, and the plan says where it stops and why.
+
+**State:** 24 of 101 video items done. Next in the list: V1.11 (the last wordings, O1 and O2). HEAD is `02fce23`; nothing committed, no history touched. Not yet reviewed by the second agent.
+
+## 2026-11-28, checkout `leadsense-video-lab`: the independent review of V1.20
+
+**Asked:** not asked again. The owner's rule (`PREFERENCES.md`, section 4): a finished item gets its independent review in the same round if the reviewer is free. The `reviewer` had finished the cold read, so it got V1.20 as its next single task. The owner was told before it was sent.
+
+**How:** the reviewer read a frozen copy (`.venv/tmp/review/snapshot-v120/`: the diff, the test before and after, the timing file, plan and list), because the main agent was writing the cold read into the live list at the same time. It ran its mutations on scratch copies and removed them. The brief listed what was already known, so that it would not be reported again.
+
+**Verdict:** right in substance. One *must*, six *like*.
+
+**The *must*.** "free" is allowed straight after a hyphen, so that "Duplicate-free" passes. But then "Forever-free.", "100%-free.", "Subscription-free." and "Royalty-free." pass too, and each says the product costs nothing or may be used freely. The old four-word pattern failed them. So the new test is looser than the old one in this one place, and the plan's reason ("the claim is in the first half") holds only when the first half is a listed word.
+
+**The strongest *like*.** The test checks every word of its list, but it reads the same list the pattern is built from. Thirteen of the 41 words have no example line, and deleting them leaves every test passing.
+
+**The others:** a sum written in words passes ("500 dollars"); spellings that look the same on screen pass ("Public-domain", two spaces, a no-break hyphen, a headline broken at "open-"); more harmless lines fail than the plan names (BSD as an operating system, `$` as a shell prompt), and plan and item disagree on four or five kinds; "every inflection is written out" is not quite true; the word boundary knows ASCII only.
+
+**Checked by the main agent:** rows 1 to 6 reproduced with the pattern taken from the live test file (for example `banned("Royalty-free.")` returns nothing and the old pattern matches; the same thirteen words have no line).
+
+**Decided:**
+- One new item, V1.21, for all seven rows, placed right after V1.20, so it is next. Reason: all seven are in one test and one plan section, and the *must* has to be closed before gate G1. The item says to split off rows 3 to 7 if it grows.
+- Its starting point for "-free": fail it everywhere, except in compounds written out on a short list. Safe unless allowed. The builder decides in the item (O12) and writes the reason.
+- Nothing was fixed in this turn: recording a review is one task, the fix is another.
+
+**Trade-off.** The list grows to 101 items. A note on V1.11 would have kept it at 100, but V1.11 decides wordings, not tests, and a *must* hidden in a note is easy to pass over.
+
+**Files:** `saas-video/TODO.md` (a line under V1.20, the new item V1.21, the table "Independent review of V1.20", counts, log), `saas-video/PRODUCTION_PLAN.md` (v1.18: version line, "Next gate" row, 101 in section 13), `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`.
+
+**Checked:** `npm run check` passes with 856 plan checks and 13 tests; pytest 55. Both agents have stopped; nothing is running.
+
+**State:** 23 of 101 video items done. Next in the list: V1.21, then V1.11, then V1.5 (gate G1). Open *must* verdicts: five (V1.21: one; V1.11: two from the cold read and two from the review of V1.14). HEAD is `02fce23`; nothing committed, no history touched.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-lab`: set-up, and V1.15, the cold read of the film's words
+
+**Asked:** "setup the environment and start those tasks". The tasks were the two named the turn before: V1.20 for the `builder` (entry below) and V1.15 for the `reviewer`. Before that the owner had the rules of `PREFERENCES.md` registered; nothing in that file changed.
+
+**Set-up** (a fresh checkout, everything inside the repo): `.venv` built with `python3 -m venv` and `pip` with no cache, `npm ci` in `saas-video/` with its cache and `HOME` under `.venv/tmp`. Baseline before any change: pytest 55 passed; `npm run check` 828 plan checks and 12 tests. The folder `saas-video/out/` did not exist: no cut had been rendered here.
+
+**The two agents.** A new conversation has no agents, so `builder` and `reviewer` were started once, together, each with one task. Still two, no third.
+
+**What changed about V1.15.** The item said that neither agent can read cold, because both knew the plan, and settled for a reading "knowing the plan". That was true in the earlier checkouts. Here the `reviewer` was new and had read nothing. So it was given the frames before anything else, and the reading is a cold one after all. The main agent rendered the frames itself, so that the reader had no reason to open a project file.
+
+**Done:**
+- Twelve hold frames rendered from the timing file, one for each text the film holds: film frames 70, 165, 236, 350, 445, 530, 650, 766, 938, 1083, 1186, 1310.
+- The reader got the first frame alone and wrote three answers before it opened the second. Then eleven frames, one at a time, and twelve questions. The brief held no right answers.
+- Its answers were checked against the sheet in the item and written into `saas-video/TODO.md` as a table of 14 rows, each with an owning item.
+
+**Found:**
+- Right: what the product does, who it is for, what to do next, what the score is, where it runs, what has to be true for the hourly check, and that nothing alerts you.
+- Wrong, 1: "lead" was first read as a sales lead, a possible customer. A job tip came second. It became "an issue" only at "Scores every issue against your stack.", 19 seconds in.
+- Wrong, 2: "Finding it is unpaid work." was heard as a promise: "the searching is unpaid, so the thing found must be paid". No banned word is in that line, so the test finished today in V1.20 cannot see it. The plan had already said that such a test cannot catch a claim made in other words; here is the first case.
+- Smaller: the label "Comfort score 4 / 5" belongs to nothing in a cut without pictures; "Skips what you've already seen." comes before the viewer knows what is seen; beat 6 says "match" for what beat 5 calls "comfort"; "s1ngh" was read as "singh" for the third time; an address on GitHub made the reader guess "free and open source".
+
+**Decided:**
+- Both wrong answers are *must*, owned by V1.11, where the wording is decided (O2). Reason: the item named the first as the misreading to look for, and the second is the claim the film must not make (C9). *Must* here means "decide it with a written reason", not "change the words".
+- No word of the film was changed in this item. A cold read reports; V1.11 decides.
+- The plan's rows C9 and C13 now carry what the reader took the two lines to mean (plan v1.17).
+
+**Trade-off.** One reader, still frames, read at leisure. It is weaker than a person watching the film once. It is far better than the reading "knowing the plan" that the item had settled for, and it cost one round.
+
+**Not perfectly cold.** The reader said so itself: the folder's path holds "leadsense" and the owner's name, and the working cut prints a small label in the corner of every frame. Noted on V3.8 for the next cold read.
+
+**Files:** `saas-video/TODO.md` (V1.15 ticked with its result, the new table, notes on V1.11, V2.6, V2.11, V3.8 and V10.8, counts, log), `saas-video/PRODUCTION_PLAN.md` (v1.17: version line, "Next gate" row, rows C9 and C13), `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. Git-ignored material: `saas-video/out/qa/cold-read-v08/`.
+
+**Checked:** `npm run check` passes with 845 plan checks and 13 tests; pytest 55. Counts agree in the four places (23 of 100).
+
+**State:** 23 of 100 video items done. Next in the list: V1.11, then V1.5 (gate G1). HEAD is `02fce23`; nothing committed, no history touched.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-lab`: V1.20, what the test of banned words guards
+
+**Asked:** item V1.20 of the video list, and only that one, done by the `builder` while the `reviewer` read the still frames for V1.15. One of the video's tests keeps certain words out of the film's lines. The review of V1.12 had found it wrong in both directions: it rejected harmless compounds ("Duplicate-free", "Hands-free") and let through words that make the very claims it was meant to stop ("paying", "bounty", "job", "client", "Opensource", "MIT licensed"). The item asks for the decision first, in the plan, and only then the pattern.
+
+**Looked at:** the old pattern, four words between word boundaries; why each of the eight examples landed on the wrong side (a hyphen counts as a word boundary; "paying" is not "paid"; "Opensource" has no space); the fifteen lines in use and the unused lines kept in the plan; which words the product's own pages use.
+
+**Decided** (the agent's, O12; written into plan section 22 before the test was touched).
+1. **What the test is for.** Two claims the plan's list of claims cannot back. That a lead is paid work: the product takes any open issue that holds its search word and cannot know whether anyone pays. That the product is free or under an open licence: the repository has no licence file, and that is the owner's to decide.
+2. **What it is not.** It trips on words. It does not judge claims. "Make a living from issues." passes it. The list of claims and the reviews stay the real guard, and the plan says so.
+3. **Which words.** Those a freelance developer reads as money, as someone who pays, or as a right to use the product, whatever the writer meant. So "job" fails even if a scheduled job was meant, and "client" even if an HTTP client was: the viewer cannot ask. "Pipeline" left the film for the same reason.
+4. **How a word counts,** four ways. 41 whole words, every form written out (pay, pays, paid, paying, and so on). "Free" as a whole word, except straight after a hyphen, where it means "without". The spellings of "open source", and "licence", "license" and "GPL", anywhere, also inside a longer word. Any currency sign.
+
+**Why written-out words and not stems.** A stem is shorter: `pay` would cover every form. It would also fail "payload", and `free` would fail "freelancer", the film's own audience. And "unpaid" is in the script and has to pass. A list of whole words can be read against the plan one word at a time.
+
+**Why "-free" passes.** In "duplicate-free" the word means "without duplicates". What such a compound claims is in its first half, and the first half is read like any other word: "cost-free" fails on "cost".
+
+**Not taken.** Letting "job" and "client" pass because they have a technical sense: those are two of the words the review named. Banning "freelance": it names the viewer. A longer list (salary, wage, contract, reward): a list never ends, and the plan now names the words it leaves out.
+
+**Trade-offs.** Four kinds of harmless line now fail and would have to be reworded: "job" and "client" in their technical sense, "free" as a verb, "cost" said of the viewer's time. They are on the fail list on purpose, so nobody takes them for an accident. "Freelance work" passes although it says more than "freelancer". The test reads the film's script lines only; text inside the drawn interface and the text beside the film are read by hand at the claims check (V9.3).
+
+**The test.** The pattern is built from four short lists in the test file. Two more lists stand beside them: 46 lines that must fail, each with the exact words it trips on, and 17 lines that must pass. A new test holds the pattern to both, and checks that each of the 41 words fails alone and passes inside a longer word. The old test now reports which word a line tripped on.
+
+**Debugging step worth keeping.** With "free" allowed after a hyphen again, the first line to fail was not "Duplicate-free." but "Cost-free.": it tripped on two words where the list says one. The first message did not show that, so the messages now say what a line was expected to trip on and what it did trip on.
+
+**Files:** `saas-video/PRODUCTION_PLAN.md` (v1.16: sections 5 and 22, the version line, the "Next gate" row), `saas-video/tests/timeline.test.mjs`, `saas-video/TODO.md`, `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. Not touched: `saas-video/src/` (no word of the film changed), the plan check, the item V1.15, anything under `.venv/tmp/review/`.
+
+**Checked:**
+- `npm run check` passes: 837 plan checks, 13 tests (one new, one changed). pytest 55.
+- Seen failing on a copy under `.venv/tmp/builder/` (removed afterwards), thirteen ways. Six with a script line changed, for example `beat 6 "Best paying matches first." at any frame says "paying"`. Seven with the pattern changed, for example the old pattern put back: `"Your next job is already on GitHub." must fail on job; it trips on nothing`. A caption reading "Duplicate-free, every hour." passes, as it should.
+- The fifteen lines in use pass. Nothing was rendered: no frame can differ.
+- Not checked: whether the list is the right size. A reviewer will find words that pass; the plan names eight of them and says why the list stops.
+
+**State:** 22 of 100 video items done. Next in the list: V1.15 (the cold read; the reviewer is on it). HEAD is `02fce23`; nothing committed, no history touched. Not yet reviewed by the second agent.
+
 ## 2026-11-28, checkout `leadsense-video-next`: the task assignment is the agent's
 
 **Asked:** "you can decide the task assignment". Before it: "lets leave it for later", and a check that nothing runs in the background (nothing did: no task, no routine, both agents stopped).

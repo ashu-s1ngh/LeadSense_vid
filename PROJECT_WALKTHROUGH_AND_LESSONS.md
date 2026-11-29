@@ -289,6 +289,101 @@ What was done: where one line of text replaces another, the two used to lie on t
 - **Logic out of the component, so it can be tested.** "Where is this line at frame f" used to be arithmetic inside the drawing code. It is now one function in a file with no JSX. The component got shorter and the next item can test the function without rendering anything.
 - **Say what frames cannot tell.** The push is proven not to overlap. Whether it feels right at speed is not proven, and the item says so.
 
+### Lessons from the review of V1.23, and from an interruption (2026-11-28)
+
+What was done: the second agent checked the list of outside sites the product talks to. Its first try was cut off; it was started again.
+
+- **For a list of facts, have the reviewer write its own list first.** It read the code, wrote down the hosts, and only then opened the builder's row. Two lists made apart that agree are worth more than one list read twice.
+- **"The product talks to" has edges. Name them.** What the code contacts by itself, what a page loads when opened, what happens only on a click, and what a framework adds without being asked (FastAPI's `/docs` page loads from a CDN). The last kind is in nobody's code and easy to miss.
+- **"Sends no headers" and "passes no headers" are different facts.** The code passes none. The library adds its own. Say what the code does, not what goes over the wire, unless you looked at the wire.
+- **Work that is on disk survives an outage.** The finished item, the frozen copies and the report files were all in the repo. After the interruption it took one look at the tree and the list of agents to see what was done and what was not.
+- **After an interruption, repeat the brief in full.** Do not count on the agent remembering a message from a turn that failed.
+- **A small fix can be a note, not an item.** Four words in one row went onto the item that has to read that row anyway.
+
+### Lessons from two corrections of fact (2026-11-28, V1.23)
+
+What was done: the plan's note on "It runs on your own machine." now lists every outside address the product reaches, and the plan counts the tagline the same way everywhere.
+
+- **A count needs to say what it counts.** "Shown twice" was right for the film's own text and wrong for the film. Both numbers are true once each says its unit: two as text, three on screen.
+- **To list what a program talks to, search for the act, not the name.** Looking for "github" finds one host. Looking for every script, stylesheet, font and request finds four.
+- **Say what was not read.** The row names the packages and the loaded script as not looked into. A list that claims to be complete is weaker than one that says where it stops.
+- **Name the stray file before a reader finds it.** `temp.py` calls another service and is not part of the product. One clause in the row saves the next reader a false alarm.
+
+### Lessons from the review of V1.22 (2026-11-28)
+
+What was done: the second agent checked the last small fix to the test of banned words and found nothing.
+
+- **A review that finds nothing is a result. Write it down like one.** What was run, what was compared, what was looked at and left. Otherwise "no findings" cannot be told from "did not look".
+- **Narrow sentences survive a review.** The builder named the characters the clean-up handles, one by one. The reviewer could test that against every character there is. The wide sentence before it could only be wrong.
+- **Tell the reviewer when to stop.** The brief said what counts as a *must* and that "one more example could be added" is not a finding. Three rounds on one test ended here.
+- **Changing the sentence can be the right fix.** The plan promised more than the code did. Making the code do more would have added a new claim to keep true. Making the sentence say less cost nothing.
+
+### Lessons from the loose ends of the test of banned words (2026-11-28, V1.22)
+
+What was done: two sentences of the plan said more than the test behind them. One was cut down to what the test does; for the other a missing test was added.
+
+- **When a sentence and a test disagree, ask which one is wrong.** "The characters of no width are taken out" was too wide and the test was fine: the sentence was narrowed. "A row break can hide a term in one way only" pointed at a rule nothing held: the test was added.
+- **Name the cases, not the class.** "Five characters, here they are" stays true. "Every invisible character" needs a new proof with every Unicode table.
+- **A rule in a plan is not held until a test fails without it.** The plan forbade breaking a word over two rows from the start. A broken word still passed every test until one assertion was written.
+
+### Lessons from the review of V1.21 (2026-11-28)
+
+What was done: the second agent checked the fix to the test of banned words against its own first review.
+
+- **Review a fix against the review that asked for it.** The reviewer ran its old mutations again. All failed now. That is the proof that the rows are closed, not the builder's word.
+- **Give the reviewer the before and the after.** Two frozen copies and the diff between them. It could see what changed without guessing.
+- **Say in the brief what counts as a *must*.** Then the label does not depend on the reviewer's mood, and the main agent can apply the same rule when the reviewer is lenient.
+- **A plan sentence should say no more than the test does.** "The characters of no width are taken out" was true of five. Name the five, or take out the whole class.
+- **An example line is what holds a rule.** Six parts of the clean-up could be narrowed with every test passing. A rule without a line that needs it is only a comment.
+- **Watch the rounds get smaller, and stop feeding them.** Round one found a hole. Round two found wording. The next item adds no new words to the list, so there is less to find.
+
+### Lessons from fixing the test of banned words (2026-11-28, V1.21)
+
+What was done: the seven findings of the review were closed. "Free" after a hyphen fails again, every banned word has an example line, and the text is cleaned before it is read.
+
+- **Safe unless allowed beats allowed unless caught.** The first rule let every "-free" pass and hoped the first half would be caught. The new rule fails every "-free" and lets two named compounds through. A case nobody thought of now fails and gets looked at.
+- **A reason that sounds right still has to be run.** "The claim is in the first half, which is read like any other word" was written down and believed. One line, "Forever-free.", shows it false. Try the reason on three examples before writing it into the plan.
+- **A ticked item is a record.** Its false sentence stays, with a dated line under it that says what was wrong. The plan is the living text and was rewritten.
+- **Let the examples be the second copy.** Each word now has a line that must fail, and the test checks that no word is without one. Deleting a word and forgetting a word both fail, with a message that names the word.
+- **Clean the input once, not every pattern.** One small function turns the text into what the viewer sees. After that, three spellings of a term did not need three patterns.
+- **A switched-off defence that still passes is telling you something.** Without the clean-up, the two-space line still failed. So that line did not prove the clean-up; the no-break space did. Check that each example fails for the reason it is there.
+- **Add a word only with a reason that is not "it is similar".** The review listed some thirty words that pass. Eleven went in: the plan's own word for the claim, missing forms of listed words, and money in words. The plan names the rest as passing, so the limit is written and not hidden.
+
+### Lessons from the review of V1.20 (2026-11-28)
+
+What was done: the second agent checked the new test of banned words on a frozen copy and tried to get claims past it.
+
+- **An exception is where a rule leaks.** "free" was let through after a hyphen for the sake of "Duplicate-free". The same door lets "Forever-free" and "Royalty-free" through. Allow the named cases, not the shape.
+- **When a check is replaced, run the old one beside the new one.** The new test caught far more than the old. It also passed six lines the old one failed, and nobody had compared the two.
+- **A test that loops over its own list proves nothing about the list.** Thirteen words could be deleted with every test passing, because the loop read the list it was meant to guard. Write the expected words a second time, or give each word a line.
+- **Match what the viewer sees, not the raw string.** Two spaces, a no-break hyphen or a line broken at a hyphen look the same on screen and are different strings.
+- **Tell the reviewer what is already known.** The brief listed the limits the plan admits. The seven findings were all new.
+
+### Lessons from the cold read of the words (2026-11-28, V1.15)
+
+What was done: a subagent that had read nothing of the project was shown twelve still frames of the film's words and asked what it understood.
+
+- **A new conversation gives you a cold reader for free.** The item had given up on a cold read because both agents knew the plan. In a new conversation the agents are new. Give the reader its frames before it reads anything else, and the two-agent rule and the cold read no longer clash.
+- **Prepare the material yourself.** If the reader has to render frames, it has to open the project. The main agent rendered them and handed over twelve pictures and nothing else.
+- **Show the first frame alone, and have the answer written down before the second.** Asked after the whole film, "what is a lead?" got the right answer. Asked after the first frame, it got "a possible customer". Only the second is what a viewer feels in the first four seconds.
+- **Do not put the right answers in the questions.** The brief asked "does the film promise paid work?" and "will it tell you when it finds something?" without a hint. A question that leans gets the answer it leans on.
+- **A word list cannot catch an implied claim.** On the day the test of banned words was finished, the reader heard "paid work" in a line with no banned word in it: "Finding it is unpaid work." Only a reader finds that.
+- **Paths and labels leak.** The folder was named after the product and the frames carried the editor's corner label. The reader noticed both. Next time: a neutral folder name and clean frames.
+- **"Must" can mean "must be decided".** Both wrong answers went to the item that owns the wording, as *must*, with the choice left open: keep the line and say why, or change it. The cold read itself changes no word.
+
+### Lessons from the test of banned words (2026-11-28, V1.20)
+
+What was done: a test that keeps certain words out of the film had four words and no stated purpose. It now has a written purpose, a list of words in the plan, and two lists of example lines that prove it.
+
+- **A check without a stated purpose cannot be wrong, and so cannot be fixed.** "Duplicate-free" failed and "bounty" passed, and nobody could say which of the two was the bug until the plan said what the test is for.
+- **Write the purpose as claims, the pattern as words.** The purpose is two claims the film must not make. The pattern is only the words that most often make them. Keeping the two apart makes it plain what the pattern can never do: catch a claim made in other words.
+- **Say what the check does not catch, next to the check.** A word list looks like protection. The plan now names words that pass and says who guards the claim instead: the list of claims and the reviews.
+- **In a regular expression a hyphen is a word boundary.** `\bfree\b` matches inside "duplicate-free". That is right for "well-paid" and wrong for "-free", so the rule for the hyphen is written down per word and not left to the engine.
+- **Prefer a list a person can read over a short pattern.** `pay\w*` is one token and fails "payload". Forty-one words written out are longer and can be held against the plan one by one.
+- **Give a pattern two lists: must fail and must pass.** Each line of the first carries the exact words it trips on. Then a change to the pattern that catches too much or too little fails a named line, not a vague count.
+- **Judge a word by the reader, not the writer.** "Job" can mean a scheduled job. A freelancer reading a seven-word line sees paid work. The word fails, and the harmless uses are on the fail list on purpose.
+- **Make the failure message say both sides.** "Must fail on cost" hid that the line tripped on "cost" and "free". "Must fail on cost; it trips on cost, free" shows the fault at once.
+
 ### Lessons from the last headline and the end card (2026-11-28, V1.14)
 
 What was done: the film's last headline was its tagline for the third time. It now says where the product runs. The end card got no verb, and the address a little more time.

@@ -50,6 +50,223 @@ const VISIBLE = 0.1;
 // frames (plan 8.2). A smaller last step would need a bigger one before it.
 const STEP = 1 / 8;
 
+// The words the film must not use (plan 22, "Tests"; todo V1.20 and V1.21).
+// They make one of two claims the register cannot back (plan 6). Claim A: a
+// lead is paid work; the product cannot know that (claim C9). Claim B: the
+// product costs nothing or comes under an open licence; the repository has
+// no licence file. Change the plan first, then these lists.
+//
+// Whole words, in any case, in the order of the plan's table. A word ends
+// where the next character is not a letter, so each half of a compound is
+// read by itself; a longer word ("unpaid", "payload") is another word.
+const WHOLE = [
+  // Claim A, the work; who pays, and what is held out.
+  ...["gig", "gigs", "job", "jobs", "bounty", "bounties"],
+  ...["client", "clients", "offer", "offers"],
+  // Claim A, being taken on or paid.
+  ...["hire", "hires", "hired", "hiring"],
+  ...["earn", "earns", "earned", "earning", "earnings"],
+  ...["income", "incomes"],
+  // Claim A or B, money either way: a pay for the viewer, a price.
+  ...["pay", "pays", "paid", "paying", "payment", "payments", "money"],
+  ...["cash", "dollar", "dollars", "euro", "euros", "usd", "eur"],
+  ...["cost", "costs", "costing", "fee", "fees"],
+  ...["price", "prices", "priced", "pricing"],
+  // Claim B, no price, and an open licence.
+  ...["free", "freely", "freeware"],
+  ...["oss", "foss", "mit", "apache", "bsd"],
+];
+// The exceptions. "free" fails after a hyphen like anywhere else, except in
+// these compounds, where it means "without" and the register backs what they
+// say (claims C3 and C2). They are taken out of the text before it is read.
+const ALLOWED = ["duplicate-free", "hands-free"];
+// Anywhere, also inside a longer word: every word built on them is about
+// rights ("open-sourced", "unlicensed", "LGPL"). The two pairs count written
+// as one word, with a hyphen, with a space, or broken over two rows at the
+// hyphen ("open-" / "source" stands in the text as "open- source").
+const GAP = "[- ]*";
+const ANYWHERE = [
+  ...[`open${GAP}source`, `public${GAP}domain`],
+  ...["licenc", "licens", "gpl"],
+];
+// Any currency sign: a sum of money is a pay or a price.
+const CURRENCY = "\\p{Sc}";
+const SIGNS = ["$", "€", "£", "₹"];
+const whole = (words) => `(?<!\\p{L})(?:${words.join("|")})(?!\\p{L})`;
+const BANNED = new RegExp(
+  [whole(WHOLE), ...ANYWHERE, CURRENCY].join("|"),
+  "giu",
+);
+const EXCEPTIONS = new RegExp(whole(ALLOWED), "giu");
+// A text nearer to what the viewer sees, for the characters plan 22 names
+// and no others: the soft hyphen and five characters without width are
+// taken out, the six dashes U+2010 to U+2015 and the minus sign become a
+// plain hyphen, every run of white space becomes one space.
+const clean = (text) =>
+  text
+    .replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, "")
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/\s+/g, " ");
+// The banned words of a text, in lower case, in the order they stand in it.
+const banned = (text) =>
+  [...clean(text).replace(EXCEPTIONS, " ").matchAll(BANNED)].map((match) =>
+    match[0].toLowerCase(),
+  );
+
+// Lines that make one of the two claims, each with the words it trips on.
+// Every whole word, every term and every sign above has a line here.
+const MUST_FAIL = [
+  // Claim A: a lead is paid work.
+  ["Your next gig is already on GitHub.", ["gig"]], // the hook up to v0.4
+  ["One dashboard of gigs.", ["gigs"]],
+  ["Your next job is already on GitHub.", ["job"]],
+  ["Jobs that fit your stack.", ["jobs"]],
+  ["Every bounty in one dashboard.", ["bounty"]],
+  ["Bounties, best first.", ["bounties"]],
+  ["Your next client is on GitHub.", ["client"]],
+  ["Clients, found every hour.", ["clients"]],
+  ["An offer in every issue.", ["offer"]],
+  ["Offers that fit your stack.", ["offers"]],
+  ["Hire yourself out on GitHub.", ["hire"]],
+  ["GitHub hires through issues.", ["hires"]],
+  ["Get hired from an issue.", ["hired"]],
+  ["They are hiring on GitHub.", ["hiring"]],
+  ["Earn from open issues.", ["earn"]],
+  ["Earns you a living.", ["earns"]],
+  ["Earned from one issue.", ["earned"]],
+  ["Start earning from issues.", ["earning"]],
+  ["Track your earnings.", ["earnings"]],
+  ["Income, found every hour.", ["income"]],
+  ["Two incomes, one dashboard.", ["incomes"]],
+  // Money, either way.
+  ["Issues that pay.", ["pay"]],
+  ["Every issue pays.", ["pays"]],
+  ["Paid issues, found every hour.", ["paid"]],
+  ["Finds the paying issues.", ["paying"]],
+  ["Well-paid work, found.", ["paid"]],
+  ["Payment on every lead.", ["payment"]],
+  ["Payments, tracked in one place.", ["payments"]],
+  ["Money is already on GitHub.", ["money"]],
+  ["Cash for issues.", ["cash"]],
+  ["Every dollar, tracked.", ["dollar"]],
+  ["Issues worth 500 dollars.", ["dollars"]],
+  ["Not one euro.", ["euro"]],
+  ["500 euros an issue.", ["euros"]],
+  ["Issues worth 500 USD.", ["usd"]],
+  ["500 EUR an issue.", ["eur"]],
+  ["Issues worth $500.", ["$"]],
+  ["€0, forever.", ["€"]],
+  ["£500 an issue.", ["£"]],
+  ["₹500 an issue.", ["₹"]],
+  ["¥500 an issue.", ["¥"]], // a sign that is not one of SIGNS
+  ["No cost.", ["cost"]],
+  ["It costs nothing.", ["costs"]],
+  ["Costing you nothing.", ["costing"]],
+  ["No sign-up fee.", ["fee"]],
+  ["No fees.", ["fees"]],
+  ["No price tag.", ["price"]],
+  ["Prices on every lead.", ["prices"]],
+  ["Priced at nothing.", ["priced"]],
+  ["Simple pricing: none.", ["pricing"]],
+  // Claim B: the product costs nothing.
+  ["Free.", ["free"]],
+  ["Use it for free.", ["free"]],
+  ["Free to use.", ["free"]],
+  ["Free-to-use, forever.", ["free"]],
+  ["Freely available.", ["freely"]],
+  ["Freeware for developers.", ["freeware"]],
+  // "free" after a hyphen states a price or a right too (review of V1.20).
+  ["Forever-free.", ["free"]],
+  ["Always-free, on your machine.", ["free"]],
+  ["100%-free.", ["free"]],
+  ["Subscription-free.", ["free"]],
+  ["Charge-free.", ["free"]],
+  ["Royalty-free.", ["free"]],
+  ["Yours--free.", ["free"]],
+  ["Cost-free.", ["cost", "free"]],
+  ["Duplicate-free and free.", ["free"]],
+  // Claim B: the product comes under an open licence.
+  ["Free and open source.", ["free", "open source"]],
+  ["Open-source, on your machine.", ["open-source"]],
+  ["Opensource and local.", ["opensource"]],
+  ["We open-sourced it.", ["open-source"]],
+  ["OSS, on your machine.", ["oss"]],
+  ["FOSS, on your machine.", ["foss"]],
+  ["MIT licensed.", ["mit", "licens"]],
+  ["Under the MIT licence.", ["mit", "licenc"]],
+  ["Unlicensed.", ["licens"]],
+  ["Apache 2.0.", ["apache"]],
+  ["GPLv3 or LGPL.", ["gpl", "gpl"]],
+  ["BSD-3-Clause.", ["bsd"]],
+  ["In the public domain.", ["public domain"]],
+  ["Public-domain code.", ["public-domain"]],
+  // Spellings the clean-up makes one: two spaces, a no-break space, a tab;
+  // a no-break hyphen, an en dash, an em dash, a minus sign; a row that
+  // ends on the hyphen; a soft hyphen or a character without width inside
+  // a word.
+  ["Open  source.", ["open source"]],
+  ["Open\u00a0source.", ["open source"]],
+  ["Open\tsource.", ["open source"]],
+  ["Open\u2011source.", ["open-source"]],
+  ["Open\u2013source.", ["open-source"]],
+  ["Open\u2014source.", ["open-source"]],
+  ["Open\u2212source.", ["open-source"]],
+  ["Fully open- source work.", ["open- source"]],
+  ["Pa\u00adid issues.", ["paid"]],
+  ["Pa\u200bid issues.", ["paid"]],
+  // The end of a word: an underscore, a digit or an apostrophe, before it
+  // or after it, is not a letter.
+  ["paid_work, found.", ["paid"]],
+  ["is_paid, every hour.", ["paid"]],
+  ["Job1 of 24.", ["job"]],
+  ["2paid issues.", ["paid"]],
+  ["The client's issue.", ["client"]],
+  // Harmless, perhaps, but the viewer cannot tell: these fail by decision.
+  ["Runs as a background job.", ["job"]],
+  ["A tiny HTTP client.", ["client"]],
+  ["Client-side only.", ["client"]],
+  ["Free up your evenings.", ["free"]],
+  ["Free of duplicates.", ["free"]],
+  ["Searching costs you hours.", ["costs"]],
+  ["Patience pays off.", ["pays"]],
+  ["Runs on Linux, macOS and BSD.", ["bsd"]],
+  ["$ git clone the repo.", ["$"]],
+  ["Served by Apache.", ["apache"]],
+  ["Built at MIT.", ["mit"]],
+  ["Offers one dashboard for leads.", ["offers"]],
+  ["Token-free, on your machine.", ["free"]],
+];
+// Lines that make neither claim and must go on passing.
+const MUST_PASS = [
+  "Finding it is unpaid work.", // in the script; about the search (C13)
+  "Work that fits your stack.",
+  // The two compounds of ALLOWED, also typed with a no-break hyphen.
+  "Duplicate-free.",
+  "Hands-free, every hour.",
+  "Duplicate-free, hands-free.",
+  "Duplicate\u2011free.",
+  // Naming the viewer (plan 2) is not a claim about the lead.
+  "Built for freelance developers.",
+  "Made for freelancers.",
+  // "Open" and "source" each by itself.
+  "Every open issue, scored.",
+  "Open the repository.",
+  "One source: GitHub.",
+  // A longer word that holds a banned one: pay, gig, earn, mit, fee, oss,
+  // euro; and a form of "free" that is not on the list.
+  "Reads the whole payload.",
+  "Gigabytes of issues, one list.",
+  "Learn what fits your stack.",
+  "Commits stay on your machine.",
+  "Feeds one dashboard.",
+  "Across every repository.",
+  "Issues from across Europe.",
+  "Frees up your evenings.",
+  // From the drawer (plan 5).
+  "You'd need hours to find it.",
+  "Your best leads, in one place.",
+];
+
 test("seven beats of 15-frame steps add up to 45 seconds", () => {
   assert.equal(BEATS.length, 7);
   assert.equal(TOTAL_FRAMES, 1350);
@@ -87,15 +304,15 @@ test("every text a viewer has to read is held for its reading time", () => {
 test("the words promise only what the product does", () => {
   // Plan 6, claim C9: the hook says "lead", the product's word for an issue
   // it has found. The product cannot know whether an issue is paid, and the
-  // repository has no licence file.
+  // repository has no licence file: no line holds a banned word (above).
   const hook = LINES.find((l) => l.beat === 1 && l.role === "headline");
   assert.equal(hook.text, "Your next lead is already on GitHub.");
   assert.deepEqual(hook.rows, ["Your next lead", "is already on GitHub."]);
   for (const line of LINES) {
-    assert.doesNotMatch(
-      line.text,
-      /\b(gigs?|paid|free|open[- ]source)\b/i,
-      name(line, "any frame"),
+    assert.deepEqual(
+      banned(line.text),
+      [],
+      `${name(line, "any frame")} says "${banned(line.text).join('", "')}"`,
     );
     // Plan 5: seven words or fewer in a line.
     assert.ok(line.text.split(" ").length <= 7, line.text);
@@ -136,6 +353,58 @@ test("the words promise only what the product does", () => {
   }
 });
 
+test("the banned words catch both claims and let the rest pass", () => {
+  for (const [text, words] of MUST_FAIL) {
+    const found = banned(text).join(", ") || "nothing";
+    assert.deepEqual(
+      banned(text),
+      words,
+      `"${text}" must fail on ${words.join(", ")}; it trips on ${found}`,
+    );
+  }
+  for (const text of MUST_PASS) {
+    assert.deepEqual(
+      banned(text),
+      [],
+      `"${text}" must pass; it trips on ${banned(text).join(", ")}`,
+    );
+  }
+  // MUST_FAIL is the second copy of the words: each one has a line there
+  // that trips on it, so a word taken out of the pattern fails that line.
+  // The numbers are the ones in the plan's table.
+  const tripped = new Set(MUST_FAIL.flatMap(([, words]) => words));
+  const missing = (word) => `no line of MUST_FAIL trips on "${word}"`;
+  const count = (list, n, what) =>
+    assert.equal(
+      list.length,
+      n,
+      `plan 22 has ${n} ${what}, not ${list.length}`,
+    );
+  count(WHOLE, 52, "whole words");
+  count(ANYWHERE, 5, "terms that count anywhere");
+  count(ALLOWED, 2, "exceptions");
+  count(SIGNS, 4, "signs");
+  for (const word of WHOLE) {
+    assert.ok(tripped.has(word), missing(word));
+    // It fails by itself; inside a longer word it passes.
+    assert.deepEqual(banned(word), [word], word);
+    assert.deepEqual(banned(`x${word}x`), [], `x${word}x`);
+  }
+  for (const term of ANYWHERE) {
+    const spelling = new RegExp(`^${term}$`);
+    assert.ok(
+      [...tripped].some((word) => spelling.test(word)),
+      missing(term),
+    );
+  }
+  for (const sign of SIGNS) assert.ok(tripped.has(sign), missing(sign));
+  // Each exception passes, and only as a whole compound.
+  for (const compound of ALLOWED) {
+    assert.deepEqual(banned(compound), [], compound);
+    assert.deepEqual(banned(`x${compound}`), ["free"], `x${compound}`);
+  }
+});
+
 test("the end card: three things that stay, and an address with time", () => {
   const card = LINES.filter((l) => l.beat === 7 && l.role !== "headline");
   assert.deepEqual(
@@ -166,6 +435,11 @@ test("the end card: three things that stay, and an address with time", () => {
 test("rows spell the line, and a headline has two rows at most", () => {
   for (const line of LINES) {
     assert.equal(line.rows.join(" "), line.text);
+    // No word is broken over two rows (plan 5): the banned words are read
+    // in `text`, where "li-" and "censed" would stand as "li- censed".
+    for (const row of line.rows.slice(0, -1)) {
+      assert.doesNotMatch(clean(row), /-\s*$/, `row "${row}" ends on a hyphen`);
+    }
     if (line.role === "headline") assert.ok(line.rows.length <= 2, line.text);
     // A caption swap is a window one row high (plan 8.4).
     if (line.role === "caption") assert.equal(line.rows.length, 1, line.text);
