@@ -4,6 +4,171 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
+## 2026-11-29, checkout `leadsense-video-try`: the chat wrapped up
+
+**Asked:** the owner asked for the tests one final time, then to close or remove anything in the background, running or idle, then to wrap up the chat and to fulfil any promise that was made and not kept.
+
+**Tests, final run:** pytest 55 passed; `npm run check` exit 0 (lint, TypeScript, Prettier, plan check 1129 checks, 13 node tests). Run again after this entry and the lines below were written: the same.
+
+**Background, checked and nothing found:** no background task or monitor in this chat; no routine in this chat or anywhere in the account; no test run, render, browser or server from this folder and no open port; no git stash. The one process that names the folder is the Ink app's own runner for this chat. `builder` and `reviewer` have finished their turns and hold no process. Nothing had to be stopped or deleted.
+
+**Promises:** none open. Two things were said ahead in this chat and both were done in the turn they were said: the owner's "one task each" written into `PREFERENCES.md`, and the assignment told before each round went out. The "Next" lists at the end of the replies are information, not promises, and nothing on them was started.
+
+**Docs against the code:** the counts in the list, the plan and the root checklist agree (the plan check holds them): 126 items, 43 done, plan v1.50. The walkthrough's header line said 125 and now has a new first clause; its section 8 (how to run things, 55 tests) is as the code is. Three lessons of the rounds are added to walkthrough section 6. `PREFERENCES.md` has every rule given in this chat.
+
+**Handover.**
+- Not committed (commits are the owner's): `PREFERENCES.md`, `PROJECT_JOURNAL.md`, `PROJECT_WALKTHROUGH_AND_LESSONS.md`, `TODO_CHECKLIST.md`, `saas-video/PRODUCTION_PLAN.md`, `saas-video/TODO.md`. No source code changed. `main` is at `1401e36`.
+- Done in this chat: environment set up; V1.39 cut in two (V1.40 new); the builder did V1.39, V1.41 and V1.42; the reviewer checked V1.33, V1.39 and V1.41, each right or right in substance; their findings are the small items V1.41 to V1.46.
+- Next in the list's order: V1.46 (two lines from the review of V1.41), V1.43 (the mark of row C2), V1.44, V1.45, V1.40 (the label on the gauge), V1.34 (six texts: its size is looked at first), V1.11, V1.5 (gate G1). Not yet reviewed: V1.42.
+- The rule on the number of tasks: one for each agent in a round, since the owner's word in this chat; the owner sets the number.
+- A new chat: read `PREFERENCES.md`, set up the environment (walkthrough section 8), start `builder` and `reviewer` once, wait for the owner's word. Scratch files of this chat (`.venv/tmp/`) do not travel with the repository; what they showed stands in the items' notes.
+- Waiting for the owner, unchanged: O3 sound, O5 the address, O6 extra cuts, O7 where the files live, O8 publishing only after the product items, O10 commits. Product observations from the reviews are written in the review sections of the list and are not on the product list: that is the owner's to decide.
+
+## 2026-11-29, checkout `leadsense-video-try`: third round, one task each; V1.41 reviewed, right in substance
+
+**Asked:** the owner named the two tasks: V1.42 to the builder, the check of V1.41 to the reviewer.
+
+**Sized first.** V1.42 is four wordings in two new rows; the check is one item. Neither was cut. The owner was told the assignment before it went out.
+
+**The round.** `builder` did V1.42 (its entry is the one below). `reviewer` checked V1.41 on frozen copies from before and after the item (`.venv/tmp/review/snapshot-v1.41/`), its own facts first: the app in process, and the dashboard's own script run in Node with twenty leads.
+
+**Checked by the main agent:** V1.42 against the frozen copy, line by line: the four review rows have only been added to, in the "After checking" cell; the new rows and notes are new lines; no register row changed (in the plan only the version line and the "Next gate" row); nothing under `src/`, `tests/`, `app/` or `frontend/` changed. Both of the reviewer's findings were read against the files.
+
+**The review of V1.41: right in substance, added only.** One *must* by the letter, wording only: the log row of V1.41 and its entry in the root checklist say the page leaves a stored lead out of view "only by the viewer's own search, filter and pages". The pages are the product's: eight rows, first page, by itself. The decision row and the item say it rightly. One *like*: the line on V3.8 does not say what to do with the likeliest answer, the caption's own words given back.
+
+**Recorded, with both agents stopped** (`.venv/tmp/review/record_v141.py`): a section with the table under V1; one small item, V1.46, after V1.41; notes on V1.41 and V10.8; the counts in their four places (126 items, 43 done); plan v1.50. Noticed about the product and written in that section, not added to the product list: the list route sends every stored lead on every load and the table only grows.
+
+**Where the list stands.** Three rounds in this checkout: three items done by the builder (V1.39, V1.41, V1.42) and three checked by the reviewer (V1.33, V1.39, V1.41); the list was 119 items at the start and is 126. Every review so far found the work right and one or more sentences loose, and each correction is its own small item, which is then reviewed in turn. The corrections get smaller each time: the last one is two lines.
+
+**Tests after the last edit:** `npm run check` exit 0, plan check 1129 checks, 13 node tests; pytest 55 passed.
+
+**State:** nothing is running; both agents are finished and wait. V1.42 is not yet reviewed. Next in the list: V1.46.
+
+## 2026-11-29, checkout `leadsense-video-try`: video item V1.42, four small wordings in the record of beat 4
+
+**Asked:** a new round, one task for `builder`: V1.42, the second of the three small items from the review of V1.33 (its rows 2, 4, 5 and 6). Nothing to be decided again; the item writes, by adding only. `reviewer` checked V1.41 at the same time, on frozen copies.
+
+**Looked up first, each row of the review against the tables and the code:**
+- Row 2. The cold reader of cut v0.3 got eleven hold frames of the text animatic and nothing else (result lines of V1.9). The liking stands in row 17 of that review, a row headed "Tone", beside "Finding it is unpaid work.", the line the next reader found a *must* in. The decision row of V1.33 names three readings and leans on this fourth without saying what it was.
+- Row 4. The search is one fixed word, `fastapi` (`app/services/automation.py` line 13; `app/services/github.py` lines 23 to 29). The register, read by the small script of V1.39: B10 is waited for by rows C2, C4, C11 and C19.
+- Row 5. "A line on V1.11; O2 is ticked there." stands in three log rows (V1.32, V1.33, V1.39). O2 and V1.11 are both open.
+- Row 6. In the table of the third cold read the clause stands outside quotation marks. `.venv/tmp/v133/` and `.venv/tmp/review/cold-read-3.md` are not in this checkout.
+
+All four hold as the review has them.
+
+**Written:** one new last row in the decision log of `saas-video/TODO.md`, which takes three places of the row of beat 4 one by one, each with a clause on why the confirmation stands without it. (1) What the fourth reading was, and what a liking of tone can carry: not a doubt about meaning. (2) A caption that names today's part would be true today; the reason against it is that it is true only until B10, which the film waits for anyway, and that it would make the film about one word until then. (3) The clause as the table has it; scratch files do not travel, and the same facts stand in the result lines of V1.33 and came out the same in the reviewer's run. Row 5 is answered in the log itself: the row of this item says first what "O2 is ticked there" means in the three rows. The four rows of the review are closed by adding to "After checking".
+
+**Decided:** nothing. Both captions of beat 4 stay confirmed. One piece of reasoning is the builder's own and is marked so in the item: "true only until B10" as the reason against a caption that names the one word.
+
+**Changed:** `saas-video/TODO.md`, `saas-video/PRODUCTION_PLAN.md` (v1.49: the version line and the "Next gate" row only; no register row), `TODO_CHECKLIST.md`, `PROJECT_WALKTHROUGH_AND_LESSONS.md` (one lesson) and this journal. No word of the film, no file under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`. No item was added: 125 items, 43 done.
+
+**Checked:** `npm run check` in `saas-video/` ends with exit code 0, 13 node tests; `pytest` 55 passed. Nothing is left running.
+
+**Next in the list's order:** V1.43, then V1.44 and V1.45; then V1.40 and V1.34. V1.42 is not yet reviewed.
+
+## 2026-11-29, checkout `leadsense-video-try`: second round, one task each; V1.39 reviewed, right in substance
+
+**Asked:** the owner said to assign the two tasks named as next, and said again: a task that gets too long is split into bite-sized pieces that go into the todo, and each agent works on one task at a time. Both sentences are in `PREFERENCES.md` (sections 3 and 4).
+
+**Sized first.** V1.41 is one correction with four places to write; the check of V1.39 is one finished item with one caption. Neither was cut. The owner was told the assignment before it went out.
+
+**The round.** `builder` did V1.41 (its entry is the one below). `reviewer` checked V1.39 on frozen copies from before and after the item (`.venv/tmp/review/snapshot-v1.39/`, with the differences as two files), its own facts from the code first. Both were sent at the same time and the main agent waited for both reports.
+
+**Checked by the main agent:** V1.41 against the frozen copy: every older row and note is as it was or has only been added to; row C3 has one clause at its end; rows C2 and C4, the item V1.39 and its decision row are untouched; nothing under `src/`, `tests/`, `app/` or `frontend/` changed. Each of the reviewer's four findings was read against the files before it was recorded.
+
+**The review of V1.39: right in substance.** The decision stands: "Scores every issue against your stack." is confirmed for the day the film may go out, and every place that says "confirmed" also says that it is not true today. One *must* by the letter, wording only: the row says a wording that was not taken, with "lead" for "issue", "would save the film a noun"; "issue" stands in the hook as well, so it would not. Three *like*: the row judges that the beat says whose levels they are without the word "your", while row C16 is marked "Yes" on the opposite sentence; "only Q7 hangs on its words" is looser than the count (all four items hang on the words, Q7 alone on this row only); and two notes are looser than the row they come from.
+
+**Recorded, with both agents stopped** (`.venv/tmp/review/record_v139.py`): a section with the table under V1; two small items after V1.39, V1.44 (three wordings) and V1.45 (whose levels they are: the judgement held against C16, the agent's to decide under O12); notes on V1.39, V1.40 and V1.34; the counts in their four places (125 items, 42 done); plan v1.48. Noticed about the product and written in that section, not added to the product list: the scorer does not trim names and counts a name twice if it stands twice; the manual sync route fails only when the answer holds a new issue.
+
+**Tests after the last edit:** `npm run check` exit 0, plan check 1126 checks, 13 node tests; pytest 55 passed. No run ended with an abort this round.
+
+**State:** nothing is running; both agents are finished and wait. V1.41 is not yet reviewed. Next in the list: V1.42.
+
+## 2026-11-29, checkout `leadsense-video-try`: video item V1.41, what "seen" means said in the product's terms
+
+**Asked:** a new round, one task for `builder`: V1.41, the first of the three small items the review of V1.33 left (its row 1). Nothing to be decided again; the item writes. `reviewer` checked V1.39 at the same time, on frozen copies.
+
+**The fault:** the decision row of beat 4 says the picture is to show that "seen" means taken in by the product, "the first of the reader's two readings and the true one". The reader (first cold read, row 6: still frames of cut v0.8, the words alone) had said "'seen' is unclear (seen in the dashboard, or seen by me on GitHub?)". Those words name two places and say who sees only of the second. So the row took a reader's phrase for the product's meaning, and named one untrue reading where there are two.
+
+**Made sure of first, read in the code and then run** (`.venv/tmp/v141/facts.py`, in process, every socket connect and name lookup refused and logged, none tried; GitHub's answer a stand-in; the database a file beside the script; no server started):
+- An issue whose address is already in the table is not stored again. The same three issues, brought by a second check before the list had been asked for once, were all skipped. An issue is skipped because it is stored, not because anyone has looked at it.
+- A stored lead has eight fields and none records a look. The API has three routes (add, list, sync); none changes or removes a lead. Asking for the list twice left the table as it was.
+- Read only, the page was not opened: the dashboard stores nothing in the browser and has no handler on a row; it loads every stored lead and leaves one out of view only by the viewer's own search and score filter, and by pages of eight.
+
+**Written, by adding and never by rewriting:** one new last row in the decision log of `saas-video/TODO.md`: the meaning in the product's terms (already in your list, whether or not you have looked at it); the reader's first reading is the nearer one and not the same one; two untrue readings, looked at on GitHub and looked at in the dashboard; and why the confirmation stands (it rests on row C3 and on the picture, not on the reader's phrase). One clause at the end of row C3 of the plan. One new line each on V3.8 and V10.8, after the notes they correct. A sentence added to the closing of row 6 under the first cold read, which said "'Seen in the dashboard' is the true reading"; the item's "Done when" needs it. Row 1 of the review of V1.33 closed.
+
+**One thing said more exactly than the review had it:** "hides nothing that is stored" is true of the product by itself. The viewer's own filter, the search box and the pages do keep rows out of view, and the new row says so.
+
+**Changed:** `saas-video/TODO.md`, `saas-video/PRODUCTION_PLAN.md` (v1.47: the version line, the "Next gate" row, row C3), `TODO_CHECKLIST.md`, `PROJECT_WALKTHROUGH_AND_LESSONS.md` (one lesson) and this journal. No word of the film, no mark of the register, no file under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`. No item was added: 123 items, 42 done.
+
+**Checked:** `npm run check` in `saas-video/` ends with exit code 0, 13 node tests; `pytest` 55 passed. Nothing is left running.
+
+**Next in the list's order:** V1.42, then V1.43; then V1.40 and V1.34. V1.41 is not yet reviewed.
+
+## 2026-11-29, checkout `leadsense-video-try`: first round, one task each; V1.39 cut in two; V1.33 reviewed, right
+
+**Asked:** the owner said to start the two agents, to assign one task each, and to keep the tasks small: a task that is a little too big is broken into small ones, which go into the todo.
+
+**The number of tasks.** `PREFERENCES.md` said two for each agent in a round; the owner's word for this round was one. It is written into section 4 as the owner's to set, round by round, and read as one each until the owner names another number. A leftover in the same section ("one task each" in the bullet on task assignment) now says "the number of tasks the owner set". Section 3 has the owner's new words on small tasks.
+
+**Sized before anything was sent.** V1.39 held two texts of beat 5, each with its own row of the register and its own product items behind it. By the owner's rule that is two tasks, so the main agent cut it in the list first (plan v1.44): V1.39 keeps the caption, "Scores every issue against your stack."; the label on the gauge, "Comfort score" and "4 / 5", is the new item V1.40, placed right after. The review of V1.33 is one finished item and stayed whole. The owner was told the assignment before it went out.
+
+**The round.** Both agents were started once, at the same time: `builder` with V1.39 (its entry is the one below), `reviewer` with the independent check of V1.33, the two captions of beat 4 from the last chat. The reviewer worked on frozen copies under `.venv/tmp/review/snapshot-v1.33/`, because the builder was writing the live files. Git holds no copy from just before V1.33 (the one commit from the last checkout holds all its rounds), so the reviewer got the copy as it stands, a list of the places V1.33 wrote, and rows C2 and C3 before and after; it compared the item's text with the commit by hash.
+
+**Checked by the main agent:** the builder's report against the files (the places it names are changed, nothing under `src/`, `tests/`, `app/` or `frontend/` is, V1.40 and the rows under review are untouched); each of the reviewer's six findings against the list, the plan and the script before it was recorded.
+
+**The review of V1.33: right, no *must*, six *like*.** Every statement about the product came out the same in the reviewer's own run (one job, every 60 minutes by default, first run an hour after the start, one request for the ten newest open issues with the fixed word `fastapi`, an issue told apart by its address). The six are about how the reasons are written: "seen in the dashboard" is not the same as "taken in by the product"; a liking from the reader of cut v0.3 carries less than the row lets it; a caption naming today's one word would be true today; "O2 is ticked there" reads as ticked; two scratch files the row points to stayed in the last checkout; and the plan check does not hold C2's "Waits for B10." while the row is marked "Yes". On the question the builder had left open, the reviewer would mark C2 "Partly".
+
+**Recorded, with both agents stopped** (`.venv/tmp/review/record_v133.py`, every edit on an anchor that stands exactly once): a section with the table under V1; three small items after V1.33, V1.41 (what "seen" means), V1.42 (four small wordings), V1.43 (the mark of C2, the agent's to decide under O12); notes on V1.33, V1.34, V3.8 and V10.8; the counts in their four places (123 items, 41 done); plan v1.46. Three things about the product were noticed and are written in that section, not added to the product list, which is the owner's: addresses are compared as text, so letter case in the path stores a second lead; a moved issue is stored again; and after Q7 stored leads would keep their old scores.
+
+**Tests after the last edit:** `npm run check` exit 0, plan check 1120 checks, 13 node tests; pytest 55 passed. One run of `npm run check`, right after the two agents had finished, ended with an abort signal and an empty log; the next run and every later one passed. The cause was not found.
+
+**State:** nothing is running; both agents are finished and wait. V1.39 is not yet reviewed. Next in the list: V1.41.
+
+## 2026-11-29, checkout `leadsense-video-try`: video item V1.39, the caption of the scoring scene confirmed
+
+**Asked:** the owner said to start the two agents with one task each and to keep the tasks small. The main agent cut V1.39 in two first (the caption stays V1.39, the label on the gauge is V1.40) and gave `builder` V1.39 alone: decide, under O12, whether the caption of beat 5, "Scores every issue against your stack.", is confirmed as it stands or sent back, and write the decision with its reason. `reviewer` checked V1.33 at the same time, on frozen copies.
+
+**Done, in this order:** the product's code was read and then run before anything was weighed; row C4 of the claims register was held against what came out; the three cold reads were read again in their tables, each with what it was; then the decision was written. No word of the film changed, and no file under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`.
+
+**How it was run:** one script, `.venv/tmp/v139/facts.py` (output in `facts.log` beside it; git-ignored), in process. Every socket connect and every name lookup was refused and logged; none was tried. GitHub's answer was a stand-in put in place of the HTTP session, so the product's own code built the request and read the answer. The database was a file beside the script. No server was started, so the scheduler never ran; the job's function was called directly.
+
+**Found, each read in the code and then run:**
+- A score is the sum of the levels of the names in an issue's stack. The table has eleven levels (`app/services/scorer.py`).
+- Of an issue the product takes the title, the address and the author's name. The stack is set to the search word, and the word is `fastapi`, written into the job. Ten stand-in issues about ten different things (a Django fault, a Rust build, a typo in a README) were all stored with the stack `fastapi` and the score 4.
+- An issue is scored once, as it is stored. With the level of `fastapi` changed in memory from 4 to 2, the twelve leads already stored kept 4 and only the next new one got 2.
+- The product has six settings; none is for the levels or the search word.
+- A lead added by hand through the add route is stored with the score 0, unscored (product item B6). The manual sync route fails with a `TypeError` before it stores anything (product item B1). So today only the hourly check puts a scored lead into the table.
+- Counted from the register (`.venv/tmp/v139/waits.py`): Q6, B10 and B5 are waited for by other rows too; Q7 by row C4 alone.
+
+**Row C4:** right in its mark ("Not yet") and in its four items. One sentence was wider than the facts: "every stored lead has the stack `fastapi` and the score 4" is true of the leads the hourly check stores, not of a hand-added one. One clause was added that says so, and that an issue is scored once, and what the cold reads found.
+
+**Decided, and why:** the caption is confirmed as it stands, as the film's text for the day decision O8 lets the film out; it is not true today and the decision says so. Why it stays: it is the sentence of its beat and the product's own ("scores every new issue", "matched to your skill matrix" on the page); each of the three cold readers gave it back as meant when asked what the product does; and other words could take one item at most off O8's list, Q7, by giving up "your", while the scene would go on showing an issue held against the viewer's own skills. "Every issue" was doubted by the first reader ("cannot be literal unless the search is narrowed") and read as all of GitHub by the third, both because the film does not say which part of GitHub is checked. That gap was left open for beat 4 in V1.33; here it is accepted with its cost, because the word is true of what a check brings and taking it out would not answer the readers' question. Weighed and not taken, none of them seen by any reader: the caption without "every", "each new issue", "every lead", "your skills".
+
+**Kept strict, after the review of V1.32:** a reader's words are in quotation marks only where the table quotes the reader; everything else is given as what the table has. The first read was of still frames of cut v0.8, the second and the third of text with the later lines in sight. The third reader's full answer is a file of another checkout and was not read.
+
+**What stays open, and who has it:** which issues are scored and against what, for the description (note on V10.8); the caption with its picture, and the doubt about "every", for the cold read of the animatic (note on V3.8; a second doubt sends the caption back as a new item); "issue", "lead" and "match" side by side, for V1.11; the four product items and O8, the owner's. Seen and not fixed: when Q7 lets a viewer change the levels, the leads already in the list keep their old scores, and no product item names that (Q8 re-scores after B5).
+
+**Changed:** `saas-video/TODO.md` (V1.39 ticked with its result lines; one new last row in the decision log; row 8 of the first cold read, row 4 under the third and a sentence under the second, all added to; notes on V1.11, V3.8 and V10.8; the progress line, the phase table, the log), `saas-video/PRODUCTION_PLAN.md` (v1.45: the version line, the "Next gate" row, one clause in row C4), `TODO_CHECKLIST.md`, `PROJECT_WALKTHROUGH_AND_LESSONS.md` (two lessons) and this journal. No item was added: the list has 120 items, 41 done.
+
+**Checked:** `npm run check` in `saas-video/` ends with exit code 0, 13 node tests; `pytest` 55 passed. Nothing is left running.
+
+**Next in the list's order:** V1.40, the label on the gauge; then V1.34. V1.39 is not yet reviewed.
+
+## 2026-11-29, checkout `leadsense-video-try`: rulebook read, environment set up
+
+**Asked:** the owner pointed to `PREFERENCES.md` as the rulebook, then said to set up the environment. Nothing else was asked, so the two agents are not started and no list item was touched.
+
+**Start:** `main` at `1401e36` ("Sync LeadSense-Video updates from leadsense-video-core"), tree clean. The checkout had no `.venv`, no `saas-video/node_modules` and no `saas-video/out/`.
+
+**Done, with the commands of walkthrough section 8, everything inside the repository:** `.venv` built with Python 3.15.2 and `requirements-dev.txt` installed (`pip` with `--no-cache-dir`, `PIP_CONFIG_FILE=/dev/null`, `TMPDIR` and `HOME` under `.venv/tmp`); in `saas-video/`, `npm ci` (338 packages, Node 26.13.1, npm 11.20.0) and `npx remotion browser ensure` (the renderer's browser, in `node_modules/.remotion/`).
+
+**Checked:** `pytest` 55 passed; `npm run check` exit 0, plan check 1107 checks, 13 node tests. Nothing is running in the background. No tracked file changed but this journal.
+
+**Not done, on purpose:** no cut and no frames are rendered (`saas-video/out/` is still missing; a render fetches the two fonts from Google and is its own step). One leftover in `PREFERENCES.md` section 4 is told to the owner and not edited: the bullet on task assignment still says "one task each" in brackets; it is read as two, as the rest of the section says.
+
+**Next in the list's order, waiting for the owner's word:** start `builder` and `reviewer` once; `builder` V1.39, then V1.34 (its size is checked first); `reviewer` V1.33, then V1.39.
+
 ## 2026-11-29, checkout `leadsense-video-core`: the chat wrapped up
 
 **Asked:** the owner said to start wrapping up, to stop or delete whatever might be running or scheduled in the background, and to fulfil any promises made. Just before, the owner had asked for all the tests one last time: both suites passed.
