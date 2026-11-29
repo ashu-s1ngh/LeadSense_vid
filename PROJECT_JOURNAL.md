@@ -4,6 +4,365 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
+## 2026-11-29, checkout `leadsense-video-core`: the chat wrapped up
+
+**Asked:** the owner said to start wrapping up, to stop or delete whatever might be running or scheduled in the background, and to fulfil any promises made. Just before, the owner had asked for all the tests one last time: both suites passed.
+
+**Checked, nothing found running:** no background task or monitor in this chat; no routine in this chat or anywhere in the account; both agents (`builder`, `reviewer`) finished and idle; no render, browser, server or node process from this folder; no git stash, no extra branch. The one process that names this folder is the Ink app's own runner for this chat, which is not the project's and was left alone. Nothing had to be stopped or deleted.
+
+**Promises:** none were open. The "Next" lists at the end of the replies are information, not promises, and nothing on them was started.
+
+**Run once more, after the last edit:** `pytest` 55 passed (one warning, older than this chat: `app/schemas/lead.py` line 12 uses Pydantic's class-based `config`); `npm run check` passed with 1107 plan checks and 13 tests.
+
+**Docs against the files:** the file map, "How the tests work" and "How to run things" of the walkthrough agree with the tree; no code changed in this chat. One sentence was added to "How to run things": `HOME` for `pip`, and `npx remotion browser ensure`.
+
+**What this chat did, in one place:** the environment set up; the rule of two items for each agent in a round written into `PREFERENCES.md`; four rounds. Done by the builder: V1.35, V1.30, V1.31 (O1 decided: 45 s and seven beats), V1.32, V1.36, V1.37, V1.38, V1.33. Checked by the reviewer: a third cold read, then V1.35, V1.30, V1.31, V1.32, V1.36, V1.37, V1.38. Four small items were added on the way (V1.36, V1.37, V1.38 from reviews; V1.39 by cutting V1.33). The video went from 32 of 115 to 40 of 119.
+
+**Handover.**
+- Uncommitted at `2fbbd17`, six tracked documents: `PREFERENCES.md`, `PROJECT_JOURNAL.md`, `PROJECT_WALKTHROUGH_AND_LESSONS.md`, `TODO_CHECKLIST.md`, `saas-video/PRODUCTION_PLAN.md`, `saas-video/TODO.md`. Nothing under `src/`, `tests/`, `app/` or `frontend/`. Commits are the owner's.
+- Git-ignored and only in this folder: `.venv/` (with the reports, frozen copies and record scripts under `.venv/tmp/review/`), `saas-video/node_modules/`, `saas-video/out/` (cut v0.9 and its 1350 frames).
+- Not yet reviewed: V1.33. One question waits for that review: row C2 keeps the mark "Yes" while it waits for B10.
+- Next in order: V1.39 (beat 5), V1.34 (beats 6 and 7: six texts, look at its size first), V1.11 (closes O2), V1.5 (gate G1).
+- A new chat: read `PREFERENCES.md`, start `builder` and `reviewer` once, and wait for the owner's word. A new reviewer has read nothing, so its first turn can be a cold read from frames, one frame to a message (note on V3.8).
+- Waits for the owner, none of it stops the work: O3 (sound), O5 (the address), O6 (extra cuts), O7 (where final files live), O8 (publish only after the product items the film waits for), O10 (commits).
+
+## 2026-11-29, checkout `leadsense-video-core`: fourth round of two; V1.33 cut in two; V1.37 and V1.38 reviewed, both right
+
+**Asked:** the owner named the round: "V1.38 and V1.33 to builder, and V1.37 and V1.38, the checking part, to reviewer."
+
+**V1.33 cut before it was sent.** It held four texts in two beats, and behind each stands a claim about what the product does today (the fixed search word, the stack, the score out of 5). The opening, five texts and lighter ones, had come back from review with four loose sentences in one row. That was sign enough that this one was a little too big. The main agent cut it between the builder's two tasks, when no agent was writing: V1.33 keeps the two captions of beat 4, and the caption and the label of beat 5 are V1.39, right after it. Both items now carry the lesson of V1.38: name each cold read with what it was, quote readers in their own words. The owner was told in a short note before the task went out. The list has 119 items.
+
+**How the round ran:** `builder` V1.38, then V1.33 (their entries are below). `reviewer` V1.37, then V1.38, each on frozen copies (`.venv/tmp/review/snapshot-v136/` to `snapshot-v138/`), its own count or reading written down first. The snapshot of V1.38 was frozen before the cut, so the reviewer saw the builder's work only. The main agent ran `npm run check` and pytest after each builder item and after the cut.
+
+**Review of V1.37: right, no findings.** The reviewer defined each figure before it read the row and got the builder's numbers. It also said where the loose words had come from: "the only shorter cut that needs no word cut" stood in the item and in its own review row, and the builder had been right to leave it out.
+
+**Review of V1.38: right, no findings.** Every sentence about a reader is in a table, to the letter. The builder had found that one sentence the review quoted was not in the decision row at all but in the item's result lines; the reviewer confirmed that its own row had misplaced it.
+
+**Left open, on purpose:** the builder asks whether row C2 ("Checks GitHub every hour.") should keep the mark "Yes" now that it says "Waits for B10". "Partly" may be the more honest mark and would change the register's counts. It is a question for the review of V1.33, not one to settle while recording.
+
+**State:** 40 of 119 video items done, plan v1.43. `npm run check` passes with 1107 plan checks and 13 tests, pytest with 55 (run after the last edit of this round). Six tracked documents changed and uncommitted at `2fbbd17`; nothing under `src/`, `tests/` or `app/`. Both agents stopped, nothing running. V1.33 is not yet reviewed.
+
+**Next:** V1.39, then V1.34, V1.11, V1.5. The reviewer has V1.33 to check.
+
+## 2026-11-29, checkout `leadsense-video-core`: V1.33, O2 for beat 4: both captions confirmed
+
+**Asked:** the `builder` got item V1.33 and only that, as its second item of the round, after the main agent had cut it to beat 4: decide for "Checks GitHub every hour." and "Skips what you've already seen." whether each is confirmed as it stands or sent back. First establish from the product's code what the two sentences amount to today. Beat 5 is V1.39 and was not touched. It stayed small and was not split.
+
+**Established first, from the code** (`.venv/tmp/v133/facts.py`, output in `facts.log`; in process, every socket connect and name lookup refused and logged, none tried; GitHub's answer was a stand-in):
+- Read and run: one scheduled job on an interval of `SYNC_INTERVAL_MINUTES` (`app/main.py` lines 11 to 22). With no `.env` and no variable set it is one hour, and the first run is 60 minutes after the start. The default is 60, the floor 5 (`app/core/config.py` line 14). The job lives and dies with the API process.
+- Read and run: one check is one request to `https://api.github.com/search/issues` with `q` = `"fastapi" state:open type:issue`, newest first, 10 results, no header and no token (`app/services/github.py` lines 17 to 32). The word is written into the job (`app/services/automation.py` line 13).
+- Read and run: an issue whose address is already stored is not stored again (`automation.py` lines 21 to 33; `app/db/models.py` line 11). The same ten again: nothing added. A stored address under a new title: skipped. A stored title on a new address: stored.
+- Read: no route changes or removes a lead (`app/api/leads.py`); the page has no mark for a lead that was looked at. Run: the first ten were still there after two more checks.
+- Read: the page itself says "LeadSense checks GitHub in the background" (`frontend/index.html` line 203).
+- Rows C2 and C3 of plan 6 say the same, with the right files and lines. Nothing in them had to be corrected.
+
+**Looked at then:** the storyboard of beat 4; O8 and product item B10; the three cold reads, each as what it was (the first: still frames of cut v0.8, the words alone, with both captions in today's words; the second and the third: text, with the later lines in sight); row 17 of the review of cut v0.3.
+
+**Decided, and why:**
+- **"Checks GitHub every hour." is confirmed, with B10 behind it.** The sentence says where the product looks and how often, and both are true today. It does not say how much of GitHub, and today that is one fixed word. Two readers missed which part is checked; the word that read as all of GitHub was "every", which this caption has only before "hour". The caption stands on three things: the register row (true today), O8 (the film is published only after B10; the owner's, on its default) and the description (it says which part; note on V10.8). If the film is to go out before B10, the caption is opened again. "Slightly flat" after "slow work" is accepted: the hour is the fact.
+- **"Skips what you've already seen." is confirmed.** An issue already in the viewer's list is not added again. The first cold reader could not tell "seen in the dashboard" from "seen by me on GitHub"; that was a still frame of the words alone. In the film a fifth card, the same as the first, is turned away under the caption. That the picture settles it is not tested, and V3.8 asks (note there). If the doubt comes again with the picture, the line goes back.
+- Not sent back: a first caption that names the part needs B10 as much; a second without "seen" would be plainer, but one doubt on a frame without its picture does not outweigh a line another reader liked.
+
+**Found in the plan check, and closed:** the check collects what a row waits for after "Waits for", with a capital. C2 said "More than one word waits for B10", which it does not read. B10 was on O8's list anyway, through C4, C11 and C19, so nothing was wrong today. C2 now ends "Waits for B10." Tried on a copy, removed after: with B10 out of those three rows and out of the plan's O8 row the check fails and names B10; with C2 in lower case again it passes.
+
+**Written:**
+- The list: one row for beat 4 in the decision log; V1.33 ticked with its result lines; row 6 of the first cold read closed; under the third cold read row 3 closed and row 4 added to for this item's part; notes on V3.8 and V10.8; a line on V1.11; the progress line, the phase table, a log row.
+- The plan: a clause each in rows C2 and C3 of plan 6; the version line (v1.43) and the "Next gate" row. No mark changed.
+- The root checklist: a new "Last updated" paragraph, the two counts, a bullet for V1.33.
+
+**Standing parts of the walkthrough, checked:** sections 2, 7 and 8 say nothing that this changes. One short block of lessons added to section 6.
+
+**Not changed:** anything under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`; `PREFERENCES.md`; no word of the film. Nothing rendered, no network, no git command that writes. The run made one scratch database under `.venv/tmp/v133/`, removed after, and none in the repository root.
+
+**State:** 40 of 119 items done, next V1.39 (beat 5). Plan v1.43. `npm run check` and pytest pass; the numbers are in the builder's report, `.venv/tmp/review/v133-builder-report.md`. Not yet reviewed. Commits are the owner's. Nothing running.
+
+## 2026-11-29, checkout `leadsense-video-core`: V1.38, the decision row of the opening says what the cold reads say
+
+**Asked:** the `builder` got item V1.38 and only that, as its first item of a new round: four sentences of the decision-log row "O2, the opening" say more than the cold reads do (rows 1 to 4 of the review of V1.32). Nothing to decide again: no text sent back, no word changed, O2 not ticked. Check each of the four first, then write one short row. It stayed small and was not split.
+
+**Looked at first:**
+- The three cold-read tables under V1 with their introductions, and `.venv/tmp/review/cold-read-3.md`.
+- The row of V1.32 in the decision log, sentence by sentence, and the row of V1.27 on the third line.
+- Rows C7, C9, C12 and C13 of plan 6.
+
+**Found, row by row of the review:**
+1. Holds. The first cold read was of "twelve hold frames of the words of cut v0.8, the first one alone, then the rest in film order". The second and the third were "Text, not frames". In both the reader was on its first turn and got all fifteen texts with the questions, so the later lines were in its hands when it gave the first answers.
+2. Holds. The third cold read has "'Slow work' briefly read as 'work comes in slowly'" and nothing on how or why it passed. The line is about the search being slow (C13); the side reading is about work being slow to come.
+3. Holds. Only the second reader said what "it" is in "It's buried." ("in both lines"). The third was asked about the third line only.
+4. Holds, with one thing to add. Answer 6 of the second cold read is left out of the row, as the review says. But the sentence the review quotes, "no reader was thrown by the pair", is not in the decision row. It is in the result lines and the log row of V1.32. The decision row says "They do not pull apart".
+
+**Decided, and why** (wording only):
+- The new row begins with what each reading was, once, and then takes the four sentences. The form of a reading is said one time and not four.
+- On the side reading the row says that it came on the word "work", for which V1.27 named a cost. It does not say that the reader heard "the billable kind". The reader did not say that.
+- Why the hook stands under the limit of point 1: V1.27 had accepted the worse case, a customer pictured until the caption of beat 5, and with the whole text in sight neither reader found a promise of pay.
+
+**Written:**
+- The list: one new last row in the decision log, shorter than the row it corrects, which stays as it was. V1.38 ticked with its result lines; a line on V1.11 (O2 is closed with both rows in hand); rows 1 to 4 of the review of V1.32 closed by adding to "After checking"; the progress line, the phase table, a log row.
+- The plan: the version line (v1.41) and the "Next gate" row, nothing else. Rows C7, C9 and C13 repeat none of the four sentences: C7 says only that the tagline is confirmed; C9 gives the third reader's answer and no form of reading; C13 says "as text" and "One side reading lasted a moment".
+- The root checklist: a new "Last updated" paragraph, the two counts, a bullet for V1.38.
+
+**Where the old sentences still stand:** in dated text only, not rewritten: the row of V1.32, its result lines, its log row, and the closing of row 1 under the third cold read. The new row names these places.
+
+**Standing parts of the walkthrough, checked:** sections 2, 7 and 8 say nothing that this changes. One short block of lessons added to section 6.
+
+**Not changed:** anything under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`; `PREFERENCES.md`; plan 6; no word of the film. Nothing rendered, no network, no git command that writes.
+
+**State:** 39 of 118 items done, next V1.33. Plan v1.41. `npm run check` and pytest pass; the numbers are in the builder's report, `.venv/tmp/review/v138-builder-report.md`. Not yet reviewed. Commits are the owner's. Nothing running.
+
+## 2026-11-29, checkout `leadsense-video-core`: third round of two; V1.32 and V1.36 reviewed; one small item added
+
+**Asked:** the owner named the round: "V1.36 and V1.37 to builder, and the reviewer gets to check V1.32 and V1.36."
+
+**How the round ran:** `builder` V1.36, then V1.37 (their entries are below). `reviewer` V1.32, then V1.36, each on frozen copies (`.venv/tmp/review/snapshot-v131/`, `snapshot-v132/`, `snapshot-v136/`) and each with its own evidence written down before it opened the builder's text. The main agent ran `npm run check` and pytest after each builder item and read the changed lines of the plan.
+
+**Review of V1.36: right, no findings.** The brief said that the item is itself a correction and that only something worth stopping the script lock for is a finding. The reviewer redid the 58 from the table and the paragraph, counted nine bold texts with 43 words, and found that the builder had named two counters in beat 4 that nobody had listed.
+
+**Review of V1.32: right in substance; one *must* by the letter, three *like*.** All five confirmations of the opening stand. Four sentences of the decision row say more than the cold reads do. The one that is untrue: "each reading was one reader, of text and not of frames"; the first cold read was of twelve still frames. And the reviewer, who was itself the reader of the third cold read, reported a limit nobody else could: the whole text of the film stood in the message it answered, so its "first" answers were given with the later lines in sight. That is the main agent's doing (the reading was set up in one message) and is now a note on V3.8: one frame at a time, each answered before the next. New item V1.38, placed after V1.32; notes on V3.8 and V1.34.
+
+**The builder's care in V1.37, kept:** it did not write three things the brief had asked for in those words, because its own count did not bear them out: "the only shorter cut that needs no word cut" (any length above about 31 s cuts no word; 1123 frames is the shortest cut that takes nothing but frames a text is held past its need), "37 to 40 s" (counted: 37.4 s, and 38.5 s on the grid of 15), and "most of it under the first captions of beats 5 and 6" without its limit (the caption of beat 5 can give up only 7 frames while the label stands with it). The item and the review rows had those words from the main agent; the plan has the builder's. What the builder noticed for other items is noted on V3.3 and V3.10.
+
+**Decided, and why:** one new item for the four sentences, not notes on V1.11, for the reason given in the round before: V1.11 is where notes pile up. The old decision row stays as written; V1.38 corrects it by a new row.
+
+**State:** 38 of 118 video items done, plan v1.40. `npm run check` passes with 1092 plan checks and 13 tests, pytest with 55. Six tracked documents changed and uncommitted at `2fbbd17`; nothing under `src/`, `tests/` or `app/`. Both agents stopped, nothing running. V1.37 is not yet reviewed.
+
+**Next:** V1.38, then V1.33, V1.34, V1.11, V1.5. The reviewer has V1.37 to check.
+
+## 2026-11-29, checkout `leadsense-video-core`: V1.37, the reason of O1 says what the holds say
+
+**Asked:** the `builder` got item V1.37 and only that, as its second item of the round: one sentence of the reason of O1 is wrong and one candidate is not named (rows 1 and 2 of the review of V1.31). The decision of V1.31, 45 s and seven beats, stands and was not taken again. Count first, then write. It stayed small and was not split.
+
+**Looked at first:**
+- The item, the two review rows, the O1 row of plan 17 and the decision-log row of V1.31.
+- `saas-video/src/timeline.ts`: the four frames of each of the fifteen texts.
+- The storyboard and research row R7 of the plan, for beat 5: the label arrives with the gauge, from frame 136.
+
+**Counted, before the reviewer's scripts were read** (`.venv/tmp/v137/holds.mjs`, output in `holds.log`; hold is `until` minus `readable`, need is 2 frames a character and 45 at least):
+- Frames over, text by text: 6; 0 and 4; 24 and 0; 30 and 0; 124 and 7; 132 and 29; 1, 72, 55 and 18. None is short. Seven have 7 or fewer over, three of them none.
+- Grouped: texts of one beat whose holds share a frame are one group. That makes eleven: the wordmark and the tagline of beat 3, the caption and the label of beat 5, the three texts of the end card, and the other eight alone. The texts of a group leave on the same frame and keep their starts against each other, so a group gives up the least that any of its texts has over.
+- That is 227 frames (6, 4, 0, 30, 7, 161 and 19 by beat), 198 of them in beats 4 to 6. The film with every hold at its need and nothing else touched is 1123 frames, 37.4 s; with each beat rounded up to the grid of 15 it is 1155 frames, 38.5 s.
+
+**Compared after:** the reviewer's `timing.mjs` names the same eleven groups by hand and takes the same least. All four numbers of the review come out: 227, 198, 1123 and 37.4 s. Nothing differs.
+
+**Found, by a second count:** counted frame by frame (a frame can go if a text is at rest on it, nothing moves on it, and every text at rest on it still has frames over) the sum is 347, not 227. The 120 more are two stretches: 114 frames of beat 5 in which the caption stands alone before the label starts to arrive, and 6 frames of the end card before the address starts to type. The 114 are where the chips, the skill list and the matches are shown. They are the picture's frames, so 227 is the right figure for "nothing else touched". It also means that the caption of beat 5, with 124 frames over, can give up only 7 while the label stands with it; of the 227, 161 come out of beat 6.
+
+**Decided, and why** (wording only):
+- The plan's row keeps the sentence the item asks for, "most of it under the first captions of beats 5 and 6", and gives the figures beside it, with the limit on beat 5 said in the row. A reason without its figures is how the old sentence went wrong.
+- The shorter cut is called "the shortest cut that takes no word and nothing but frames a text is held past its need", not "the only shorter cut that needs no word cut". By the sums of V1.31 the words alone fit into about 31 s, so any length above that cuts no word. What sets 37.4 s apart is that it touches nothing but holds.
+
+**Written:**
+- Plan 17, the O1 row: no text is short; seven of the fifteen have 7 frames or fewer to spare, three of them none; what is over lies almost all in beats 4 to 6; the figures; the sum, not only the split, is on trust until the animatic; O1 is opened again for a shorter master if the pictures of beats 5 and 6 need clearly less than their 240 and 330 frames. The plan is v1.39 (the version line, the "Next gate" row).
+- The list: a new last row in the decision log, dated today, which corrects the row of V1.31, gives the frames text by text and by group, names the cut of about 37 to 40 s and says why it is not taken now (the frames it takes are the pictures', 161 of them out of beat 6, and the pictures do not exist yet). The row of V1.31 is as it was. V1.37 ticked with its result lines; rows 1 and 2 of the review of V1.31 closed by adding to "After checking"; the progress line, the phase table, a log row.
+- The root checklist: a new "Last updated" paragraph, the two counts, a bullet for V1.37.
+
+**Where the old sentences still stand** (searched after the last edit): in the plan nowhere. In the list and the root checklist only in dated text, which is not rewritten: the decision-log row, the result lines and the log row of V1.31, the sentence for V1.31 in the progress line, the paragraph and the bullet of V1.31 in the root checklist. Each has its correction after it. In this journal the entry of V1.31 below has them too; this entry is its correction.
+
+**Standing parts of the walkthrough, checked:** sections 2, 7 and 8 say nothing that this changes. One short block of lessons added to section 6.
+
+**Not changed:** anything under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`; `PREFERENCES.md`; no length, no frame, no word of the film. Nothing rendered, no network, no git command that writes.
+
+**State:** 38 of 117 items done, next V1.33 as the list stands. Plan v1.39. `npm run check` and pytest pass; the numbers are in the builder's report, `.venv/tmp/review/v137-builder-report.md`. Not yet reviewed. Commits are the owner's. Nothing running.
+
+## 2026-11-29, checkout `leadsense-video-core`: V1.36, three wordings of the counting paragraph corrected
+
+**Asked:** the `builder` got item V1.36 and only that, as its first item of a new round: three small corrections to the paragraph "How the words are counted" in plan 5, from rows 1 to 3 of the review of V1.30. Nothing about the film to decide, no number to change. It stayed small and was not split.
+
+**Looked at first:**
+- The paragraph and the script table with its legend.
+- The storyboard of plan 9, beat by beat, for which pictures hold text: beats 1 and 2 rows of issue titles; beat 4 issue cards and two counters; beat 5 an issue card with chips, the film's own list of skill levels, the gauge; beat 6 the dashboard. Beats 3 and 7 hold only the film's own lines.
+- `saas-video/scripts/check-plan.mjs` lines 151 to 160: each bold text of the script table must stand in the reading-time table, in the same beat.
+- The plan's history (`git show`, read only): the wordmark of beat 3 was bold in the first plan, before the table had a legend.
+
+**Tried on a copy before the real file** (`.venv/tmp/v136/`, the copy removed after): with the wordmark of beat 3 plain the plan check passed with one check fewer, 1076 for 1077, and broke nothing. As a control, a bold text that is not in the reading-time table failed it by name. A small script counted the bold texts: ten with 44 words before, nine with 43 after.
+
+**Written into plan 5:**
+1. "The address counts no word. That is the table's choice, and has been since the total was first given: an address is recognised or copied, not read as words, so it is measured in characters only, in the reading-time table below." The old reason, "one string without a space", made the address one word by the paragraph's own definition.
+2. "Text inside a picture is not counted, in the dashboard of beat 6 (the tagline in its dark block included) and in the pictures of beats 1, 2, 4 and 5 alike (rows of issue titles, issue cards with their chips, two counters, the film's own list of skill levels); the label on the gauge is the one text in a picture that counts." The first sentence of the paragraph no longer says "every text the film itself sets".
+3. The wordmark of beat 3 is plain in the script table. The paragraph says "the nine headlines and captions, the bold texts of the table".
+
+**Decided, and why** (the bold): plain, and the legend unchanged. No reason was found to keep it bold. It was bold before there was a legend, and the legend, written later, names the wordmark among the plain texts; beat 7 has it plain. Changing the legend would have made the wordmark a third kind beside "headlines and captions" for one cell.
+
+**In the list:** V1.36 ticked with the three sentences and what the check did; rows 1 to 3 of the review of V1.30 closed by adding to "After checking"; the progress line, the phase table, a log row. The plan is v1.38 (the version line, the "Next gate" row). The root checklist: a new "Last updated" paragraph, the two counts, a bullet for V1.36.
+
+**Checked after:** the count from the timing file still gives 58 and agrees with every cell of the table (`.venv/tmp/v130/count.mjs`).
+
+**Standing parts of the walkthrough, checked:** sections 2, 7 and 8 say nothing that this changes. One short block of lessons added to section 6.
+
+**Not changed:** anything under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`; `PREFERENCES.md`. Nothing rendered, no network, no git command that writes.
+
+**State:** 37 of 117 items done, next V1.37 (the reason of O1). Plan v1.38. `npm run check` and pytest pass; the numbers are in the builder's report, `.venv/tmp/review/v136-builder-report.md`. Not yet reviewed. Commits are the owner's. Nothing running.
+
+## 2026-11-29, checkout `leadsense-video-core`: second round of two; V1.30 and V1.31 reviewed; two small items added
+
+**Asked:** the owner named the round: "give the builder V1.31 and V1.32 and the reviewer should check V1.30 and V1.31."
+
+**Before it started:** the cut did not exist in this checkout, and V1.31 judges the length on it. The main agent rendered `saas-video/out/leadsense-text-animatic-v0.9.mp4` and all 1350 frames into `out/qa/v09-frames/` (git-ignored; rendering fetches the fonts, which the agents may not do). V1.32 was looked at for size and left whole: five texts, two of them the name and the product's own sentence, one row to write; the builder was told to cut off the last two as a new item if it grew. It did not.
+
+**How the round ran:** `builder` V1.31, then V1.32 (their entries are below). `reviewer` V1.30, then V1.31, each time on frozen copies from before and after the item (`.venv/tmp/review/snapshot-v130/`, `snapshot-v131/`), because the builder was editing the same files for its next item, and each time with its own count written down before it read the builder's text.
+
+**Review of V1.30: right, no *must*.** The 58 can be redone from the table and the paragraph alone. Three wordings are loose: the reason why the address counts nothing does not tell it from the wordmark; "every text the film itself sets" is wider than what is counted; and the script table sets the wordmark of beat 3 bold against its own legend, so a count by the legend gives 44 where 43 is right. Checked by the main agent in the plan's text; the plan check reads that bold (`scripts/check-plan.mjs` line 154), so the item says to try the change on a copy first. New item V1.36.
+
+**Review of V1.31: right in substance, one *must*, wording only.** The reviewer's own table of holds gives the same decision. But the reason says "none has time to give" and "time is left over in two places only", and the builder's own table shows four more texts with 18 to 30 frames over. By groups, 227 frames could be given up, 198 of them in beats 4 to 6. And one candidate was not named: a cut of 37 to 40 s, the only shorter one that needs no word cut. It cannot be judged before the pictures exist, so 45 s stands for now; the row should say that the sum, too, is on trust until the animatic. New item V1.37; notes on V3.3 and V3.6 (there also: R1's "4.2 times" is 3.4 since V1.13).
+
+**Decided, and why:** two items and not one, and not notes on V1.11. V1.11 has been cut twice because notes piled up on it. The two corrections are in different sections of the plan and come from different reviews, and each is a few sentences: small enough to be done cold, one at a time. Each stands right after the item it corrects, so both come before V1.33. Nothing dated was rewritten: the decision-log row and the paragraphs that repeat the sentence stay, and V1.37 corrects them by adding.
+
+**State:** 36 of 117 video items done, plan v1.37. `npm run check` passes with 1077 plan checks and 13 tests, pytest with 55. Six tracked documents changed and uncommitted at `2fbbd17`; nothing under `src/`, `tests/` or `app/`. Both agents stopped, nothing running. V1.32 is not yet reviewed.
+
+**Next:** V1.36, then V1.37, then V1.33. The reviewer has V1.32 to check.
+
+## 2026-11-29, checkout `leadsense-video-core`: V1.32, the opening confirmed word for word
+
+**Asked:** the `builder` got item V1.32 and only that, as its second item of the round: the first of the three parts of O2. For each of the five texts of beats 1 to 3, confirm it as it stands with a reason, or send it back as a new item. The item decides and writes; it changes no word. The size was checked first: five decisions, three with their reasons on record already, one row. It was not split.
+
+**Looked at:** the five texts in `saas-video/src/timeline.ts`; rows C7, C9, C12 and C13 of plan 6; the three cold reads; the decisions of V1.24 and V1.27; rows 8 and 17 of the review of cut v0.3; the notes on V1.11 that the item names.
+
+**Decided: all five confirmed, none sent back.**
+- "Your next lead / is a GitHub issue." It says in the first line what a lead is, which is true of every lead the product finds (C9), and no reader heard a promise in it.
+- "It's buried." Two words about the viewer's world, which claim nothing of the product (C12).
+- "Finding it / is slow work." Read cold, "it" is the issue, the line says that finding it by hand takes long, and it holds no promise of pay and no unit (C13).
+- "LeadSense". The product's name as the product writes it. It states nothing and has no row of its own.
+- "Keep your opportunity radar on." The product's own sentence, copied from its page; in the film the brand's line under the name (C7).
+
+**What was weighed, and how it came out:**
+- "Lead" was a possible customer first for all three readers. The third was put right inside the same line, the second at the caption of beat 5. V1.27 accepted this with its reason; a third reading bears it out and adds nothing.
+- The side reading of the third line, "work comes in slowly", lasted a moment. The reader put it right alone, and it is no claim about the product. The line stays.
+- The item asked how to confirm the third line unread. The third cold read is that reading, so the question no longer stands. It is one reader, and text; the frames are read at V3.8.
+- "It" in the second and third lines is the lead, the issue, for both readers who were asked.
+- "Opportunity" beside "lead": both are the product's words for the same rows of its page, and "opportunity" is the plainer one. The clash a reader once felt was with "gig", which is gone.
+
+**Found on the way:** row C13 of the plan still said "In the words it has now it has not been read cold". The reading had been recorded in the list, not in the plan. So the plan did need a clause: C13 says what the reader found, and C9 and C7 got a sentence each as well. No mark changed.
+
+**Written:** one row in the decision log; row 3 of the first cold read closed for its first half (why an issue counts as an opportunity stays with V10.8); rows 1 and 2 of the third cold read closed; a line on V1.11; V1.32 ticked; the progress line, the phase table, a log row. Plan v1.36: the three clauses, the version line, the "Next gate" row. The root checklist: a new "Last updated" paragraph, the two counts, a bullet for V1.32.
+
+**Not done here, on purpose:** O2 is not ticked; V1.11 does that after V1.33 and V1.34. The tagline's second showing, on the end card, is confirmed with beat 7 in V1.34.
+
+**Standing parts of the walkthrough, checked:** sections 2, 7 and 8 say nothing that this changes. Two lessons added to section 6.
+
+**Not changed:** anything under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`; `PREFERENCES.md`. Nothing rendered, no network, no git command that writes.
+
+**State:** 36 of 115 items done, next V1.33 (O2 for the texts of beats 4 and 5). Plan v1.36. `npm run check` and pytest pass; the numbers are in the builder's report, `.venv/tmp/review/v132-builder-report.md`. Not yet reviewed. Commits are the owner's. Nothing running.
+
+## 2026-11-29, checkout `leadsense-video-core`: V1.31, O1 decided: 45 seconds and seven beats stay
+
+**Asked:** the `builder` got item V1.31 and only that, as its first item of a new round: decide owner decision O1, the film's length and shape. Design is the agent's since O12. The item decides and writes; it changes no length and no frame. It stayed small and was not split.
+
+**Looked at:**
+- The cut, text animatic v0.9, which the main agent had rendered: its 1350 frames compared file by file (`.venv/tmp/v131/runs.py`). Every stretch of five or more identical frames is a line at rest or a frame without words, and each agrees with the timing file to the frame or within two. Frames 705, 815 and 1349 by eye: a caption alone on an empty canvas, a frame with no words, the end card.
+- `saas-video/src/timeline.ts`: the seven beat lengths and the four frames of each of the fifteen texts; the sums from it by a script (`.venv/tmp/v131/sums.mjs`).
+- The reading-time table of plan 5, the storyboard of plan 9.
+- The review of cut v0.3 (rows 9, 14 and 18), the review of v0.1, and the three cold reads.
+
+**Found, beat by beat** (hold against what the reading rule needs, in frames):
+- Beat 1, 120 frames: the hook 72 of 66.
+- Beat 2, 150: 45 of 45, and 52 of 48.
+- Beat 3, 105: the tagline 62 of 62. Read as one text with the wordmark it would need 80; the rule as written does not ask for that (V3.3).
+- Beat 4, 195: 80 of 50, and 62 of 62.
+- Beat 5, 240: the caption 200 of 76, the label 52 of 45.
+- Beat 6, 330: 188 of 56, and 74 of 45.
+- Beat 7, 210: the headline 57 of 56, the address 80 of 62.
+
+Nothing is short. Three texts have no frame to spare and one has one. Time is left over in two places only: under the first captions of beats 5 and 6, 124 and 132 frames past the rule. In the cut those captions stand alone on an empty frame for 114 and 190 frames. In the film that is where the chips, the skill list, the three matches and the gauge are shown, and the table, the cards that count and the sort.
+
+**Decided, and why:** O1 is kept, a 45 s master in seven beats. No text is short of time and none has time to give, and each of the three cold readers could say from these texts what the product does, who it is for and what to do next. Whether the pictures of beats 5 and 6 need 240 and 330 frames cannot be judged on a cut of words; the animatic judges it (V3.3, V3.5, V3.6) and gate G3 locks the lengths of the single beats. So O1 fixes the sum, 1350 frames, and the number of beats, and leaves the parts to their gate.
+
+**Not taken:**
+- 30 s. The holds the rule asks for are 675 frames and the entrances, exits and swaps 242: 917 frames, 30.6 s, for the words alone, before a picture acts or a beat hands over. It would cost a beat, and the only beats with time to give are the film's proof.
+- 60 s. Nothing is short, so the seconds would go to new lines. What the readers asked for the product cannot back today, or it is the owner's to say; each new line is one more claim that waits for a product fix.
+- Six beats, four ways. Without the reveal the name comes at 0:41, not 0:09. The hook and the problem as one beat is a new name for the same 270 frames. Beats 4 and 5 as one puts three captions and the label into one beat. Beat 7 without its headline takes back V1.14.
+
+**What it costs:** eleven seconds stay with the dashboard on trust until the animatic. A track with another tempo (O3, the owner's) re-times the beats at G3; if that cannot be done inside 45 s, O1 is opened again as a revision.
+
+**Written:** one row in the decision log of `saas-video/TODO.md`; O1 ticked there; V1.31 ticked with the evidence; the progress line, the phase table, a log row. `saas-video/PRODUCTION_PLAN.md` v1.35: the O1 row of section 17, the version line, the "Next gate" row. The root checklist: a new "Last updated" paragraph, the two counts, which decisions are answered, a bullet for V1.31. The plan check asks nothing more of a ticked decision.
+
+**Standing parts of the walkthrough, checked:** sections 2, 7 and 8 say nothing that this changes. Three lessons added to section 6.
+
+**Not changed:** anything under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`; `PREFERENCES.md`. Nothing rendered, no network, no git command that writes.
+
+**State:** 35 of 115 items done, next V1.32 (O2 for the texts of beats 1 to 3). Plan v1.35. `npm run check` and pytest pass; the numbers are in the builder's report, `.venv/tmp/review/v131-builder-report.md`. Not yet reviewed. Commits are the owner's. Nothing running.
+
+## 2026-11-29, checkout `leadsense-video-core`: two items for each agent; the third cold read; V1.35 reviewed, right
+
+**Asked:** the owner said to assign tasks to the two agents, and gave a new rule: "Instead of one task each, we are going to assign two tasks each. Whenever a task gets a little too big, just split it into multiple ones and add them to to-do."
+
+**The rule, and how it is read:** it is in `PREFERENCES.md`, section 4, in place of "one task at a time". Each agent gets two list items in a round, one after the other and never both in one brief; the second is sent when the main agent has checked the first against the files. The size of each is looked at before it is sent. Two is the most, not a number to fill.
+
+**The round, announced to the owner before anything was sent:** `builder` V1.35, then V1.30 (both small, documents only, so neither was split; their entries are below). `reviewer` a cold read of the film's fifteen texts, then the check of V1.35. V1.30 waits for its review: the reviewer's two were taken.
+
+**The cold read.** A new conversation's agents have read nothing, so the reviewer's first turn was the reading: no tools, no brief, the fifteen texts by scene and eleven questions. Text and not frames, because the animatic shows only these words and its frames name the project in a corner. Found: "Finding it is slow work." carries no promise of pay and no unit; "Best matches first." was read as an order by the score, and the picture expected was a list that sorts itself, which is the picture planned. Stumbles: "lead" as a possible customer first (known, accepted in V1.27); "Comfort score" not tied to "matches"; "every" read as all of GitHub (known since the claims check, the product searches one fixed word); "4 / 5" as two numbers, partly my doing: the text I gave wrote the row break and the figure's slash with the same sign. No *must*. Recorded as a table under V1 in `saas-video/TODO.md`, with notes on V1.32, V1.33, V1.34, V1.11, V3.8 and V2.6.
+
+**The review of V1.35.** The builder went on to V1.30 in the same files, so the reviewer read frozen copies (`.venv/tmp/review/snapshot-v135-before/`, `snapshot-v135/`). Facts first, from the code and the installed packages, then the row. Right, no *must*, one *like*: the note on V10.8 said that `uvicorn --env-file .env` would put a telemetry address from the product's `.env` into the environment. It would, and the API would then not start, because the product's settings refuse a key they do not know. Checked: `app/core/config.py` line 24 sets no `extra`. Recorded as a table under V1 and a note on V10.8; the log row of V1.35 is left as written. The reviewer's look at the packages also met `fastapi-cloud-cli` with two outside addresses of its own, never imported by the product: a note on product item S21.
+
+**Checked by the main agent:** after V1.35 and after V1.30, `npm run check` and pytest run again, the plan's changed lines read character by character, the count of words redone by hand (43 + 12 + 3 = 58).
+
+**State:** 34 of 115 video items done. Six tracked documents changed and uncommitted at `2fbbd17`; nothing under `src/`, `tests/` or `app/`. Both agents stopped, nothing running.
+
+**Next:** V1.31 (O1: 45 seconds and seven beats), then V1.32. The reviewer has V1.30 to check.
+
+## 2026-11-29, checkout `leadsense-video-core`: V1.30, how the film's 58 words are counted
+
+**Asked:** the `builder` got item V1.30 and only that, as its second item of the round: write into plan 5 how the film's words are counted, as it is done today, and check the count. Nothing about the film to decide. The plan and the list only. It stayed small and was not split.
+
+**Looked at first:**
+- The script table of plan 5: seven rows, a last column "Words" with the parts ("2 + 5", "6, then 1 + 5 + address"), and under it "Total: 58 words ... 7, 7, 6, 9, 9, 8 and 12 (the address is not counted)".
+- `LINES` in `saas-video/src/timeline.ts`: fifteen texts, the wordmark and the tagline each twice (beats 3 and 7), the label "Comfort score 4 / 5", the address.
+- The notes on V1.11 that speak of the total, and row 5 of the review of V1.10, which had asked for the rule.
+- The plan's history (`git log` and `git show`, read only): the cell of beat 7 was "5 + 1 + address", then "5, then 1 + the same 5 + address", and is "6, then 1 + 5 + address" since V1.14.
+
+**Then run** (`.venv/tmp/v130/count.mjs`, output in `count.log` beside it): a script imports `LINES`, counts each text, and reads the last column of the plan's table. Per text: 7; 2, 5; 1, 5; 4, 5; 6, 3; 5, 3; 6, 1, 5, 0. Per beat: 7, 7, 6, 9, 9, 8, 12. Total 58. Every cell of the table holds the same numbers in the same order. By spaces alone the fifteen texts hold 61: the label is five that way and the address one.
+
+**Found:** two rules were in the documents, and they give the same sum. The plan's table counts the end card's wordmark again (1) and the address not at all. The count in the review of V1.10, repeated in a note on V1.11 and in this item's own text, took the address as one word and the end card's wordmark as none. One for one: 50 then, 58 now, either way. The table's rule is the one the plan states in words, and it treats the wordmark and the tagline alike; since V1.14 the tagline is counted a second time, so the other rule would count one half of the end card's lock-up and not the other.
+
+**Decided, and why:** the rule written down is the table's. It is how the count is done in the plan today, which is what the item asks for; it needs no number to move; and it is one rule, not two. The other count is named where it stands (the review row, the note on V1.11), not rewritten. The table itself is unchanged: its column shows the parts and the "Total" sentence the seven sums, so a second set of sums would only be a second place to drift.
+
+**Written into plan 5:** one paragraph, "How the words are counted", under the "Total" paragraph. Every text the film itself sets counts, each time it is shown. A word is what stands between two spaces. The wordmark is one and the tagline five, both counted twice. The label counts three, "4 / 5" as one. The address counts nothing. Text inside the picture of the dashboard is not counted. The nine headlines and captions hold 43, the wordmark and the tagline 12, the label 3. The 58 run over all fifteen texts of the reading-time table, the three it does not call script lines among them.
+
+**The plan check:** nothing holds the column or the total. Read: the check holds each wording of the reading-time table to the script table and never reads the timing file. Run on a copy: "Total: 99 words" and a cell changed to "4 + 9" pass with every check. No check was written; V3.10, which already names the word total in its files, has a note with what the check needs.
+
+**In the list:** V1.30 ticked with the rule, the counts and what was run; row 5 of the review of V1.10 closed by adding to its last cell; one line on V1.11 and one on V3.10; the progress line, the phase table, a log row. The plan is v1.34 (the version line, the "Next gate" row). The root checklist has a new "Last updated" paragraph, the two counts and a bullet for V1.30.
+
+**Standing parts of the walkthrough, checked:** nothing in sections 2, 7 and 8 speaks of the count. Two lessons added to section 6.
+
+**Not changed:** anything under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`; `PREFERENCES.md`. Nothing rendered, no network, no git command that writes.
+
+**State:** 34 of 115 items done, next V1.31 (O1: 45 seconds and seven beats). Plan v1.34. `npm run check` and pytest pass; the numbers are in the builder's report, `.venv/tmp/review/v130-builder-report.md`. Not yet reviewed. Commits are the owner's. Nothing running.
+
+## 2026-11-29, checkout `leadsense-video-core`: V1.35, the framework's telemetry named in row C21, and one host counted once
+
+**Asked:** the `builder` got item V1.35 and only that: two small additions to row C21 of the video plan, the row behind the film's last line, "It runs on your own machine." Both came from the review of V1.29. Nothing to decide; the plan and the list only. It stayed small and was not split.
+
+**Looked at first, in this checkout** (read):
+- The installed FastAPI 0.142.2. `fastapi/applications.py` lines 1033 to 1044: tracing, metrics, logs and `auto_configure` are on unless the app passes a `telemetry` argument. `fastapi/telemetry/_runtime.py` lines 42 to 50: the address comes from `OTEL_EXPORTER_OTLP_ENDPOINT` or the one for traces, metrics or logs. Lines 94 to 111: with no address, or with `OTEL_SDK_DISABLED=true`, it returns before an exporter is imported. Lines 141 to 148: with an address it makes one exporter each for spans, metrics and log records. Lines 213 to 222: all this happens when the app starts up, not when it is imported.
+- `app/main.py` lines 31 to 36: no `telemetry` argument. Nothing under `app/`, `frontend/`, `tests/` or `alembic/` names it.
+- `app/core/config.py` line 24 reads `.env` through pydantic-settings, which takes the file's values for the settings and writes nothing into the environment (`pydantic_settings/sources/providers/dotenv.py` lines 12 and 85).
+- `requirements.txt` (a UTF-16 file): `fastapi==0.142.2` at line 18, eight `opentelemetry` packages at lines 36 to 43, the OTLP exporter among them. All installed.
+
+**Then run, with nothing sent and no address set** (`.venv/tmp/v135/facts.py`, output in `facts.log` beside it): the socket calls and the name lookups were replaced by functions that log and raise. The app was imported, then its start-up, `GET /health`, `GET /` and its shutdown were driven in process, with no server and no port. Both requests answered 200. No exporter and no provider was made, no exporter or SDK module was imported, no thread was left, and no connection or lookup was attempted. With an address set it was not run; the item forbids setting one.
+
+**Found:** nothing is sent with no address set, so the item went on as written. One thing its text did not have: "the product's `.env` cannot set it" is true of the way the README starts the API (`uvicorn app.main:app --reload`). The server has an option, `--env-file`, that loads a file into the environment (`uvicorn/config.py` lines 352 to 356). The row says "as the README starts the API"; the option's name is on V10.8.
+
+**Written into row C21:** two sentences before "Not read". The telemetry is on by default and not turned off; it sends nothing unless an OTLP address stands in the environment the API is started in; with one set, traces, metrics and logs of the API's own requests go to that address; the product's `.env` cannot set one as the README starts the API; run with none set, read with one set; so the four hosts stand. And where the help pages' hosts are listed: `fonts.googleapis.com` "is the same host as (3) above, so the help pages add two hosts, not three". The row's mark stays "Yes"; the four hosts and the headline are unchanged.
+
+**Decided, and why** (wording only): "Not read: what else the installed packages do by themselves" stays beside the new sentences, word for word. The item allowed "in place of or beside". It is still true of everything but the telemetry, and taking it out would say more was read than was.
+
+**In the list:** V1.35 ticked, with what was read and what was run; rows 1 and 2 of the review of V1.29 closed by adding to "After checking"; one line on V10.8 (what the description may say, the variable's name, what switches it off); the progress line, the phase table, a log row. The plan is v1.33 (the version line, the "Next gate" row). The root checklist has a new "Last updated" paragraph, the two counts and a bullet for V1.35.
+
+**Standing parts of the walkthrough, checked:** section 2 says `app/core/config.py` "reads `.env`", which is true; section 8 starts the API without `--env-file`, as the README does; section 7 is about the tests, which did not change. Nothing there became untrue. Three lessons added to section 6.
+
+**Not changed:** anything under `saas-video/src/`, `saas-video/tests/`, `app/`, `frontend/` or `tests/`; `PREFERENCES.md`; product items S21 and S4, which have their notes. Nothing rendered, no network, no git command that writes.
+
+**State:** 33 of 115 items done, next V1.30 (how the 58 words are counted). Plan v1.33. `npm run check` and pytest pass; the numbers are in the builder's report, `.venv/tmp/review/v135-builder-report.md`. Not yet reviewed. Changed and uncommitted at `2fbbd17`: the plan, the list, the three root documents, and `PREFERENCES.md` from before this item; commits are the owner's. Nothing running.
+
+## 2026-11-29, checkout `leadsense-video-core`: the environment set up
+
+**Asked:** the owner said to read `PREFERENCES.md` and work by it, asked for the progress, and then said to set up the environment ("we are going to speed things up").
+
+**Done, all inside the repository, nothing tracked changed but this entry:** `PREFERENCES.md` read (74 lines, 11 sections, nothing new, not edited). `.venv` built with Python 3.15.2 and `requirements-dev.txt`; `npm ci` in `saas-video/` (338 packages, Node 26.13.1, npm 11.20.0); the renderer's browser fetched with `npx remotion browser ensure` into `saas-video/node_modules/.remotion/` (459 MB), so the first render does not wait for it. The exports are those of the walkthrough, section 8, with `HOME` under `.venv/tmp` for `pip` as well.
+
+**Baseline, at commit `2fbbd17` with a clean tree:** `pytest` 55 passed; `npm run check` passed with 1044 plan checks and 13 tests. Both are the numbers the `-base` checkout ended on.
+
+**Not done:** nothing was rendered (`saas-video/out/` does not exist here), no agent was started, no item was begun. Progress as told to the owner: video 32 of 115, product 11 of 76, together 43 of 191 items.
+
+**Next:** V1.35, on the owner's word.
+
 ## 2026-11-29, checkout `leadsense-video-base`: the chat wrapped up
 
 **Asked:** the owner said to close or delete whatever might be running in the background, to start wrapping up the chat, and to fulfil any promises left.

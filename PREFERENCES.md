@@ -4,7 +4,7 @@ Every rule and preference the owner has given for this project, in one place. An
 
 Each rule has the date it was given and, where the owner's words left room, how it is read. The owner's own words win over this file.
 
-Last updated: 2026-11-29 (checkout `leadsense-video-base`).
+Last updated: 2026-11-29 (checkout `leadsense-video-core`: two tasks for each agent in a round, section 4).
 
 ## 1. Replies
 
@@ -23,7 +23,7 @@ Last updated: 2026-11-29 (checkout `leadsense-video-base`).
 
 - **Never a large or multi-part task in one turn.** Split it into small items in the todo list and do one per turn; the rest waits for later turns. (2026-11-27, restated 2026-11-28.)
 - **If an item grows while it is being done, split it:** the rest becomes a new item with the next free number, placed right after, and only the first part is done. (2026-11-28.)
-- **A task that is even a little too big is split.** Whenever a task gets a little too big, it is split into several small ones; only one is done at a time, and the others are added to the todo list so that they can be done later. The bar is low on purpose: when in doubt, split. This holds before a task is started (cut it in the list first, then do the first part) as well as while it is being done. (2026-11-29: "whenever a task gets a little too big, split it into multiple small ones and do only one at a time. Add those small ones to to-do so that we can do it later.")
+- **A task that is even a little too big is split.** Whenever a task gets a little too big, it is split into several small ones; only one is done at a time, and the others are added to the todo list so that they can be done later. The bar is low on purpose: when in doubt, split. This holds before a task is started (cut it in the list first, then do the first part) as well as while it is being done. (2026-11-29: "whenever a task gets a little too big, split it into multiple small ones and do only one at a time. Add those small ones to to-do so that we can do it later." Said again the same day in `leadsense-video-core`: "Whenever a task gets a little too big, just split it into multiple ones and add them to to-do.")
 - **"Go ahead" means the item that was named,** nothing more. No heavy or long tasks. (2026-11-27.)
 - **Each item in the list can be done cold:** why, files, steps, tests, done when. (2026-11-27.)
 
@@ -31,7 +31,7 @@ Last updated: 2026-11-29 (checkout `leadsense-video-base`).
 
 - **Never more than two agents, ever.** The cap is on agents that exist, not on how many run at once. (2026-11-28, said several times.)
 - **The same two are reused** for all later work. No fresh pair per round, no third agent for a special job. Here they are `builder` (does one list item, the only writer of tracked files) and `reviewer` (independent check of one finished item, writes only under `.venv/tmp/review/`).
-- **Each has a role and one task at a time.** A task that gets too large is split into smaller items in the todo, and each agent takes one. (2026-11-28.)
+- **Each has a role and two tasks in a round.** "Instead of one task each, we are going to assign two tasks each" (2026-11-29, to speed things up; until then it was one task each, 2026-11-28). Read as: each agent gets two list items in a round, one after the other, never both in one brief; the second is sent when the first has been checked against the files. The size of each is checked before it is sent: a task that is a little too big is split into smaller items in the todo, and the agent takes the first part. Two is the most, not a number to fill with large tasks.
 - **Say first which task goes to which agent,** every round, in plain words. That list is information, not a promise. (2026-11-28.)
 - **The agent decides the task assignment.** "You can decide the task assignment" (2026-11-28): which item goes to which of the two agents, and in what order, is the main agent's to decide, inside every other rule here (two agents, one task each, the list's order unless there is a written reason). It is still announced before each round. Read as a delegation, not as an order to start: work starts when the owner says so.
 - **No new work for the agents until the owner says so** ("continue", or a named item). (2026-11-28.)
