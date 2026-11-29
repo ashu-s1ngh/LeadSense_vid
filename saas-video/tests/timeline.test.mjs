@@ -238,7 +238,10 @@ const MUST_FAIL = [
 ];
 // Lines that make neither claim and must go on passing.
 const MUST_PASS = [
-  "Finding it is unpaid work.", // in the script; about the search (C13)
+  // The third line up to cut v0.8. "Unpaid" is another word than "paid". It
+  // left the script for what a reader heard in it (todo V1.24), which no
+  // list of words sees.
+  "Finding it is unpaid work.",
   "Work that fits your stack.",
   // The two compounds of ALLOWED, also typed with a no-break hyphen.
   "Duplicate-free.",
@@ -305,9 +308,16 @@ test("the words promise only what the product does", () => {
   // Plan 6, claim C9: the hook says "lead", the product's word for an issue
   // it has found. The product cannot know whether an issue is paid, and the
   // repository has no licence file: no line holds a banned word (above).
+  // Since todo V1.26 the hook also says what a lead is: an issue.
   const hook = LINES.find((l) => l.beat === 1 && l.role === "headline");
-  assert.equal(hook.text, "Your next lead is already on GitHub.");
-  assert.deepEqual(hook.rows, ["Your next lead", "is already on GitHub."]);
+  assert.equal(hook.text, "Your next lead is a GitHub issue.");
+  assert.deepEqual(hook.rows, ["Your next lead", "is a GitHub issue."]);
+  // Plan 6, claim C13: the second headline of beat 2 names the cost of the
+  // search and says nothing about pay. "Unpaid" was heard as a promise that
+  // what is found is paid; "hours" gave a unit to hold the hourly check to.
+  const third = LINES.filter((l) => l.beat === 2 && l.role === "headline")[1];
+  assert.equal(third.text, "Finding it is slow work.");
+  assert.deepEqual(third.rows, ["Finding it", "is slow work."]);
   for (const line of LINES) {
     assert.deepEqual(
       banned(line.text),
@@ -556,7 +566,7 @@ test("no two lines are ever seen in the same place", () => {
 
 test("the three swaps are one push each", () => {
   const swaps = [
-    ["It's buried.", "Finding it is unpaid work.", 22],
+    ["It's buried.", "Finding it is slow work.", 22],
     ["Checks GitHub every hour.", "Skips what you've already seen.", 14],
     ["Every lead in one dashboard.", "Best matches first.", 14],
   ];

@@ -2,7 +2,7 @@
 
 A guide to how the project works, why it is built this way, and what was learned while working on it. Updated with every task. Dated history is in `PROJECT_JOURNAL.md`; open work is in `TODO_CHECKLIST.md`.
 
-Last updated: 2026-11-28, checkout `leadsense-video-next` (product video: V1.14 done, the last headline says where the product runs and is no longer the tagline, the end card has no verb, the address stands a little longer; text animatic v0.8). Before that: 2026-11-28, checkout `leadsense-video-next` (product video: V1.19 done, the film's line draws the outline of the dashboard window, the fixed chart is out of the film, and the film waits for one product fix fewer). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.18 done, six pictures that showed more than the product does are decided: two dropped, one redrawn, two kept, the chart split off). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.17 done, the plan's list of claims says what the product does today and which product items the film waits for). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.16 done, lines fade out instead of popping and no frame before the end card is empty). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.13 done, the caption over the dashboard says what the viewer gets). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.12 done, the film's first line no longer promises paid work). Before that: 2026-11-28, checkout `leadsense-video-dev` (product video: the owner handed the design decisions to the agent; review by a subagent and tests planned as items; V1.6 done, a line that replaces another now pushes it out; V1.8 done, the video's timing file has tests; V1.7 done, headlines break between phrases; V1.9 done, two subagents reviewed the text animatic; V1.10 done, the plan's rules and tables agree with the script). Before that: 2026-11-28, checkout `leadsense-video-alt` (product video: text animatic made, item V1.4; second round of research written into the plan and the todo list). Before that: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
+Last updated: 2026-11-29, checkout `leadsense-video-base` (product video: V1.29 reviewed, right; the review found that the installed FastAPI has telemetry on by default, silent unless an address is set; new small item V1.35, which is next; 32 of 115 items; text animatic v0.9). Before that: 2026-11-29, checkout `leadsense-video-base` (product video: V1.29 done, two corrections of fact in the plan's row behind "It runs on your own machine.": the GitHub search passes no headers of its own and the library adds four, none a token or a login; the API's two help pages load from outside hosts when a person opens them, and the product never does; nothing in the film changed; next is V1.30; 32 of 114 items; plan v1.31; standing parts checked: section 4 says the help pages are open, the threat model names the Tailwind CDN and item S17; both are true as written, nothing changed). Before that: 2026-11-29, checkout `leadsense-video-base` (the owner's rule on task size said again with a lower bar, in `PREFERENCES.md` section 3; product video: V1.11 cut into six small items before it was started, V1.29 to V1.34; next is V1.29; 31 of 114 items; text animatic v0.9). Before that: 2026-11-29, checkout `leadsense-video-base` (product video: V1.28 reviewed, right, four small notes for V2.9, V10.3, V5.10 and V1.11; next is V1.11; 31 of 108 items; text animatic v0.9). Before that: 2026-11-29, checkout `leadsense-video-base` (product video: V1.28 done, documents only: the plan's storyboard, claims register and work list now show the cursor setting the dashboard's sort, "Highest score", with the rows changing places, and no longer the filter; nothing in the film changed; next is V1.11; 31 of 108 items; plan v1.29; text animatic still v0.9; standing parts checked: sections 1, 2, 7 and 8 do not describe that scene, nothing to change). Before that: 2026-11-29, checkout `leadsense-video-base` (product video: V1.25 reviewed, right, three small notes for V1.28, V3.8 and V1.11; next is V1.28; 30 of 108 items; text animatic v0.9). Before that: 2026-11-29, checkout `leadsense-video-base` (product video: V1.25 done, a decision and no change to the film: the caption "Best matches first." stays and the cursor is to set the dashboard's sort, "Highest score", not its filter; "Comfort score" and "matches" both stay; a new item V1.28 writes the picture into the storyboard and is next; 30 of 108 items; plan v1.28; text animatic still v0.9; standing parts checked: file map, sections 7 and 8, nothing to change). Before that: 2026-11-29, checkout `leadsense-video-base` (product video: V1.26 reviewed, right, one small note for V3.10; next is V1.25; 29 of 107 items; text animatic v0.9). Before that: 2026-11-28, checkout `leadsense-video-base` (product video: V1.26 done, the new opening is in the film: "Your next lead is a GitHub issue.", "It's buried.", "Finding it is slow work."; plan, timing file, tests and a new cut; 169 of 1350 frames differ from the cut before, all inside the two changed lines; next is V1.25, one caption; 29 of 107 items; text animatic v0.9). Before that: 2026-11-28, checkout `leadsense-video-base` (product video: V1.27 reviewed, right, no findings; next is V1.26, which puts the new opening into the film; 28 of 107 items; text animatic v0.8). Before that: 2026-11-28, checkout `leadsense-video-base` (product video: V1.27 done, the opening decided again after its second cold read: the third line will read "Finding it is slow work.", the first line stays as decided, and what it leaves of the first misreading is accepted; the item that changes the words, V1.26, is rewritten and is next; the film still has the old words; 28 of 107 items; text animatic v0.8). Before that: 2026-11-28, checkout `leadsense-video-base` (product video: V1.24 reviewed, with a cold read of the new opening; the decision is sound, and five findings are a new item, V1.27, which comes before the words are changed; 27 of 107 items; text animatic v0.8). Before that: 2026-11-28, checkout `leadsense-video-base` (product video: V1.24 done, the film's first and third lines are decided after the cold read and both get new words; the change itself is the next item, V1.26, and the film still has the old words; text animatic v0.8). The entries between this one and the next are in the journal and in the lessons below (V1.15 and V1.20 to V1.23). Before that: 2026-11-28, checkout `leadsense-video-next` (product video: V1.14 done, the last headline says where the product runs and is no longer the tagline, the end card has no verb, the address stands a little longer; text animatic v0.8). Before that: 2026-11-28, checkout `leadsense-video-next` (product video: V1.19 done, the film's line draws the outline of the dashboard window, the fixed chart is out of the film, and the film waits for one product fix fewer). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.18 done, six pictures that showed more than the product does are decided: two dropped, one redrawn, two kept, the chart split off). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.17 done, the plan's list of claims says what the product does today and which product items the film waits for). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.16 done, lines fade out instead of popping and no frame before the end card is empty). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.13 done, the caption over the dashboard says what the viewer gets). Before that: 2026-11-28, checkout `leadsense-video-work` (product video: V1.12 done, the film's first line no longer promises paid work). Before that: 2026-11-28, checkout `leadsense-video-dev` (product video: the owner handed the design decisions to the agent; review by a subagent and tests planned as items; V1.6 done, a line that replaces another now pushes it out; V1.8 done, the video's timing file has tests; V1.7 done, headlines break between phrases; V1.9 done, two subagents reviewed the text animatic; V1.10 done, the plan's rules and tables agree with the script). Before that: 2026-11-28, checkout `leadsense-video-alt` (product video: text animatic made, item V1.4; second round of research written into the plan and the todo list). Before that: 2026-11-27, checkout `leadsense-video` (product video: project set up, whole production planned in `saas-video/PRODUCTION_PLAN.md`). Before that: eighth pass (base commit `9819002`; test harness, S1, S14, S2, S3, S5 and S6 done; independent test run merged in).
 
 ## 1. What LeadSense does
 
@@ -288,6 +288,182 @@ What was done: where one line of text replaces another, the two used to lie on t
 - **Work the geometry for the awkward case.** With two captions of equal height, almost any travel distance works. With one row leaving and two rows arriving, the shortest safe distance shows the new line inside the window before the swap starts. The rule was written for the awkward case: travel the whole window.
 - **Logic out of the component, so it can be tested.** "Where is this line at frame f" used to be arithmetic inside the drawing code. It is now one function in a file with no JSX. The component got shorter and the next item can test the function without rendering anything.
 - **Say what frames cannot tell.** The push is proven not to overlap. Whether it feels right at speed is not proven, and the item says so.
+
+### Lessons from the review of V1.29 (2026-11-29)
+
+What was done: the second agent checked two corrections of fact in the row behind "It runs on your own machine." It had read the code and the installed packages on its own first.
+
+- **"Not read" is an honest sentence, and a to-do.** The row said it had not read what the installed packages do by themselves. That was true, and it kept the row from being wrong. It also marked the one place where something was waiting to be found: the web framework's own telemetry, on by default. Treat every "not read" in a claim as an open question with an owner.
+- **A correction to the lesson below this one.** It says three more hosts are loaded if someone opens a help page. Two are new (`cdn.jsdelivr.net`, `fastapi.tiangolo.com`); the third, `fonts.googleapis.com`, is already one of the product's four. When two lists share an entry, say so, or the reader adds them up.
+- **Refuse the network, then run the real code.** Both agents ran the product's own function with connections blocked and looked at the request it had built. That shows what would be sent without sending it, and the log proves nothing left the machine. It is how "the product passes no headers" and "the library adds four" could both be seen.
+- **Defaults of a dependency are part of what the product does.** The app's own code never mentions telemetry. The pinned framework switches it on. "What does the product send?" has to be asked of the installed versions, not of the repository's files alone; it can change with an upgrade and nobody touches a line.
+- **The same slip lives in more than one document.** "No headers" was corrected in the video's plan and still stood in the product's own list (S4). When a wording is corrected, search every tracked document for it, not only the one being worked on.
+- **A finding beyond the item is a new small item.** The telemetry was not what V1.29 asked for. It became V1.35, added to the list, next in order; the round ended there.
+
+### Lessons from two more corrections of fact (2026-11-29, V1.29)
+
+What was done: the plan's note on what the product reaches outside was corrected in two places, after looking at what the code and its libraries really do.
+
+- **"The code sends none" and "none is sent" are different sentences.** The product passes no headers. The library under it adds four. A claim about what leaves the machine has to be made about the request, not about the lines one wrote.
+- **A request can be looked at without being sent.** The library's `connect` was swapped for a function that records the request and raises. The product's own function ran up to that point, so the request is the real one, and nothing touched the network. Blocking the socket calls as well costs three lines and proves it.
+- **A page can be read without a server.** The framework's help pages are built by plain functions. Importing the app and calling them gave the exact HTML, and the hosts in it.
+- **Keep two lists apart: what the product does, and what a person can make it do.** Four hosts are reached by the product itself. Three more are loaded only if someone opens a help page. Adding them to one list would have made "four" untrue or the headline look worse than it is; leaving them out would have hidden them.
+- **Line numbers travel badly.** The old note's lines were read in another checkout. Every number was looked up again here before it went into the record.
+
+### Lessons from cutting V1.11 a second time (2026-11-29)
+
+- **An item at the end of a phase collects notes.** Every item before it that could not settle something wrote "for O2" and moved on. Nine items later the last one held over twenty notes. Look at the size of the item that is next before starting it, not only at the size it had when it was written.
+- **Cut before starting, and leave the notes where they are.** The new items name the notes that belong to them; nothing is moved or rewritten, so the record of who said what stays whole.
+- **Cut along what can be finished alone.** Here: by beats, a handful of texts each. What only shows when all texts stand together is its own small item at the end.
+- **The owner's bar is "a little too big".** When in doubt, split, add the parts to the list, and do one.
+
+### Lessons from the review of V1.28 (2026-11-29)
+
+What was done: the second agent checked that the decision on the sort had reached every place in the plan. It had made its own list of those places first, from a copy frozen before the work.
+
+- **For a "change it everywhere" item, the reviewer's first job is its own list of "everywhere".** Made from the old text, before the new text exists. Then the check is a walk down a list, and what the item's steps missed shows up as places with no step: six here, of which two were worth a line.
+- **A search finds words, not meanings.** The item searched for "filter", "Score 4+" and "close up". The places it could not find were ones that implied the old picture without those words: a loop that returns to its start, a table "of six rows". Ask of each number near the change: what did it take for granted?
+- **Say whose numbers they are.** "The lead would stand ninth" is true with the film's made-up scores and the product's ordering; "as the product is today" it would stand last, because every score is 4. One clause, and the sentence was wrong in the one place written for a reader in a hurry.
+- **A question written into the plan should be one that has two answers.** "Do the rows that stay move as one group?" has one, once you look at where they go. The real question was how each row travels. Check a question against the picture before leaving it for a later item.
+- **The plan check counts a reference, it does not read it.** "Plan 14" for a row that stands in section 12 passed, because a section 14 exists. A passing check says the document is well-formed, not that a pointer points at the right thing.
+- **Old findings stay findings.** Two of the four were true before this item (the loop, the six rows). An item that changes a picture is the moment such things are seen; write them down on the item that will meet them, and do not fix them in passing.
+
+### Lessons from writing the sort into the plan (2026-11-29, V1.28)
+
+What was done: the decision of V1.25 (the cursor sets the dashboard's sort, not its filter) was written into every place of the video's plan and work list that described the scene. No code, no test, no render.
+
+- **A decision is not in the plan until every section says it.** The picture stood in the storyboard, the claims register, the research table, the kit, the checks, an owner decision and four items of the work list. The step list written with the decision named all but one section; the reviewer found the missing one. Write the step list, then search for the old words anyway.
+- **End a rewording with a search, and account for every hit.** After the edits, each remaining "filter" was put into one of four groups: history, the filter as a part of the page, what it does today, another meaning of the word. A hit that fits no group is a place that was missed.
+- **A picture can lean on a fix in more than one way.** B3, the time of a lead, was kept for the order of the list before the click. It is also behind the order after the click, among leads with the same score, because the page keeps ties in the order it was given. The lesson "Removing a reason is not removing a dependency" below was right and still one reason short.
+- **Put the number where the claim is.** "The order among equal scores" is abstract. "The lead the film has just scored would stand at place 24 and then at place 9, not 1 and 3" is what a viewer would see, and it is in the register row now.
+- **Do not leave a plan saying two things.** For one item the plan had a paragraph "decided, not yet in the table above". That was honest and it was a debt: this item's first job was to remove it.
+- **Keep the old title when an item is renamed.** The item for building the scene has a new title and a line with the old one, so that earlier notes that quote it can still be found.
+- **Say who ran what.** The two places of that lead come from two runs: the reviewer ran the app on a scratch database, the builder ran the page's script again on the order the reviewer found. The record says which half is whose.
+
+### Lessons from the review of V1.25 (2026-11-29)
+
+What was done: the second agent checked the decision on "Best matches first." This time it wrote down the facts before the decision existed, and judged the decision against them afterwards.
+
+- **Let the reviewer find the facts before it sees the answer.** While one agent decides, the other can read the product and write what it does, told not to open the documents being changed. Both work at once, nothing waits, and the review starts from its own ground. Here the builder's decision and the reviewer's facts agreed without either having seen the other, which is worth more than a reviewer nodding at a finished text.
+- **Ask for the three-way answer.** "Is this true: today, only once something else is fixed, or never as the thing is built?" That sorted the candidates at once: a caption about the filter could never be true, one about the sort can be, once scores differ.
+- **Running the page's own script beats reading it.** Both agents cut the script out of `frontend/index.html` and ran it in Node with made-up leads. That is how the order of equal scores came out, and that the film's followed row would stand at place 9 with today's ordering. Reading the sort function alone does not show it.
+- **A fact found for one question can matter for another.** The stored time is taken once, when the server starts (`app/db/models.py`, a value where a function was meant). It came up while checking a caption; it belongs to product item B3 and to anyone who wonders why "Newest first" looks arbitrary.
+- **A finding on an item that has not started goes onto that item.** Two of the three findings were about V1.28, the next item. They became notes at the end of V1.28 with the wording settled, not a new item in front of it. A new item is for work; these are corrections to instructions.
+- **The film's reading of a word is not the page's.** "Match" is the page's name for the number. The film uses "matches" for the leads that have a high one. Both are in the frame; a test of understanding has to accept both.
+
+### Lessons from deciding "Best matches first." (2026-11-29, V1.25)
+
+What was done: one caption of the film and the picture under it were decided, in the documents only. The film says "Best matches first." over the dashboard while a cursor sets a filter. The words stay; the cursor will set the dashboard's sort instead.
+
+| Question | Decided | Deciding reason |
+|---|---|---|
+| Caption and cursor | The caption stays; the cursor sets the sort to "Highest score", not the filter "Score 4+" | Two readers new to the project read the words as "sorted by the score". The page has that sort. A filter never puts anything first |
+| One word or two for the score | Two: "Comfort score" on the gauge, "matches" in the caption | They name two things, the number and the leads that have a high one. The page uses both words, and the film copies the page |
+| What the table holds after the click | All 24 leads by score; on screen 5, 5, 4, 4, 4, 4; the card stays 9, the count under the table "Showing 1–8 of 24" | A sort changes no count, so the numbers on screen cannot contradict the rows |
+
+- **When words and picture disagree, look at how the words were read before changing them.** The first thought was a new caption that says what a filter does. But two cold readers had already read the caption, and both read an order. Changing the picture to match that reading kept a tested line; a new line would have been untested, and both agents know the plan by now.
+- **A wrong picture can be the cheaper thing to change.** The caption is in the timing file, the tests and a rendered cut. The cursor's click is still only a row in the storyboard. The same fix costs a paragraph today and a rebuilt scene later.
+- **Run the product's own code, not a copy of its logic.** The page's script was cut out of `frontend/index.html` when the scratch script ran, and executed in Node with a small stand-in for the page and a written list of leads. No server, no browser, no network. It showed, row by row, what reading had only suggested: with the filter the count under the table changes, with the sort no count does, and equal scores keep the order they had.
+- **Removing a reason is not removing a dependency.** With the sort, the caption no longer needs the fix for the time of a lead (B3): a sort by score reads no time. It was tempting to strike B3 from the list of fixes the film waits for. But the control the cursor clicks reads "Newest first" until then, and that order is wrong today. The item stays on the list, with the reason corrected.
+- **Two words are not always two names for one thing.** "Comfort" and "match" looked like a slip. Held against the page, one names the number and the other the leads with a high number, and the page uses both. What settled it was where each word is seen, not which is nicer.
+- **Decide the content of a picture in numbers.** "The rows re-order" cannot be built or checked. "From 4, 2, 5, 3, 4, 1 to 5, 5, 4, 4, 4, 4; three stay, three leave, three come in" can, and it fixed what the sample list must contain.
+- **Keep one fallback, with its cost.** "Highest scores first." lost, but it fits the time and passes the word test, and the record says when it would be taken: if a reading of the frames shows "matches" is not understood.
+- **Say what is still untested.** The caption was read as words. Nobody has seen it with the picture it now gets. That is written in each place that names the decision, with the question for the next cold read.
+
+### Lessons from the review of V1.26 (2026-11-29)
+
+What was done: the second agent checked the change of the film's first and third lines and found it right, with one small note.
+
+- **A test can guard something by accident.** While a line had no frame to spare, the test of reading time also fixed its frames: any shift failed. Giving the line room, which is a good thing, took that guard away, and nothing said so. When a number stops being tight, ask what else was leaning on it.
+- **Find the edge, not just the hole.** The reviewer did not only show that a shifted line passes; it showed the first value that fails (the hook leaving at 99, not 100). That turns "there is a gap" into a size, and tells the later item what its test has to catch.
+- **Measure twice with different tools.** The row widths were measured by the builder's script and again by a reader the reviewer wrote itself, and the same method was run on the old frames, where it gave the old numbers. Agreement between two tools on the new and on the old is worth more than one tool run twice.
+- **The times of files are evidence of order.** "The old cut was rendered before the code changed" cannot be seen in the result. It can be seen in the file times, and the reviewer read them.
+- **Use the setup exports of section 8 as written.** This checkout was set up with `--no-cache-dir` but without `PIP_NO_CACHE_DIR=1`, and a pip cache and a Rust build cache appeared all the same (likely from a package built from source; not verified). With `HOME` inside the repository they landed inside it, which is what that export is for. They were deleted.
+
+### Lessons from putting the new opening into the film (2026-11-28, V1.26)
+
+What was done: the two lines decided in V1.24 and V1.27 went into the plan, the timing file, the tests and a new cut. It was the first item in a while that changed code, and the first render in this checkout.
+
+What the film's first three lines say now: "Your next lead is a GitHub issue." / "It's buried." / "Finding it is slow work." No timing changed.
+
+- **Render the old version first, and make that step one.** A fresh checkout has no film to compare with, and without git writes there is no way back once the timing file is changed. The old cut and its 1350 frames were made before any file was touched. Afterwards "what changed?" had an exact answer: 169 frames, in two runs.
+- **Say beforehand which frames may change, then count.** The item allowed frames 6 to 113 and 188 to 269. The comparison found 15 to 113 and 200 to 269. Smaller than allowed, and each end could be explained: the words that did not change rise first.
+- **Write down how you measured.** The earlier measurements of the headline rows gave numbers and no method. This time the item names the script, says what counts as a text pixel (anything that is not exactly the background), and checks the method against an old number that had not changed.
+- **A measuring tool can be twenty lines.** No image library is installed and none was added. The frame check already had a small PNG reader; the measuring script reuses it.
+- **Measure the film as well as the test picture.** The rows were measured on a review still and again on two frames of the finished cut. Same numbers. A still that agrees with nothing proves nothing.
+- **Prove the test on a copy, not on the real files.** The new assertions were run against five copies with wrong words or wrong breaks. Each failed with the message one would hope for. The real files were never broken to see it.
+- **When words change, grep for the old ones afterwards.** The old lines stood in an open item's spec and in a sentence that said "now reads". History keeps its words; anything that speaks in the present tense has to be brought up to date or marked "up to cut v0.8".
+- **Know where a tool puts what it downloads.** The renderer fetched its own browser on the first run. It went into `node_modules` inside the project folder, and the folders that stand in for the home and temp folders stayed empty of it. That was looked at afterwards, not assumed.
+- **An item that was written to be done cold can be done fast.** Ten steps, each with its command and its numbers, written the round before. Nothing had to be decided while the code was open.
+
+### Lessons from the review of V1.27 (2026-11-28)
+
+What was done: the second agent checked the second decision on the opening and found nothing wrong. Two rounds before, the same kind of item came back with five findings.
+
+- **What made the difference.** The item said what to decide and what only to write, named the evidence to answer, and forbade a third wording. The brief told the builder that changing its mind was fine and that the reason had to answer the reader, not repeat itself. And the builder wrote down what it did not know ("has not been read cold") in every place that names the line, so there was no sentence wider than the facts for a reviewer to find.
+- **A reviewer checks its own findings best.** The agent that wrote the five rows could say quickly whether each was closed truthfully. The brief told it that "no findings" is a good result and that this was the only round, which kept it from looking for a second layer.
+- **A cold reader is used up by reading.** After its first turn the reviewer knows the plan, and so does the builder. With two agents and no third, a line decided after the cold read cannot be read cold in the same conversation. Say so in the record and give the question an owner; a new conversation's first turn can take it.
+- **Commands in an item are claims too.** The steps of V1.26 name a still, its props and render flags that nobody has run. Both agents read them against the code and the installed tool; the item says "read, not run" until it runs them.
+
+### Lessons from deciding the opening a second time (2026-11-28, V1.27)
+
+What was done: the two new opening lines had been read by someone new to the project. One of them did harm that nobody had foreseen, and the other fixed only part of what it was meant to fix. Both were decided again. Nothing in the film changed; the change is still the next item, V1.26.
+
+The opening as it is decided now:
+
+| Line | In the film now | Decided | Why |
+|---|---|---|---|
+| First | "Your next lead is already on GitHub." | "Your next lead is a GitHub issue." (V1.24, kept) | It says what a lead is. A reader still pictures a possible customer first; that is accepted, because it comes from the word "lead", which is in the product's name. |
+| Third | "Finding it is unpaid work." | "Finding it is slow work." (V1.27; V1.24 had "Finding it takes hours.") | No word about pay. And no unit: "hours" made the reader measure "Checks GitHub every hour." against it, and the check sounded slow. |
+
+The first line needs 66 of its 72 frames, the third 48 of its 52. The reasons are in the decision log of `saas-video/TODO.md`.
+
+Changed since, in V1.26: the decided words are in the film (cut v0.9). The column "In the film now" shows the film as it was up to cut v0.8.
+
+- **A number in one line becomes the ruler for the next.** "Takes hours" was about the viewer. Seven seconds later the product said "every hour", and the reader measured one with the other. Before giving the viewer a unit, look at every later line that uses it.
+- **Do not let an unmeasured line weaken a true one.** "Hours" was a guess about the viewer's world. "Checks GitHub every hour." is a fact about the product. The guess made the fact sound poor. When two lines pull against each other, the true one keeps its words.
+- **Hold your own line to the rule you used on the old one.** "Unpaid" was taken out because a reader heard a claim in the contrast. "Hours" did the same: the contrast promised a product that is fast. The second case is harder to see because the line was one's own.
+- **Changing your mind needs a new reason, not a louder old one.** The first choice was made on how the line feels. The second was made on what a reader did with it. The record says both, and says which evidence came when.
+- **"Fixed" and "narrowed" are different words. Use the right one.** The new first line ended one misreading (a person) and left another (a customer). The row is closed as narrowed, with the reason why the rest is accepted, and the next reader can still find it.
+- **Some of a misreading belongs to the name.** The word "lead" is in "LeadSense". No first line can take it out of the film. Knowing that turned an open fault into a decision with a stated cost.
+- **A fallback you choose is as untested as the line it replaces was.** "Is slow work" has not been read by anyone new. That is written on the item that gives the wording its final yes, as a question to answer, not as a footnote.
+- **Read the code when you write down what a line claims.** "Every lead is a GitHub issue" is true of what the product finds. The API also takes a lead by hand, with any address. One sentence in the claim keeps it exact.
+- **Write a command only after reading what it runs.** The item for the change needed the command for a review picture. It was put together from the file that registers the picture and from the installed tool, and the item says it was not run.
+
+### Lessons from the review of V1.24 (2026-11-28)
+
+What was done: the second agent checked the decision on the film's opening. Before it was told anything it read the film's words with the two new lines in place. The decision held; the record around it did not, in one place. The findings are item V1.27, which is next and stands before V1.26.
+
+- **A new agent's first turn is a cold read that costs nothing.** In a new conversation neither agent has read a file. Before the reviewer got its brief it got only the words and seven questions, with no tools. That answered the builder's own doubt ("the new words reach the gate without a cold read") inside the two-agent rule. Text was enough here because only words had changed; frames still need V3.8.
+- **Ask in stages.** The first three questions were answered from the lines up to that point only. That is how the read showed that "lead" was the issue from line one and yet a customer was pictured first: one answer after the whole text would have hidden it.
+- **"Fixed" is a claim, and a test of it can fail.** The new hook did what it was chosen for and still left half of the misreading. The list would have closed the row when the words went in. A row from a reader is closed by a reader, or closed as "narrowed, the rest accepted" with the reason.
+- **Evidence that arrives after a decision goes before the work that builds on it.** The reviewer put the choice between "takes hours" and "is slow work" on the last item before the gate. That is after V1.26 has changed plan, code, tests and the cut. The new item stands before V1.26 instead: a decision costs a paragraph, a second change of words costs a cut.
+- **An item that "decides nothing new" must leave nothing open.** V1.26 left two things to the doer and hid a first step in step 7. Someone who works down a list cannot go back to "before step 4" without git.
+- **Say which reader read what.** The reader of the new words was also the reviewer of the decision, and it read text, not frames. Both are written next to the answers, so that nobody takes this for the cold read of the film.
+
+### Lessons from deciding the film's opening (2026-11-28, V1.24)
+
+What was done: a reader new to the project had misread the film's first line and heard a promise in its third. Both lines were decided. Nothing in the film changed; the change is the next item, V1.26.
+
+The decision, for a reader who needs it later:
+
+| Line | In the film now | Decided | Why |
+|---|---|---|---|
+| First | "Your next lead is already on GitHub." | "Your next lead is a GitHub issue." | "Lead" was read as a possible customer. The new line says what a lead is in the first sentence. |
+| Third | "Finding it is unpaid work." | "Finding it takes hours." | "Unpaid" made the reader expect that what is found is paid. The product cannot know that. The new line names the cost as time. |
+
+Both fit the time the lines already have (66 of 72 frames, 46 of 52). The reasons, and every wording that lost, are in the decision log of `saas-video/TODO.md`.
+
+Changed since, in V1.27 (section above): the third line is to read "Finding it is slow work." The table here shows the decision as it stood after V1.24. Since V1.26 the film has the new words (cut v0.9); the column "In the film now" shows it up to cut v0.8.
+
+- **A true sentence can still promise something false.** "Finding it is unpaid work." is true. The reader heard the half that was not said: then the thing found is paid. Judge a line by what a stranger takes from it, not by what it states.
+- **Do not fix in one line what you took out of another.** "Gig" had been removed from the first line because it promises paid work. "Unpaid", two lines later, brought the same promise back. When a claim is taken out, look for where else it lives.
+- **If the picture is your answer, the picture has to exist.** The best reason to keep the first line was that issue titles will stream under it. Nobody has seen that picture yet. A reason that rests on unbuilt work is a hope.
+- **Do the arithmetic for every candidate before arguing taste.** Eight of the twenty-one wordings needed more frames than the line has, and three held a banned word (two of those are among the eight). Counting first left fewer to argue about.
+- **Test a candidate against a copy of the rule, not by editing the rule.** The banned-word pattern was copied into a scratch file under `.venv/tmp/` and the candidates were run there. The real test stayed untouched, as a decision item requires.
+- **Write down what the choice costs.** The first line loses "already". "Hours" is a number nobody measured, where the old line was true of any search. A decision that lists no cost has not been looked at hard enough.
+- **Deciding and changing are two items.** The decision can be reviewed while it is still only words on paper. If the reviewer turns it down, no code, test or render has to be undone.
+- **New words are untested words.** The reader who found the fault has now seen the old lines and cannot read the new ones cold. The next cold read is asked to look at the first frame again.
 
 ### Lessons from the review of V1.23, and from an interruption (2026-11-28)
 
@@ -640,7 +816,11 @@ npm run sheet                                  # 30 frames of the film on one im
 npm run check:frames -- LeadSensePromo         # empty, frozen and jumping frames
 npm run dev                                    # live preview in the browser
 npx remotion render LeadSensePromo out/leadsense-promo.mp4 --is-production=false
-npx remotion render TextAnimatic out/leadsense-text-animatic-v0.8.mp4 --is-production=false   # the script lines alone, 45 s
+npx remotion render TextAnimatic out/leadsense-text-animatic-v0.9.mp4 --is-production=false   # the script lines alone, 45 s
+npx remotion render TextAnimatic out/qa/v09-frames --sequence --image-format=png --is-production=false   # its 1350 frames as PNG (90 MB), for comparing two cuts byte for byte
+npx remotion still HeadlineBreaks out/qa/headline-break-1.png --props='{"only":1,"notes":[]}' --is-production=false   # one headline alone at full size, for measuring its rows
 ```
+
+The first render in a checkout downloads the renderer's own browser (Chrome Headless Shell, about 140 MB, 459 MB unpacked) into `saas-video/node_modules/.remotion/`, inside the repository, and every render fetches the two fonts from Google. With the browser in place the words-only film renders in about 11 seconds. `saas-video/out/` is git-ignored: a fresh checkout has no film and no frames.
 
 In a fresh checkout run `npm ci` in `saas-video/` first (same exports), and build `.venv` with the lines at the top of this section.

@@ -76,10 +76,11 @@ export type Line = {
 export const LINES: readonly Line[] = [
   {
     // "Lead", not "gig": the product cannot know whether an issue is paid
-    // (plan 6, claim C9). 36 characters: the hold has no frame to spare.
+    // (plan 6, claim C9). The line says what a lead is: an issue (todo
+    // V1.24). 33 characters: the hold has 6 frames to spare.
     beat: 1,
-    text: "Your next lead is already on GitHub.",
-    rows: ["Your next lead", "is already on GitHub."],
+    text: "Your next lead is a GitHub issue.",
+    rows: ["Your next lead", "is a GitHub issue."],
     role: "headline",
     enter: 6,
     readable: 34,
@@ -101,9 +102,12 @@ export const LINES: readonly Line[] = [
     exit: "push",
   },
   {
+    // "Slow", not "unpaid": a reader heard in "unpaid" that what is found is
+    // paid (plan 6, claim C13; todos V1.24 and V1.27). 24 characters: the
+    // hold has 4 frames to spare.
     beat: 2,
-    text: "Finding it is unpaid work.",
-    rows: ["Finding it", "is unpaid work."],
+    text: "Finding it is slow work.",
+    rows: ["Finding it", "is slow work."],
     role: "headline",
     enter: 68,
     readable: 90,

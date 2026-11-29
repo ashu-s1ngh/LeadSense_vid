@@ -4,7 +4,7 @@ Every rule and preference the owner has given for this project, in one place. An
 
 Each rule has the date it was given and, where the owner's words left room, how it is read. The owner's own words win over this file.
 
-Last updated: 2026-11-28 (checkout `leadsense-video-next`).
+Last updated: 2026-11-29 (checkout `leadsense-video-base`).
 
 ## 1. Replies
 
@@ -23,6 +23,7 @@ Last updated: 2026-11-28 (checkout `leadsense-video-next`).
 
 - **Never a large or multi-part task in one turn.** Split it into small items in the todo list and do one per turn; the rest waits for later turns. (2026-11-27, restated 2026-11-28.)
 - **If an item grows while it is being done, split it:** the rest becomes a new item with the next free number, placed right after, and only the first part is done. (2026-11-28.)
+- **A task that is even a little too big is split.** Whenever a task gets a little too big, it is split into several small ones; only one is done at a time, and the others are added to the todo list so that they can be done later. The bar is low on purpose: when in doubt, split. This holds before a task is started (cut it in the list first, then do the first part) as well as while it is being done. (2026-11-29: "whenever a task gets a little too big, split it into multiple small ones and do only one at a time. Add those small ones to to-do so that we can do it later.")
 - **"Go ahead" means the item that was named,** nothing more. No heavy or long tasks. (2026-11-27.)
 - **Each item in the list can be done cold:** why, files, steps, tests, done when. (2026-11-27.)
 

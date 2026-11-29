@@ -22,7 +22,7 @@ npm run sheet -- --props='{"source":"TextAnimatic","from":120,"step":5}'   # the
 npm run check:frames -- LeadSensePromo # empty, frozen and jumping frames (add --strict to fail on findings)
 npm run dev                            # live preview (Remotion Studio)
 npx remotion render LeadSensePromo out/leadsense-promo.mp4 --is-production=false
-npx remotion render TextAnimatic out/leadsense-text-animatic-v0.8.mp4 --is-production=false   # words only, 45 s, about 11 s to render
+npx remotion render TextAnimatic out/leadsense-text-animatic-v0.9.mp4 --is-production=false   # words only, 45 s, about 11 s to render
 npx remotion render LeadSensePromo out/frames --frames=20,50,119 --image-format=png --is-production=false
 ```
 

@@ -33,16 +33,18 @@ const candidate = (
 });
 
 // Line breaks considered for the two-line headlines (plan 5, todo V1.7), in
-// the words in use: the hook says "lead" since todo V1.12, and the headline
-// of beat 7 is a fact and no longer the tagline since todo V1.14.
+// the words in use: the hook says "lead" since todo V1.12 and what a lead is
+// since todo V1.26, the second headline of beat 2 says "slow" since todo
+// V1.26, and the headline of beat 7 is a fact and no longer the tagline
+// since todo V1.14.
 export const CANDIDATES = [
-  candidate("Beat 1, before", ["Your next lead is", "already on GitHub."]),
+  candidate("Beat 1, before", ["Your next lead is", "a GitHub issue."]),
   candidate("Beat 1, by phrase (chosen)", [
     "Your next lead",
-    "is already on GitHub.",
+    "is a GitHub issue.",
   ]),
-  candidate("Beat 2, before", ["Finding it is", "unpaid work."]),
-  candidate("Beat 2, by phrase (chosen)", ["Finding it", "is unpaid work."]),
+  candidate("Beat 2, before", ["Finding it is", "slow work."]),
+  candidate("Beat 2, by phrase (chosen)", ["Finding it", "is slow work."]),
   candidate("Beat 7, after the preposition", [
     "It runs on",
     "your own machine.",

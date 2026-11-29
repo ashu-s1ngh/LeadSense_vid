@@ -4,6 +4,419 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
+## 2026-11-29, checkout `leadsense-video-base`: the chat wrapped up
+
+**Asked:** the owner said to close or delete whatever might be running in the background, to start wrapping up the chat, and to fulfil any promises left.
+
+**Checked, nothing found running:** no background task or monitor in this chat; no routine in this chat or anywhere in the account; both agents (`builder`, `reviewer`) finished and idle; no render, browser, server or node process from this folder; no git stash. The one process that names this folder is the Ink app's own runner for this chat, which is not the project's and was left alone.
+
+**Promises:** none were open. No reply in this chat held a promise; the "Next tasks" lists were information only, as the owner's rules say, and nothing in them was started.
+
+**Where the work stands:**
+- Video list: 32 of 115 items done. Done in this chat, each with an independent review: V1.24, V1.27, V1.26, V1.25, V1.28, V1.29. Next in order: V1.35, then V1.30, V1.31, V1.32, V1.33, V1.34, V1.11 and V1.5 (gate G1, the script lock).
+- The film's words-only cut is v0.9, `saas-video/out/leadsense-text-animatic-v0.9.mp4` (git-ignored; how to play it: `saas-video/HOW_TO_PLAY.md`). Its opening reads "Your next lead is a GitHub issue." and "Finding it is slow work."
+- `npm run check` passes with 1044 plan checks and 13 tests; pytest 55 passed.
+- Eleven tracked files are changed and uncommitted at `77576de`: `PREFERENCES.md`, the three root documents, the video's plan, list, `README.md` and `HOW_TO_PLAY.md`, and `src/timeline.ts`, `src/qa/HeadlineBreaks.tsx`, `tests/timeline.test.mjs`. Commits are the owner's.
+- Still open, with owners in the list: nobody new to the project has read "Finding it is slow work.", or "Best matches first." with its picture (V1.11, V3.8). A new chat's reviewer has read nothing, so its first turn can be that reading.
+
+**Kept, git-ignored, inside the repository:** the reviewer's reports, the facts it took from the code and the frozen copies of each round under `.venv/tmp/review/`; the builder's scratch files under `.venv/tmp/v124/` to `.venv/tmp/v129/`; the main agent's recording scripts under `.venv/tmp/record/`; the two cuts, two frame sets and the stills under `saas-video/out/`; the renderer's browser under `saas-video/node_modules/.remotion/` (459 MB).
+
+**For the next chat:** read `PREFERENCES.md` first (section 3 has the rule on task size as the owner said it today), start `builder` and `reviewer` once, name each agent's task before sending it, one small item per round, and wait for the owner's word.
+
+---
+
+## 2026-11-29, checkout `leadsense-video-base`: V1.29 reviewed, right; the reviewer found the framework's telemetry
+
+**Asked:** the owner's "Okay continue and move along" (the entry on the rule and the cut of V1.11 is two below this one). Announced first: `builder` gets V1.29, the first of the six small items; `reviewer` gets the independent check of V1.29, in two steps. The builder's part is the entry below this one.
+
+**Step one, while the builder worked:** the reviewer read only the product's code and the installed packages, and ran the product's own functions with every connection and every name lookup refused and logged. Nothing was sent and no server was started. Its facts and the builder's agree on everything the item asked for: the product passes no headers and the library adds four, none of them a login or a cookie; the two help pages load from two hosts the product does not otherwise reach, and one it does.
+
+**What the reviewer found beyond the item:** the installed FastAPI has telemetry of its own, switched on by default; the app does not turn it off. With no address for it in the environment it sets up no exporter and sends nothing, which the reviewer ran. With one set, the API would send traces, metrics and logs of its own requests there, which it read and did not run. The row had said "Not read: what else the installed packages do by themselves", so it was not untrue; but it lists what "It runs on your own machine." leaves unsaid, and this belongs on that list.
+
+**Checked by the main agent:** `npm run check` and pytest; the ten changed lines of the documents against the copy frozen before the round; the telemetry defaults and the place the address is read from, in the installed package; that `app/main.py` passes no `telemetry`; the two product items the review named.
+
+**The review, step two** (live files, the builder stopped): right, no *must*, three *like*:
+1. The telemetry, as above. Strong.
+2. `fonts.googleapis.com` is one of the product's four hosts and is named again among the help pages' hosts without a word that it is the same; the help pages add two hosts, not three. The builder's lesson in the walkthrough says "Three more".
+3. Product item S4 says "no headers" and "GitHub asks for a `User-Agent`", as if none were sent. The library sends one.
+
+**Decided by the main agent, and why:** findings 1 and 2 are work on row C21, so they are a new small item, V1.35, added to the list and placed right after V1.29, which puts it before V1.34 confirms the headline. Not folded into V1.29 (it is ticked) and not done in this round (one item at a time; the owner's rule, said again today). Finding 3 is a dated note on S4; S21, which calls the telemetry packages "never used", got one too. Both items' own words are left as written. The walkthrough's "Three more" is corrected in the lessons of this review.
+
+**Changed** (by the main agent, by script): `saas-video/TODO.md` (section "Independent review of V1.29", a line under V1.29, item V1.35, a note on V1.34, the progress line, the phase table, the log), `saas-video/PRODUCTION_PLAN.md` (v1.32: the version line, the "Next gate" row, 115 in section 13), `TODO_CHECKLIST.md` ("Last updated", the counts, notes on S4 and S21), this journal, the walkthrough.
+
+**State:** 32 of 115 items done, next V1.35, then V1.30 to V1.34, V1.11, V1.5 (gate G1). `npm run check` passes with 1044 plan checks and 13 tests; pytest 55. No word, no picture, no code and no test changed in this round. Eleven tracked files are changed and uncommitted at `77576de`; commits are the owner's. Both agents stopped, nothing running.
+
+---
+
+## 2026-11-29, checkout `leadsense-video-base`: V1.29, what the search sends and the API's two help pages
+
+**Asked:** the `builder` got item V1.29 and only that: two corrections of fact in row C21 of the video plan, the row behind the film's last line, "It runs on your own machine." Both came from the review of V1.23. Nothing to decide; the plan and the list only. It stayed small and was not split.
+
+**Looked at first, in this checkout** (the line numbers in the old note were from another one):
+- `app/services/github.py` lines 31 and 32: the session is made with no argument, and the request gets the address and four parameters. The product passes no headers.
+- The installed aiohttp 3.14.3: the library sets the host and adds `Accept`, `Accept-Encoding` and a user agent by itself (`client_reqrep.py` lines 825 to 828, 1086, 1113 to 1118); the user agent is built from the Python and aiohttp versions (`http.py` lines 72 to 74). It reads no `.netrc` and no proxy setting unless asked (`client.py` line 334).
+- `app/main.py` lines 31 to 36: nothing turns off `/docs`, `/redoc` or `/openapi.json`.
+- The installed FastAPI 0.142.2: where its two help pages load from (`openapi/docs.py` lines 79, 92, 100, 236, 244, 275).
+
+**Then run, with nothing sent** (`.venv/tmp/v129/facts.py`): the product's own search function was called with the library's `connect` replaced by a function that records the request and raises; the socket calls were blocked as well. The request had four headers: `Host: api.github.com`, `Accept: */*`, `Accept-Encoding: gzip, deflate, zstd`, `User-Agent: Python/3.15 aiohttp/3.14.3`. No authorization, no cookie. The app was then imported, not started, and its two help pages were built by calling their route functions: `/docs` names `cdn.jsdelivr.net` and `fastapi.tiangolo.com`; `/redoc` names those two and `fonts.googleapis.com`.
+
+**Written into row C21:** "passes none of its own" where it said the request sends none, with the four headers the library adds, and that there is still no token and no login. And one sentence on the two help pages, set apart from the four hosts the product reaches by itself: the product does not open them, neither the dashboard nor the README links to them, and the hosts are what a person's browser loads if they open one. The row's mark stays "Yes" and the count of four stays true. The line "Not read" at that place now says only what was in fact not read.
+
+**In the list:** rows 1 and 2 of the review of V1.23 closed by adding to their last cell; one more line on V10.8 (the earlier one left out `fonts.googleapis.com`); a line on V1.11; V1.29 ticked with what was read and what was run.
+
+**The same wrong sentence elsewhere:** not in the plan. In the list only in the record of V1.23 and in the review row that quotes it; both left as written.
+
+**Standing parts of the walkthrough, checked:** section 4 says `/docs` and `/openapi.json` are open; the threat model names the Tailwind CDN (S13, S23) and an API reachable from the network (S17). It does not name the CDN the help pages load from; the product checklist does, under S17. Nothing there is untrue; nothing changed.
+
+**Not changed:** anything under `saas-video/src/`, `saas-video/tests/` or `saas-video/out/`; the product's code; `PREFERENCES.md`. Nothing rendered, no network.
+
+**State:** 32 of 114 items done, next V1.30 (how the 58 words are counted). Plan v1.31. `npm run check` and pytest pass; the numbers are in the builder's report, `.venv/tmp/review/v129-builder-report.md`. The same eleven tracked files are changed and uncommitted at `77576de`; commits are the owner's. Nothing running.
+
+---
+
+## 2026-11-29, checkout `leadsense-video-base`: the rule on task size said again, and V1.11 cut a second time
+
+**Asked:** the owner said "Okay continue and move along", and asked for an addition to `PREFERENCES.md`, also to be kept in the agent's memory: "whenever a task gets a little too big, split it into multiple small ones and do only one at a time. Add those small ones to to-do so that we can do it later."
+
+**The rule:** written into `PREFERENCES.md`, section 3, as its own line with the owner's words and the date, and saved in the agent's memory as a standing preference for every project. It was in the file already in a stricter form ("never a large or multi-part task in one turn"). What is new is the bar: "a little too big" is enough, and when in doubt the task is split. It holds before a task is started as well as while it is being done.
+
+**Applied at once:** the next item was V1.11, the design decisions O1 and O2 before the script lock. It had been cut once, on 2026-11-28, and had since gathered the notes of nine items (over twenty notes in all, among them one small *must*). Too big by the old rule, never mind the new one. Cut by the main agent before anything was started, into six items placed before it, each written so that it can be done cold:
+- V1.29: two corrections to register row C21 (what the search really sends; the API's two help pages).
+- V1.30: how the film's 58 words are counted, written into plan 5.
+- V1.31: O1, the length and the number of beats.
+- V1.32, V1.33, V1.34: O2 for the texts of beats 1 to 3, 4 and 5, 6 and 7.
+- V1.11 keeps: the concept in a sentence, one reading of the whole script in order, and the tick of O2.
+
+**Why by beats and not by kind of question:** each part then has a handful of texts and the notes that belong to them, and what only shows when all fifteen stand together is kept for the last, small item. The notes stay on V1.11 as they were written; each new item names the ones that belong to it, as the first cut did.
+
+**Changed** (by the main agent, by script): `PREFERENCES.md` (section 3, "Last updated"), `saas-video/TODO.md` (six items, a note on V1.11, the O1 and O2 lines say where each is decided, the progress line, the phase table, the log), `saas-video/PRODUCTION_PLAN.md` (v1.30: the version line, the "Next gate" row, 114 in section 13), `TODO_CHECKLIST.md`, this journal, the walkthrough.
+
+**State:** 31 of 114 items done, next V1.29. `npm run check` passes with 1037 plan checks and 13 tests. Eleven tracked files are changed and uncommitted at `77576de` (`PREFERENCES.md` is the eleventh).
+
+---
+
+## 2026-11-29, checkout `leadsense-video-base`: V1.28 reviewed, right; checked against the reviewer's own list
+
+**Asked:** the owner said "Continue with V1.28 and also the review one." Announced first: `builder` gets V1.28; `reviewer` gets the independent check of V1.28, in two steps as for V1.25. The builder's part is the entry below this one.
+
+**Step one, while the builder worked:** the reviewer read only a copy of the plan and the list frozen before the round and wrote its own list of what had to change: every place outside history that says what the cursor does at stop C, every reason given for product item B3, every number that hangs on the picture, which step of V1.28 covers which place, and which places no step covers. It found six uncovered places and did not rate them yet. It also wrote down what the plan check can and cannot see here: it holds frames, marks and the list O8 to the register, not the storyboard's sentences.
+
+**Checked by the main agent before step two:** `npm run check` (1017 plan checks, 13 tests) and pytest (55); the timing file and the test byte for byte against the frozen copy; all thirty changed lines of the five documents looked at against that copy.
+
+**Step two** (live files, the builder stopped): right, no *must*. Every place of the reviewer's list that had to change is changed and true; the plan says one thing about what the cursor sets. Four *like*, small, each checked before it was written down:
+1. V2.9 still speaks of six sample rows, where nine leads cross the frame at the sort.
+2. The silent loop (deliverable D4) ends on a sorted table and starts on an unsorted one, and the plan does not say how it gets back. Older than this item.
+3. A bullet in the root checklist said "with the product as it is today" of a place that needs the film's scores. Today every lead scores 4 and the click moves nothing.
+4. The question left to V5.10, whether the rows that stay move as one group, has only one answer: they change places. That wording was the main agent's own, from the last round.
+
+**Decided by the main agent, and why:** no new item; each finding is one line on the item that will meet it (V2.9, V10.3, V5.10), the drawer line the builder noticed is one line on V1.11, and finding 3 is corrected in the checklist's newest entry with the old bullet left as written. The plan is not touched: row R5 follows when V5.10 decides how the rows travel.
+
+**A slip of the main agent's, caught before it stood:** the review table first named the loop's row as "Plan 14"; it is in section 12. The plan check passed all the same, because a section 14 exists. Corrected in the same turn.
+
+**Changed** (by the main agent, by script): `saas-video/TODO.md` (section "Independent review of V1.28", a line under V1.28, notes on V2.9, V10.3, V5.10 and V1.11, the progress line, the log), `TODO_CHECKLIST.md`, this journal, the walkthrough. The plan is unchanged (v1.29).
+
+**State:** 31 of 108 items done, next V1.11 (the last design decisions before the gate: length and shape, and every line word for word), then V1.5 (gate G1, the script lock). `npm run check` passes with 1022 plan checks and 13 tests; pytest 55. No word, no picture, no code and no test changed in this round. Ten tracked files are changed and uncommitted at `77576de`; commits are the owner's. Both agents stopped, nothing running.
+
+**Still open, with owners:** nobody new to the project has read "Finding it is slow work.", or "Best matches first." together with its picture (V1.11, V3.8). Both agents know the plan, and a third is not allowed.
+
+---
+
+## 2026-11-29, checkout `leadsense-video-base`: V1.28, the sort is in the storyboard
+
+**Asked:** the `builder` got item V1.28 and only that: write what V1.25 decided into the plan and the list. The steps had been written in V1.25; two notes from the review of V1.25 were to be applied on the way. Documents only. Done in full, not split.
+
+**What the plan says now.** In beat 6, at stop C, the cursor clicks the sort: "Newest first" becomes "Highest score", and no list of options opens. The six rows in the frame go from 4, 2, 5, 3, 4, 1 to 5, 5, 4, 4, 4, 4: three stay and change places, three leave, three come in from further down. The caption "Best matches first." swaps in as before. The filter is drawn and never touched. No word of the film, no frame number, no beat length and no sound cue changed.
+
+**In the order of the steps:**
+- Storyboard (section 9, beat 6): three rows of the table, the sound line and the build notes. The paragraph "decided, not yet in the table" from V1.25 is out, so the plan says one thing.
+- Claims register (section 6): row C11 written new in all three cells; rows C6 and C19 and the two paragraphs under the table follow.
+- Research table (section 3): rows R4, R5 and R13 named the filter. R4 and R13 name the sort; R5 keeps its rule and leaves to V5.10 whether the rows that stay move as one group. This came from the review; my own step list had missed the section.
+- Kit and checks (sections 7.5 and 16), the owner decision O8 (section 17), one line in the drawer of unused captions (section 5), the header and the version line (v1.29).
+- The list: the title of V5.10 with its old title kept in a line; lines on V1.11, V4.3 and V7.2; the known conflict of V3.5; five review rows closed by appending.
+
+**The correction from the review, applied.** In V1.25 I had written that the product fix B3 (the time of a lead) stays for the order before the click. That was too narrow. The page keeps equal scores in the order the API gave, which is the stored time, and that time is taken once, when the server starts. So B3 is needed for the order before the click and for the order among equal scores after it. The plan says so in five places. Run again here with the page's own script, on the film's 24 scores with one time for all, handed over in the order stored: the row from beat 5 stands at place 24 as the page opens and at place 9 after the click, not first and third. That the API hands rows of one time over in that order is the reviewer's finding; I did not run the app.
+
+**The search (step 8).** After the last edit every remaining "filter", "Score 4+" and "close up" in the plan and the list was looked at. None gives the filter as what the cursor sets. What is left is history, the filter as a part of the page, what it does today, and the other meaning of the word (ffmpeg, a colour filter). The list is in the item's result lines and in the report.
+
+**The proof (step 9).** On a copy of the three files the plan check reads: untouched it passes; with B3 taken out of the O8 row of the plan it fails with "the claims register waits for B3; decision O8 in the plan does not name it"; with B3 out of the O8 line of the list, the same for "the todo". The copy was removed.
+
+**Not changed:** anything under `saas-video/src/`, `saas-video/tests/` or `saas-video/out/`; `PREFERENCES.md`. Nothing rendered, no network.
+
+**State:** 31 of 108 items done, next V1.11 (the last wordings, O1 and O2), then V1.5 (gate G1). Plan v1.29. `npm run check` and pytest pass; the exact numbers are in the builder's report, `.venv/tmp/review/v128-builder-report.md`. The same ten tracked files are changed and uncommitted at `77576de`; commits are the owner's. Nothing running.
+
+**Still open, with its owner:** nobody new to the project has read "Best matches first." with its picture, or "Finding it is slow work." at all (V1.11, V3.8).
+
+---
+
+## 2026-11-29, checkout `leadsense-video-base`: V1.25 reviewed, right; the reviewer took its facts first
+
+**Asked:** the owner said "Continue and assign V1.25 to builder and assign the job that is relevant to the reviewer." Announced first: `builder` gets V1.25; `reviewer` gets the independent check of V1.25, in two steps. The builder's part is the entry below this one.
+
+**Why two steps:** a review that starts after the decision reads the decision first and then looks for what supports it. So while the builder was deciding, the reviewer was told to read only the product's code and write down what the dashboard does, without opening the list or the plan: the filter, the sort, the order the API gives, the table, the cards, the scores that exist today, the page's words for the score, and whether "best first" is true after the filter, after the sort, or by default. It ran the app's own functions on a scratch database and the page's own script in Node; no server, no browser, no network. Both agents worked at once, on different files. The facts were on file thirteen minutes before the builder finished.
+
+**What the facts said:** after the filter "best first" is never true as the page is built; after the sort it is true once scores differ; by default never. New to the project's record: the stored time is taken once when the server starts, so every row of one run carries the same time, and "Newest first" means "stored in the latest run first".
+
+**The builder's decision, taken without seeing those facts, agrees with them:** the caption stays and the cursor picks the sort "Highest score".
+
+**Checked by the main agent before step two:** `npm run check` and pytest; the timing file and the test byte for byte against the copy frozen before the round; every changed line of the lists against that copy (appended cells, counts, the new item V1.28).
+
+**The review, step two** (live files, the builder stopped): right, no *must*. Three *like*, each checked before it was written down:
+1. The reason for keeping product item B3 in the list the film waits for is too narrow. It is needed for the order before the click and also for the order among equal scores after it. Run by the reviewer: as the product orders rows today, the row the film follows would stand at place 24 and then 9, not 1 and then 3.
+2. Three rows of the plan's research table still give the filter as the picture, and V1.28 had no sentence for them.
+3. "A match is a lead with a high number" is the film's reading. The page heads the number itself "Match", and that head is in the frame, so a reader who says "the match is the score" is right too.
+
+**Decided by the main agent, and why:** no new item. Findings 1 and 2 are about V1.28, which is next and not started, so they stand on V1.28 as two notes the doer applies while doing it; for finding 2 the wording is settled there (two rows name the sort; the third keeps its rule and says what V5.10 still decides). Finding 3 is a note on the cold read of the frames (V3.8) and on V1.11.
+
+**Changed** (by the main agent, by script): `saas-video/TODO.md` (section "Independent review of V1.25" with what the page does and the table; a line under V1.25; notes on V1.28, V1.11 and V3.8; the progress line; the log), `TODO_CHECKLIST.md`, this journal, the walkthrough. The plan is unchanged (v1.28).
+
+**State:** 30 of 108 items done, next V1.28 (the sort written into the storyboard and the register; documents only), then V1.11, then V1.5 (gate G1). `npm run check` passes with 1000 plan checks and 13 tests; pytest 55. No word, no picture, no code and no test changed in this round. Ten tracked files are changed and uncommitted at `77576de`; commits are the owner's. Both agents stopped, nothing running.
+
+**Still open, with owners:** nobody new to the project has read "Finding it is slow work.", or "Best matches first." together with its picture (V1.11, V3.8).
+
+---
+
+## 2026-11-29, checkout `leadsense-video-base`: V1.25, "Best matches first." decided
+
+**Asked:** the `builder` got item V1.25 and only that: decide what the second caption over the dashboard says and what the cursor does under it. A decide-and-write item: documents only, no word and no picture of the film changed, nothing rendered. The `reviewer` was reading the product's code at the same time, on its own.
+
+**The problem.** In the storyboard the caption "Best matches first." arrives as a cursor sets the filter "Score 4+". A filter leaves the best leads; it puts nothing first. The page shows nine leads then, eight to a page, and the storyboard only let six rows close up, so the card "High matches 9" and the table could not both be right.
+
+**What was looked at first: the evidence.** Two readers who knew nothing of the project had read the line, as words without a picture. The first: "sorted by the score, highest on top", and "The film now says 'match' for what it called 'comfort' a moment ago." The second: "lists them best first". Both took it for an order.
+
+**What the product does, read in the code and then run.** The page has two controls. The filter keeps leads at or above a score and orders nothing (`frontend/index.html` lines 168 to 172, 284 and 289). The sort has "Newest first", which the page opens on, "Highest score" and "Oldest first" (lines 174 to 178, 291 to 296); "Highest score" compares the stored scores and reads no time. The table shows eight rows to a page, and the line under it reads "Showing 1–8 of 24" for 24 leads (lines 217 and 317). The card "High matches" counts all leads with 4 or more, whatever the filter says (line 268). Then the page's own script was cut out of the file and run in Node against a stand-in for the page, with a written list of 24 leads: no server, no network. With "Highest score" the two fives came first, then the fours in the order they had; the count under the table and the card did not move. With "Score 4+" there were nine leads under "Showing 1–8 of 9". With every score at 4, as today, neither control moved a row.
+
+**Decided, three things** (the agent's, under O12; the reasons and the wordings not taken are in the decision log of `saas-video/TODO.md`):
+1. The caption stays. The cursor sets the sort to "Highest score" and no longer the filter. The picture then shows what both readers read, the page really has that order, and no word, timing or test changes. A filter never does what the caption says, whatever is fixed in the product. Not taken: the filter with a caption about filtering ("Only the best matches." and six like it), which is the weaker pay-off and a line nobody has read; both controls one after the other.
+2. Two words stay for the score. "Comfort score" on the gauge names the number; a match is a lead with a high number. The page itself uses both ("High matches", the column "Match", "Highest score"), and the film copies the page's texts, so one word in the film's own lines would still leave two on screen. Not taken: "Highest scores first.", which repeats the control it stands under; it is written down as the fallback. Also not taken: "Best leads first.", and the label changed to "Match score".
+3. After the click the table holds all 24 leads by score. The six rows on screen go from 4, 2, 5, 3, 4, 1 to 5, 5, 4, 4, 4, 4: three stay and change places, three leave, three come in from further down. "High matches" stays 9 and the count under the table stays "Showing 1–8 of 24". The sample list gets two fives and seven fours.
+
+**Held against the rules:** nineteen wordings through the reading rule (2 frames a character, 45 at least, against a hold of 74 frames) and through the pattern of the banned-words test, cut from the live test when the script ran. None has a banned word and all fit; they lost on other grounds. The caption in use shares no word with any other line of the film.
+
+**What the film waits for:** the same five product items (B5, Q6, B10, Q7, B3). Today the click would change nothing a viewer can see, since every lead scores 4. B3, the time of a lead, is no longer needed for the caption's words: a sort by score reads no time. It stays because the control reads "Newest first" until the click, and that order is wrong today.
+
+**Not known, and said so wherever the caption is named:** nobody new to the project has read the caption with its picture. Both agents know the plan and a third is not allowed. The questions stand on V1.11 and V3.8.
+
+**Changed:** `saas-video/TODO.md` (three rows in the decision log; V1.25 ticked with its result lines; the new item V1.28 right after it; three review rows appended to; notes on V1.11, V2.8, V2.9, V3.5, V3.8 and V5.10; progress line, phase table, log), `saas-video/PRODUCTION_PLAN.md` (v1.28: row C11, one paragraph under beat 6, the "Next gate" row, the count in section 13), `TODO_CHECKLIST.md`, this journal, the walkthrough. Not changed: anything under `saas-video/src/`, `saas-video/tests/` or `saas-video/out/`; `PREFERENCES.md`. Scratch, git-ignored: `.venv/tmp/v125/` (two scripts and their output).
+
+**One item added:** V1.28, the storyboard of stop C, the register rows C11 and C6, the kit and three open review rows, with every sentence it has to write. The plan's table of beat 6 still shows the filter until then.
+
+**Checks:** `npm run check` passes (13 tests); pytest passes; the plan check was seen to fail on a scratch copy with B3 taken out of the O8 row, and to pass on the copy untouched. The exact numbers are in the builder's report, `.venv/tmp/review/v125-builder-report.md`.
+
+**State:** 30 of 108 items done, next V1.28, then V1.11, then V1.5 (gate G1). Ten tracked files changed and uncommitted at `77576de`, the same ten as before; commits are the owner's. Nothing running.
+
+**Noticed for other items, not fixed:** between the caption being readable (frame 236 of the beat) and the camera leaving the table (280) lie 44 frames, one under the 45 the reading rule asks for, if the caption is ever made to leave with the table (noted on V3.5). The page puts a date under each title; if the film draws it, that picture waits for B3 too (noted on V2.9). The product calls the number "Comfort Score" in its README and "Match" on its page.
+
+---
+
+## 2026-11-29, checkout `leadsense-video-base`: V1.26 reviewed, right
+
+**Asked:** the owner said "okay lets work on v1.26" (late on 2026-11-28; the review ended just after midnight). Announced first: `builder` gets V1.26, `reviewer` checks it afterwards. The builder's part is the entry below this one.
+
+**Checked by the main agent before the review:** `npm run check` (971 plan checks, 13 tests) and pytest (55); the change to the timing file and the test read line by line; the byte comparison of the two frame sets done again with `cmp` (169 frames differ, film 15 to 113 and 200 to 269, as reported); frames 60, 200 and 240 of the new cut looked at at full size (the hook at rest, the push, the third line at rest); ten tracked files changed, none untracked, no render process left.
+
+**The review** (live files, the builder stopped, nothing rendered): right, no *must*. One *like*, small, reproduced by the reviewer and again by the main agent: the hook and the third line now have 6 and 4 frames to spare, so the test of reading time no longer pins their frames by chance. With the hook leaving at frame 100 every test passes; at 99 one fails. That gap already has an item, V3.10; it got a note and no new item was made.
+
+**What else the reviewer did:** ten wrong versions of the two lines, each caught by a test; the row widths measured with its own reader, the same numbers; the frames read one by one around both lines; the plan held against the files; the closing sentences in the cold-read rows compared word for word.
+
+**Found on the way, the main agent's own:** setting up this checkout had left a pip cache (25 MB) and a Rust build cache (67 MB) under `.venv/tmp/home`, inside the repository but against the rule "pip without a cache". The install was run with `--no-cache-dir` but without `PIP_NO_CACHE_DIR=1`, which the walkthrough's section 8 has in its exports. The likely cause, not verified: a package was built from source, and the pip that does that does not get the flag. Both folders were deleted (git-ignored, nothing uses them).
+
+**Changed** (by the main agent, by script): `saas-video/TODO.md` (table "Independent review of V1.26", a line under V1.26, the note on V3.10, the progress line, the log), `TODO_CHECKLIST.md`, this journal, the walkthrough ("Last updated" and a lessons section).
+
+**State:** 29 of 107 items done, next V1.25 (the caption "Best matches first.", a decision), then V1.11, then V1.5 (gate G1). The film's words-only cut is v0.9, `saas-video/out/leadsense-text-animatic-v0.9.mp4` (git-ignored; how to play it: `saas-video/HOW_TO_PLAY.md`). Ten tracked files are changed and uncommitted at `77576de`; commits are the owner's. Both agents stopped, nothing running.
+
+**Still open, with its owner:** nobody new to the project has read "Finding it is slow work." (V1.11, V3.8).
+
+---
+
+## 2026-11-28, checkout `leadsense-video-base`: V1.26, the new opening is in the film
+
+**Asked:** the `builder` got item V1.26 and only that: put the two decided lines into the film. The first item in a while that changes code, tests and the cut. Its ten steps had been written in V1.27 and were followed in order. It was not split.
+
+**The words.** First line: "Your next lead is a GitHub issue." (was "Your next lead is already on GitHub."). Third line: "Finding it is slow work." (was "Finding it is unpaid work."). "It's buried." between them stays. No frame number, no beat length and no count of words changed.
+
+**Step 1, before anything else: the old cut.** `git status` showed nothing under `src` or `tests`. Then the old film v0.8 and its 1350 frames as PNG were rendered from the tree as it stood. This checkout had never rendered. The renderer downloaded its own browser, Chrome Headless Shell 158.0.8127.2, 140 MB, and fetched the fonts from Google. That is the only network use in this item.
+
+**Where the browser went:** `saas-video/node_modules/.remotion/chrome-headless-shell/`, 459 MB unpacked, inside the repository. Looked at afterwards: nothing new under `.venv/tmp/home` (the stand-in home folder), no leftover folder under `.venv/tmp`, no process left running. Folders outside the repository were not read, by the rule; the log names no other place.
+
+**Then, in the item's order:**
+- The plan: the two claim rows (C9, C13) and the paragraph under the table; the script table, two rows of the reading table and four entries in the list of unused lines; the storyboard of beats 1 and 2; the style frame SF-2; two places in the section on tests; the header and the version line (v1.27).
+- `src/timeline.ts`: the two lines and their comments.
+- `src/qa/HeadlineBreaks.tsx`: the four candidates of beats 1 and 2 in the new words.
+- `tests/timeline.test.mjs`: the first line's text and rows, the same for the third line (new), the pair in the swap test, and the comment on the old third line, which stays on the list of lines that pass.
+
+**Measured, and how.** Each headline alone on a full-size still. A small script (`.venv/tmp/v126/measure.mjs`) reads the PNG with the reader that the frame check already has, and reports for each row of text the first and last column with a text pixel. A text pixel is any pixel that is not exactly the background colour.
+
+| Row | First column | Last column | Width | Inside the safe margin, left and right |
+|---|---|---|---|---|
+| "Your next lead" | 472 | 1442 | 971 px | 332 and 337 px |
+| "is a GitHub issue." | 391 | 1532 | 1142 px | 251 and 247 px |
+| "Finding it" | 650 | 1276 | 627 px | 510 and 503 px |
+| "is slow work." | 536 | 1387 | 852 px | 396 and 392 px |
+
+Wanted: 50 px or more inside, the upper row the shorter. Both hold with room. The method was checked against a row that did not change: the last headline measures 75 and 72 px inside, the numbers on record. The same four rows were measured again on two frames of the finished cut: the same numbers.
+
+**The tests seen failing,** on copies with the new test and a wrong timing file, five ways: the old timing file ("actual: 'Your next lead is already on GitHub.'", and the swap test); the old third line; the first line broken after its verb; the third line broken after its verb; the third line as V1.24 had it ("Finding it takes hours."). On the real files all 13 pass.
+
+**The new cut and the comparison.** `saas-video/out/leadsense-text-animatic-v0.9.mp4`: 1350 frames, 45.0 s, 1920x1080, 30 fps, 11 s to render. Its frames against the frames of v0.8, byte for byte (`.venv/tmp/v126/compare.mjs`):
+
+- 1181 of 1350 are the same. 169 differ.
+- They are film frames 15 to 113 (99 frames) and 200 to 269 (70 frames).
+- The item allowed 6 to 113 and 188 to 269. The runs start later because the part that did not change comes first: the words "Your next lead" rise before the fourth word does, and in the push the upper row "Finding it" comes into view before the lower one.
+
+**Looked at:** three sheets (frames 4 to 120 every fourth, 186 to 215 every one, 216 to 274 every second) and frames 60 and 240 at full size. The first line rises word by word on two rows, stands, fades and is gone. "It's buried." goes out through the top while the new third line comes up from below; at no frame do they share a place. Each hold is one unchanging picture. The frame check reports no empty frame; its frozen stretches are the holds, and its biggest changes are the two cuts between dark and light and the push.
+
+**Closed in the list.** The two *must* findings of the first cold read: the first as "narrowed" (a possible customer is still pictured first; accepted in V1.27), the second with the note that the line as it stands has not been read cold. The older finding that "lead" could be a person is closed.
+
+**Found by grep afterwards.** Two places spoke of the old words in the present tense: an open item's spec (the style frame of beat 2) and a clause in the progress line ("the hook now reads"). Both were brought up to date. Dated records keep the old words; three older notes that say "in the film now" got a line saying they mean the film up to cut v0.8.
+
+**Not judged.** "Finding it is slow work." has not been read by anyone new to the project. The question stands on V1.11.
+
+**Files:** `saas-video/PRODUCTION_PLAN.md` (v1.27), `saas-video/src/timeline.ts`, `saas-video/src/qa/HeadlineBreaks.tsx`, `saas-video/tests/timeline.test.mjs`, `saas-video/HOW_TO_PLAY.md`, `saas-video/README.md`, `saas-video/TODO.md`, `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. Git-ignored, under `saas-video/out/`: the two films, the two sets of frames, eight stills of the headlines, three sheets (181 MB together).
+
+**Checked:** `npm run check` passes: 971 plan checks, 13 tests. pytest 55.
+
+**State:** 29 of 107 video items done. Next in the list: V1.25, then V1.11, V1.5 (gate G1). Open *must* verdicts: one, small, on V1.11. HEAD is `77576de`; nothing committed, no history touched. Not yet reviewed by the second agent.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-base`: V1.27 reviewed, no findings
+
+**Asked:** the owner said "okay lets go with v1.27". Announced first: `builder` gets V1.27, `reviewer` checks it afterwards. The builder's part is the entry below this one.
+
+**Checked by the main agent before the review:** `npm run check` (962 plan checks, 13 tests), pytest (55), nothing under `saas-video/src` or `saas-video/tests` changed, the journal added to and nothing removed, and every changed line of the lists read against the copy frozen before the builder started: appended cells, the rewritten open item V1.26, counts. The builder's scratch check of the six lines was run again.
+
+**The review** (live files, the builder stopped): right, no findings. The reviewer redid the arithmetic, reran the banned words, checked the reasons against the code (the first check of GitHub comes one hour after the start), read the ten steps of V1.26 as someone new would and held its commands against the code without running them, and confirmed that its own five rows from the review of V1.24 are closed by appending. It confirmed the builder's side note: a lead added by hand through the API can have any address, so "every lead is a GitHub issue" is true of what the product finds, and V1.26 words the claim that way.
+
+**Left open, on purpose:** "Finding it is slow work." has not been read by anyone new to the project. Both agents know the plan now and a third agent is against the owner's rule, so the question stands on V1.11 (O2) and V3.8. The reviewer's own impression is recorded, marked as read knowing the plan.
+
+**Changed** (by the main agent, by script): `saas-video/TODO.md` (section "Independent review of V1.27", a line under V1.27, the progress line, the log), `TODO_CHECKLIST.md`, this journal, the walkthrough's "Last updated" line and one lesson. The plan is unchanged (v1.26).
+
+**State:** 28 of 107 items done, next V1.26 (the new words go into the timing file, the plan, the tests and a new cut v0.9; it renders, which fetches fonts from the network), then V1.25, V1.11, V1.5 (gate G1). `npm run check` and pytest pass. No word of the film, no code and no test changed in this round. Nothing committed; both agents stopped, nothing running.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-base`: V1.27, the opening decided again with the second cold read in hand
+
+**Asked:** the `builder` got item V1.27 and only that. A decide-and-write item, like V1.24: documents only. No word of the film, no code, no timing, no test, nothing rendered.
+
+**What was new.** After V1.24 the reviewer had read the film's words cold, with the two lines V1.24 chose in place (entry below). Two things came out that the decision could not know:
+- "Finding it takes hours." made the reader expect the product to find the issue "in minutes or less". Seven seconds later "Checks GitHub every hour." sounded slow: "the echo makes hourly sound slow".
+- "Your next lead is a GitHub issue." tied "lead" to the issue at once and pushed "a person" away. But the first picture was still a possible customer, and the turn to "a task I can handle" still came at the caption of beat 5, 19.3 s.
+
+**Decision 1: the third line is changed again, to "Finding it is slow work."** The builder had chosen "takes hours" in V1.24 and called "is slow work" the weaker line. With the read in hand it changed its mind. The reason is not the old one:
+- "Hours" hands the viewer a unit. The viewer then measures the product with it. The line that gets measured is "Checks GitHub every hour.", which is true (claim C2) and is the first thing the film says about the product. A sentence about the viewer that nobody measured made a true sentence about the product sound weak.
+- The expectation it set, "in minutes or less", is one the product does not meet: its first check comes an hour after the start.
+- That is the same kind of fault as "unpaid": a claim nobody wrote, heard in the contrast. V1.24 took "unpaid" out by the rule that the reading counts. The rule has to hold for the builder's own line too.
+- "Slow work" has no unit and shares no word with "every hour". What answers it is who does the work, and the product does check by itself.
+
+| Line | Words | Characters | Needs | Has | Spare | Banned word |
+|---|---|---|---|---|---|---|
+| "Finding it is unpaid work." (in the film) | 5 | 26 | 52 | 52 | 0 | none |
+| "Finding it takes hours." (V1.24, never in the film) | 4 | 23 | 46 | 52 | 6 | none |
+| "Finding it is slow work." (decided now) | 5 | 24 | 48 | 52 | 4 | none |
+
+No frame moves. One word differs from the line in the film. The script keeps 58 words; the 57 announced in V1.24 does not come. The pattern of the banned words was copied out of the test again into a scratch file under `.venv/tmp/v127/`; the test is not touched.
+
+**What "is slow work" costs.** It is felt less than "hours". "Slow" is still a word about speed, so a viewer may still hold "every hour" against it. "Work" is back in the line; with "unpaid" gone nothing sets pay against it, but a freelancer may hear the billable kind. None of this is tested: the second cold read had "takes hours", and nobody new has read "is slow work". That is written where the wording gets its final yes (V1.11: confirm with a cold reading in hand, or say why without one) and on V3.8.
+
+**Decision 2: row 1 of the cold read is closed as narrowed, and the rest is accepted.** Settled by the new hook: a lead is the issue, not a person. Left: a possible customer pictured first, until 19.3 s. Accepted, for three reasons:
+- It comes from the word, not from the sentence. Both hooks gave it. "Lead" is in the product's name and in a later caption; no hook can take it out of the film.
+- It is a picture, not a claim. Asked outright, the reader found no promise of money or a job.
+- The film corrects it by itself. The reader ended with the right sentence.
+
+Not taken: leaving it to the last wording item (the same agent, the same evidence, a larger item, and a *must* row open with nothing more to learn); a hook without "lead" (the one in the plan's drawer is 6 frames short, rests on a claim that is not yet true, and the word would still arrive with the name). Cost: for the first 19 seconds a viewer may take the product for one that finds customers.
+
+**Written with it, nothing to decide.**
+- The drawer's hook, "Somewhere on GitHub, an issue fits you." (39 characters, needs 78 of 72), is now among the candidates not taken. It went into the new decision-log row; the rows of V1.24 were left as written.
+- Row 1 of the review of V1.12 ("lead" read as a tech lead) says that the decided hook answers it.
+- V1.26 was rewritten, ten steps in the order they are done: the old cut and its frames first, before any file changes; then plan 6, plan 5, plan 9 and the rest of the plan; the timing file; the picture of the line breaks, with the command written out; the tests; the new cut and the frame comparison; the file's name in three documents; the list.
+
+**Found while writing V1.26's step for the claim.** "Every lead is a GitHub issue" is true of what the product finds, not of what it can store: `POST /leads/` takes a lead by hand, with any source and any address (`app/api/leads.py` lines 16 to 24). The page has no form for that. The step tells V1.26 to say so in the claim's row.
+
+**The command for the line-break picture** was read, not run: the still's id, its default props and the height it takes when one candidate is shown alone are in `saas-video/src/Root.tsx`; the props are in `saas-video/src/qa/HeadlineBreaks.tsx`. The flags for rendering frames as PNG were read in the installed Remotion CLI under `node_modules`. Nothing was rendered.
+
+**Files:** `saas-video/TODO.md` (two rows in the decision log; V1.27 ticked with its result; one line added under V1.24; V1.26 rewritten, with a note; notes on V1.11 and V3.8; rows 1 and 2 of the cold read; row 1 of the review of V1.12; the column "After checking" in the five rows of the review of V1.24; progress line, phase table, log), `saas-video/PRODUCTION_PLAN.md` (v1.26: rows C9 and C13, the "Next gate" row, the version line), `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. Nothing under `saas-video/src/` or `saas-video/tests/`.
+
+**Checked:** `npm run check` passes: 962 plan checks, 13 tests. pytest 55.
+
+**State:** 28 of 107 video items done. Next in the list: V1.26, then V1.25, V1.11, V1.5 (gate G1). Open *must* verdicts: three, as before (rows 1 and 2 of the cold read until V1.26 is done; one small on V1.11). HEAD is `77576de`; nothing committed, no history touched. Not yet reviewed by the second agent.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-base`: V1.24 reviewed, and the new opening read cold
+
+**Asked:** the owner said "okay go on" after the rules in `PREFERENCES.md` were registered for this chat. Read as "continue": one round, the next item in file order. Announced first: `builder` gets V1.24, `reviewer` checks it afterwards. The builder's part is the entry below this one.
+
+**Setup, because this checkout had none:** `.venv` with the dev requirements and `npm ci` in `saas-video/`, everything inside the repository (the commands of the walkthrough, section 8). Before any work: `npm run check` 921 plan checks and 13 tests, pytest 55. An earlier try in this chat failed because the machine's disk was full; the owner freed space.
+
+**The cold read.** A subagent started in a new conversation has read nothing. So the `reviewer` got, as its very first turn and without tools, only the film's fifteen texts in order with the two new lines in place, and seven questions. Then, as a second task, the review. What it took from the words:
+- No promise of pay any more: "Nothing promises money, a job, a price or anything free."
+- "Lead" was the issue from the first line ("it" is the lead, the issue), and the reading "a person" was pushed away at once.
+- But the first picture was still a sales lead, "a potential customer or client, with someone posting an issue who might hire me", and the turn to "task I can handle" still came at the caption of beat 5, 19.3 s.
+- "Takes hours" made it expect the product to find the issue "in minutes or less"; then "Checks GitHub every hour." sounded slow.
+
+**The review** (live files, the builder stopped; frozen copies before and after under `.venv/tmp/review/`): right in substance. The arithmetic, the banned words, the counts and the housekeeping were redone and are right. Five findings, each checked by the main agent before it was written down:
+1. *Must*, on the record and not on the words: V1.26 would close row 1 of the first cold read once the words are in, while the misreading was just reproduced in a narrower form.
+2. *Like, strong:* "hours" against "every hour" would be judged only after the script is locked. The fallback is costed: "Finding it is slow work."
+3. *Like:* V1.26 cannot be done cold in three places (no command for the still, a job for "before step 4" hidden in step 7, two things left open in an item that "decides nothing new").
+4. *Like:* the one hook tried without "lead" is not among the candidates not taken.
+5. *Like:* the old row about "lead" read as a tech lead got no answer.
+
+**Decided by the main agent, and why:** all five go to one new item, V1.27, placed before V1.26. The reviewer wanted finding 2 on V1.11 (O2). That would settle the third line after V1.26 had already put it into plan, code, tests and a cut, and a change of mind would cost all of that twice. V1.27 decides and writes, as V1.24 did; the decision itself is not taken in this round, because one item is done per round.
+
+**Changed** (documents only, by the main agent, by script with one assertion per edit): `saas-video/TODO.md` (two tables under V1, "Second cold read: the opening as decided in V1.24" and "Independent review of V1.24"; item V1.27; a line on V1.24, V1.26, V1.11 and V3.8; row 1 of the first cold read names V1.27; progress line, phase table, log), `saas-video/PRODUCTION_PLAN.md` (v1.25: the version line, the "Next gate" row, 107 in section 13), `TODO_CHECKLIST.md`, this journal, the walkthrough.
+
+**State:** 27 of 107 items done, next V1.27, then V1.26, V1.25, V1.11, V1.5 (gate G1). `npm run check` passes with 950 plan checks and 13 tests; pytest 55. No word of the film, no code and no test changed; `out/` does not exist in this checkout. Nothing committed (commits are the owner's); both agents stopped, nothing running.
+
+**Not done, and why:** nothing was rendered, so the new rows' widths and the cold read of frames wait for V1.26 and V3.8. The reviewer's reports and the reader's answers are in `.venv/tmp/review/` (git-ignored): `v124-builder-report.md`, `v124-cold-read.md`, `v124-review.md`; the answers are also in the table in `saas-video/TODO.md`.
+
+---
+
+## 2026-11-28, checkout `leadsense-video-base`: V1.24, the film's opening decided
+
+**Asked:** the `builder` got item V1.24 and only that: decide the film's first line and its third line after the cold read. A decision item: it writes, and changes no word of the film, no code, no timing and no test.
+
+**What the cold reader had found** (V1.15, both *must*):
+- "Your next lead is already on GitHub." The reader took "lead" for a possible customer and could not tell whether a seller, a job seeker or a recruiter was meant. It understood that a lead is a GitHub issue only at the caption of beat 5, 19 seconds in. No line of the film says it.
+- "Finding it is unpaid work." The reader heard a promise: the searching is unpaid, so what is found must be paid. The product cannot know whether anyone pays for an issue.
+
+**Decided, both by the agent (owner's decision O12):**
+1. The hook is reworded: **"Your next lead is a GitHub issue."** It says in the first sentence what a lead is.
+2. The third line is reworded: **"Finding it takes hours."** The cost is time. The film then has no word about pay.
+
+**Why not keep them.** For the hook, the best case was the picture: in the finished film issue titles stream under the headline and one lights up. But that picture is not built, no reader has seen it, and the titles are dimmed while the headline stands. One phrase says the same at once. For the third line, the line is true as worded, but the project's rule is that the reading counts and not what the writer meant. The word "gig" was taken out of the hook for this same claim; "unpaid" brought it back by contrast.
+
+**How each candidate was held to the rules.** Twenty-one wordings in all: nine for the hook's question (seven new hooks, and two that keep the hook and say "issue" in beat 2 or beat 4) and twelve for the third line. Each one against: the claims register, the test of banned words, seven words at most, the reading rule (2 frames a character, 45 at least), the break rule, and the frames the line has now.
+
+| Line | Characters | Needs | Has | Spare |
+|---|---|---|---|---|
+| "Your next lead is already on GitHub." (now) | 36 | 72 | 72 | 0 |
+| "Your next lead is a GitHub issue." (chosen) | 33 | 66 | 72 | 6 |
+| "Finding it is unpaid work." (now) | 26 | 52 | 52 | 0 |
+| "Finding it takes hours." (chosen) | 23 | 46 | 52 | 6 |
+
+So no frame has to move. Lost on the frames: "Your next issue is already on GitHub." (needs 74), the two hooks of eight words (74 and 78), "You'd need hours to find it." and "Finding it is hours of work." (56 each), "Finding it takes your evenings." (62). Lost on a banned word: "Finding it costs you hours.", "Nobody pays you to look.", "It can't tell you who pays." The others lost on meaning; each reason is in the decision log.
+
+**The banned-word check, without touching the test.** The pattern was copied out of `saas-video/tests/timeline.test.mjs` into a scratch file under `.venv/tmp/` and every candidate was run through it there.
+
+**What it costs, said plainly.**
+- The hook loses "already": the sense that the lead is there now and being missed.
+- "Hours" is a quantity nobody measured. The old line was true of any search. The new one is the brief's premise, and the register will say "not measured".
+- "Hours" in beat 2 comes before "every hour" in beat 4. Meant as an echo; it has to be judged in the cut.
+- No reader new to the project has seen the new words. The one who read the old ones is no longer new.
+
+**Not done here, by the item's scope.** The change itself. It is the new item V1.26, placed right after V1.24 and written to be done cold: plan first, then the timing file, the tests, the picture of the breaks, a new cut v0.9. Rows 1 and 2 of the cold read name V1.26 and stay open until then.
+
+**Not measured.** The width of the two new lower rows. Nothing was rendered. Each has fewer characters than the row it replaces; V1.26 measures them.
+
+**Files:** `saas-video/TODO.md` (two rows in the decision log, the result under V1.24, the new item V1.26, notes on V1.11 and V3.8, rows 1 and 2 of the cold read, progress line, phase table, log), `saas-video/PRODUCTION_PLAN.md` (v1.24: one sentence each in rows C9 and C13, the "Next gate" row, the item count in section 13, the version line), `TODO_CHECKLIST.md`, this journal, `PROJECT_WALKTHROUGH_AND_LESSONS.md`. Nothing under `saas-video/src/` or `saas-video/tests/`.
+
+**Checked:** `npm run check` passes: 946 plan checks, 13 tests. pytest 55.
+
+**State:** 27 of 106 video items done. Next in the list: V1.26, then V1.25, V1.11, V1.5. Open *must* verdicts: three, as before (the two of the cold read until V1.26 is done; one small on V1.11). HEAD is `77576de`; nothing committed, no history touched. Not yet reviewed by the second agent.
+
+---
+
 ## 2026-11-28, checkout `leadsense-video-lab`: the independent review of V1.23, after an interruption
 
 **Asked:** "continue where we got interrupted". The round had been: `builder` V1.23 (entry below), then the `reviewer` checks it. The builder finished. The reviewer's turn, and two turns of the main agent after it, did not run: the account that pays for the model was out of credit. The owner's "wrap up" in between was not received by a working turn.
