@@ -4,6 +4,174 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
+## 2026-11-30, checkout `leadsense-vid-work`: the chat wrapped up
+
+**Asked:** the owner asked whether the preferences of the file that was changed last were carried to the new one, and to wrap up the chat and fulfil any promise left open.
+
+**The two preferences files, as told to the owner.** No file was deleted. One rule, that only the video is worked on here, was taken out of the root `PREFERENCES.md` and stands whole in `saas-video/PREFERENCES.md`, in the owner's words and with its reading. The root file's eleven sections are as they were and are not copied into the new file; the new file says that they hold for the video as well and where they are.
+
+**Promises: none open.** Every reply of this chat was read again for something the agent said it would do. Each was done in the turn it was said in: the rules read and the environment set up; each round's task given, checked and recorded; the report and the percentage given; the rule written, then moved. "Next" at the end of a reply is information and was not started (`PREFERENCES.md` section 1). The review of V1.53 is the owner's plan for a later turn ("Review, we will do in the next turn") and was not asked for since; it is open work, not a promise, and was not started.
+
+**Background, checked for this chat and this folder only:** no routine was made in this chat; no background task or monitor; `builder` and `reviewer` have finished their turns and hold no process; no test run, render, browser or server from this folder; no git stash.
+
+**Tests, final run:** `npm run check` exit 0 (lint, TypeScript, Prettier, plan check 1365 checks, 13 node tests); pytest 55 passed, run to show that nothing of the product was touched.
+
+**Docs against the code:** the counts in the list, the plan and the root checklist agree (the plan check holds them): 136 items, 58 done, plan v1.76, next item V1.56. No source file changed in this chat (`git diff` shows nothing under `app/`, `frontend/`, `alembic/`, `tests/` or the video's `src/`, `tests/` and `scripts/`). One file was added, `saas-video/PREFERENCES.md`; the walkthrough's file map names it now. The walkthrough's section 8 (how to run things) is as the code is.
+
+**Handover.**
+- Not committed (commits are the owner's): `PREFERENCES.md`, `PROJECT_JOURNAL.md`, `PROJECT_WALKTHROUGH_AND_LESSONS.md`, `TODO_CHECKLIST.md`, `saas-video/PRODUCTION_PLAN.md`, `saas-video/TODO.md`, and the new, untracked `saas-video/PREFERENCES.md`. `main` is at `bc74a1b`.
+- Done in this chat: environment set up; three rounds. V1.54 (two sentences in the record of the last headline) done and reviewed; its review found one sentence of the main agent's that said too much, which became V1.55, done and reviewed with nothing that must change; that chain of corrections is ended. V1.53 cut: the wordmark and the tagline of the end card are confirmed as they stand; the address and the card without a verb are the new item V1.56. In each of the three items the builder first stopped on a sentence of the main agent's decision and wrote after it was narrowed on the item. The list went from 134 to 136 items, from 55 to 58 done. No word and no frame of the film changed.
+- The owner's rules of this chat: one task for each agent, one at a time (root `PREFERENCES.md`, sections 3 and 4); only the video is worked on in this repository (`saas-video/PREFERENCES.md`).
+- Next in the video list: the review of V1.53 (the reviewer; copies under `.venv/tmp/review/v153/`, which do not travel: in a new checkout the before-copy is `git show bc74a1b:saas-video/TODO.md`), then V1.56 (its size is looked at first, and whether O13's default lets it go on), V1.11 (the reading can be done, the tick waits for O13), V1.5 (waits for O13).
+- A new chat: read both preferences files, set up the environment (walkthrough section 8), start `builder` and `reviewer` once, wait for the owner's word.
+- Waits for the owner: O13 (what the film is about, now that the product is to read more sources); unchanged: O3 (sound), O5 (address), O6 (extras), O7, O8, O10.
+
+---
+
+## 2026-11-30, checkout `leadsense-vid-work`: the video-only rule moved to the video folder's preferences file
+
+**Asked:** the owner asked which preferences file the rule had been added to, and said: "There should be a preferences file in the video folder too so only add it to that one."
+
+**Found:** the repository had one preferences file, `PREFERENCES.md` at the root (searched by name, outside `.venv/`, `node_modules/` and `.git/`); the rule had gone there, as section 12. `saas-video/` had none.
+
+**Done:** `saas-video/PREFERENCES.md` made, with the rule as its first section, in the owner's words and with the same reading as before, and a line that the owner's other rules are in the root file and hold there too. Section 12 taken out of the root `PREFERENCES.md`; its first lines say where the rule went. So the rule stands in the video folder's file and only there. The root checklist has a new first paragraph and the walkthrough's header line says it; the entry below, which names section 12, stays as written and is read with this one.
+
+**Why a new file was made without asking again:** the owner named the file and where it belongs; making it is small and easy to undo; the reply says that it did not exist before.
+
+**Not changed:** any item, any count, the plan, the list, any source file. No agent had a task.
+
+**Tests:** `npm run check` exit 0 (plan check 1365 checks, 13 node tests).
+
+**State:** the video list has 136 items, 58 done. V1.53 is not yet reviewed. Nothing is running. Not committed: the six files as before and the new `saas-video/PREFERENCES.md`.
+
+**Next in the video list:** the review of V1.53, then V1.56, V1.11, V1.5.
+
+---
+
+## 2026-11-30, checkout `leadsense-vid-work`: the owner's rule: only the video is worked on in this repository
+
+**Asked:** after a report of the chat that gave a percentage for the video, for the product's list and for both together, the owner said: "add this into the preferences file. We are only going to work in this repo on the video. I think you have been working on the project itself. The project is split off somewhere else so we are not going to work on that. We are going to just work on the video."
+
+**What this chat did touch:** the video's records only (`saas-video/TODO.md`, `saas-video/PRODUCTION_PLAN.md`) and the root documents; no file under `app/`, `frontend/`, `alembic/` or `tests/`, and no item of the product's list. What gave the impression: the report counted the product's list into the percentage, and pytest, the product's suite, was run and named each round. Told to the owner in one line.
+
+**Written:** `PREFERENCES.md`, new section 12, with how it is read: the work here is the film; no product item is started, cut or decided and no product file is changed; the product's files in this copy are read where the film needs a fact, never changed; tasks, "Next" and progress are the video's, and a percentage is the video list's; the scope items 3.7 to 3.13 and D6 stay written and are not worked here, O13 stays the film's open question; `npm run check` after every change to the video, pytest only to show that nothing of the product was touched; the place the product is kept is not looked for. The root checklist has a new first paragraph that says so; the walkthrough's header line too.
+
+**Not changed:** any item, any count, the plan, the list, any source file. No agent had a task.
+
+**Tests:** `npm run check` exit 0 (plan check 1365 checks, 13 node tests).
+
+**State:** the video list has 136 items, 58 done (43 percent). V1.53 is not yet reviewed. Nothing is running. Not committed: the same six files.
+
+**Next in the video list:** the review of V1.53, then V1.56, V1.11, V1.5. Waits for the owner: O13, and unchanged O3, O5, O6, O7, O8, O10.
+
+---
+
+## 2026-11-30, checkout `leadsense-vid-work`: third round, the builder only: V1.53 cut and done, new item V1.56
+
+**Asked:** the owner said "V1.43, let's just work on it. Review, we will do in the next turn."
+
+**Read as:** V1.53, the next open item, which the last reply had named; V1.43 has been done since 2026-11-29. The reading was told to the owner in the first reply of the turn. One task, to `builder`; the `reviewer` had none in this round, on the owner's word.
+
+**Cut before it went out (the main agent, the owner's rule on task size).** V1.53 held the three texts of the end card and the decision on the verb. It keeps the wordmark, "LeadSense", and the tagline, "Keep your opportunity radar on.": one unit, one register row (C7). The address, with the decision of V1.14 to leave the card without a verb, is the new item **V1.56**, right after it, written to be done cold; what the builder of V1.50 had seen and left for the end card (the third reader's "get it running", `package.json` with "UNLICENSED") is named on it. Title of V1.53 changed, a line "Cut on 2026-11-30"; plan v1.75, 136 items.
+
+**Decided before it went out (the main agent, O12):** both texts are confirmed as they stand on the end card. The name is the product's and states nothing. The tagline is the product's own sentence and the brand's line under the name (C7); its showing in beat 3 was confirmed in V1.32. Weighed, each from its table: the first reader took it on the end card as a slogan with "a faint literal meaning as well: leave the program switched on", which is what V1.14 was after; "radar" made the same reader half expect a ping or alert, a cost that stays with the description; "opportunity radar" hints at paid work and promises none; the third reader found it "slogan-like but clear". Every quotation was checked against the files by script before the line went on the item.
+
+**The builder stopped once, rightly, on two sentences.** Every quotation was word for word; two sentences left something out. (1) The tables have a fourth reader: the cold reader of cut v0.3, whose row 17 has "The tagline reads as marketing filler" and row 8 "names no fact". (2) "One reader already found three crowded" is the row of V1.14's retelling; the source, row 19, says that the address is the smallest white line and "the grey tagline is smaller and lower in contrast", which is open at V2.11. Both checked against the files and found true. One added line on the item: the two rows are costs of the confirmation; why the tagline still stays (what was the film's choice was answered by V1.14 and by the hook's change of word; what is left is said of the sentence, which is the product's; that a brand's line under the name is where it can stand is given as the main agent's judgement, not as a finding); row 19 quoted as it stands. Smaller points added with it: what the opportunity pays off in; the name carries the word "lead"; O11 is open. And one line on V3.8, "From V1.53", by the main agent: the cold read of the animatic asks about the end card and "radar".
+
+**V1.53 done (the builder).** By adding: a new last row in the decision log with the costs (a) to (g); one clause at the very end of row C7, its mark unchanged; the record; the tick and the counters; the plan's version 1.76 and "Next gate" row; the root checklist's paragraph and entry; a log row. The short places say what was confirmed and point to the row. One reading the builder took and said: as far as the records list the questions, no reader after V1.14 was asked what the line is worth. Checked by the main agent against the frozen copy: only the standing counters changed in place. The builder saw that the main agent's new line on V3.8 said "an earlier cut" where the frames were of two cuts; one clause added at its end.
+
+**Not done, on the owner's word:** the review of V1.53. Frozen for it under `.venv/tmp/review/v153/`: `before/` (before the cut), `blind/` (after the cut, without the decision lines), `before-builder/`, `after/`.
+
+**Tests:** pytest 55 passed; `npm run check` exit 0 (lint, TypeScript, Prettier, plan check 1365 checks, 13 node tests).
+
+**Security:** no effect on the product: records only; no code, no setting, no secret; nothing looked up outside the folder; no Git command that writes.
+
+**State:** 136 items, 58 done, plan v1.76. Not yet reviewed: V1.53. The builder has finished its turn; nothing is running. Not committed (commits are the owner's): the same six files.
+
+**Lessons** (walkthrough section 6): search every table for the subject, not only those the item names; a word quoted from a decision is still a retelling; short retellings that point work.
+
+**Next in the list's order:** the review of V1.53 (reviewer), then V1.56 (the address and the verb; its size is looked at first, and whether O13's default lets it go on), V1.11, V1.5. Waits for the owner: D6 and O13, and unchanged O3, O5, O6, O7, O8, O10.
+
+---
+
+## 2026-11-30, checkout `leadsense-vid-work`: second round: V1.55 done and reviewed, no new item
+
+**Asked:** the owner said to go with V1.55, and its review too.
+
+**Read as:** one task each, as in the first round: V1.55 to `builder`, then its independent check to `reviewer`. Told to the owner before anything was sent. Both agents are the two started in the first round.
+
+**Sent.** The builder got V1.55 with the instruction to hold every sentence of the "Decided" line against its source, at the source, and against every note on the items that own the question. The reviewer got the first of its two steps alone, in the same turn: its own answer on what one correcting row may say, from its own report, the copies from before V1.54 and the code, with nothing that holds the decision (the lesson of the first round). Copies frozen under `.venv/tmp/review/v155/before/`.
+
+**The builder stopped once, rightly, on three sentences.** (1) "The frames can come from the address, from the six frames of rest before it, or from another beat": a test stands beside each (`tests/timeline.test.mjs` line 438, the address is typed after the lock-up is readable; lines 275 and 278, 1350 frames and beats in steps of 15). (2) "No record has worked out": one record has a figure, for one case, row 3 of the review of V1.14. (3) The stagger token was quoted in half: "12 in total at most" speaks against the plan's own 3 frames apart for six words (15), and the hook takes 18; the sums are the builder's own. All three checked against the files and found true. One added line on the item narrows them: no list of where frames can come from, the three records and the tests beside them; "which way is taken no record has decided"; the token quoted whole and judging neither way. The builder was sent on (`before-builder/` frozen first).
+
+**V1.55 done (the builder).** By adding: a new last row in the decision log; a line "Corrected on" under V1.54; rows 1 to 3 of the review of V1.54 closed; the counters, the plan's version 1.74 and "Next gate" row, the root checklist's paragraph and entry, a log row. No clause in the register; no word, no frame and no mark changed. One reading the builder took and said: "no record has a figure" is written "no record has a figure as a finding", since the review of V1.54 holds the reviewer's own steps. Checked by the main agent against `before-builder/`: only the standing counters and the three cells added to changed in place.
+
+**V1.55 reviewed (the reviewer), in the same round.** It stayed blind for its own answer. Verdict: right, both decision lines and the writing; no *must*; five *like*, four small; 34 quotations right; the recording of its review of V1.54 found right, apart from three phrases of the main agent's. Its answer to the question put to it, whether anything left is worth a further item before the script is locked: no.
+
+**Decided (the main agent, O12):** no new item; the chain V1.50, V1.54, V1.55 is ended. Why: nothing left is false at its source, and each of the three faults came in where the long row was retold in short; a fourth row would be retold in six places again. Row 1, the one thing worth doing: one added line each on V3.3 and V4.2, "From V1.55", so that whoever settles the headline's time finds the two correcting rows, the tests, frame 75 and the builder's two sums where they look; the lines settle nothing. Rows 2 to 5 are readings, written in the review's table: three records are named and are not all (two more notes on V3.3 speak of moving frames); which of the four assertions a change meets depends on where the frames come from; "seven" is the review of V1.14's figure as well; and in the recording of the review of V1.54, row 1 was found in the check and not blind, and "nobody has worked out" is read as the narrowing line has it.
+
+**Recorded:** `saas-video/TODO.md` (the section "Independent review of V1.55", a "Reviewed on" line on V1.55, the lines on V3.3 and V4.2, the progress line, a log row); the root checklist (a new first paragraph); the walkthrough (its header line, four lessons); this entry. The plan is as the builder left it, v1.74. The script is `.venv/tmp/record_v155.py` and does not travel.
+
+**Tests:** pytest 55 passed; `npm run check` exit 0 (lint, TypeScript, Prettier, plan check 1346 checks, 13 node tests).
+
+**Security:** no effect on the product: records only; no code, no setting, no secret; nothing looked up outside the folder; no Git command that writes.
+
+**State:** 135 items, 57 done, plan v1.74. Nothing is unreviewed. Both agents have finished their turns; nothing is running. Not committed (commits are the owner's): `PREFERENCES.md`, `PROJECT_JOURNAL.md`, `PROJECT_WALKTHROUGH_AND_LESSONS.md`, `TODO_CHECKLIST.md`, `saas-video/PRODUCTION_PLAN.md`, `saas-video/TODO.md`.
+
+**Lessons** (walkthrough section 6): a list of possibilities is a claim too; a rule quoted in half judges one side; the fault comes in with the retelling; sending the reviewer's first step alone works.
+
+**Next in the list's order:** V1.53 (the end card; its size is looked at first: the wordmark with the tagline, and the address with the verb, may be two pieces), then V1.11 (the reading can be done, the tick waits for O13), V1.5 (waits for O13). Waits for the owner: D6 and O13, and unchanged O3, O5, O6, O7, O8, O10.
+
+---
+
+## 2026-11-30, checkout `leadsense-vid-work`: agents started, first round: V1.54 done and reviewed, new item V1.55
+
+**Asked:** the owner named V1.54 and asked to start the two agents and give the task to both, only one at a time; a task that gets a little too big is split into small ones and added to the list; and that this stands in `PREFERENCES.md`.
+
+**Read as:** one task each, the second after the first: V1.54 to `builder`, then its independent check to `reviewer` in the same round (`PREFERENCES.md` section 4: a finished item gets its review if the reviewer is free). Told to the owner before anything was sent. `PREFERENCES.md` already had one task each; the owner's words of today are added in sections 3 and 4 and in its first lines.
+
+**Before the round (the main agent).** Size of V1.54 looked at: one clause and one row, not cut; a "Size" line on the item. The "Decided" line, written in the last chat, held against its sources: six quotations found as written. Copies frozen under `.venv/tmp/review/v154/` (`before/`, and `blind/`, the list without the item's decision lines).
+
+**The builder stopped once, rightly.** It held every sentence of the "Decided" line against its source and wrote nothing: "what is settled there reaches the address" is unconditional, and the notes on V3.3 and V4.2 name two ways, one of which moves no frame. It asked for two more to be read: the guess at a GitHub account stands in the same row 9 as the privacy reading; and the row of V1.50 gives (e), price and licence, to the owner, not to the description. All three checked against the files and found true. One added line on the item, "Held against the sources by the builder", narrows the three; the builder was sent on (`before-builder/` frozen first).
+
+**V1.54 done (the builder).** By adding: one clause more at the end of row C21 in the plan; a new last row in the decision log; a line "Corrected on" under V1.50; rows 1 and 2 of the review of V1.50 closed; the counters, the plan's version 1.72, the root checklist's paragraph and entry. No word, no frame and no mark changed. Checked by the main agent against `before-builder/`: only the standing counters changed in place; the quotations found at their sources.
+
+**V1.54 reviewed (the reviewer), in the same round.** Its own answer first, from `blind/`; then the decision and the writing. Verdict: right in substance, both; one *must* by the letter, small, wording only; six *like*; 52 quotations right. The *must* is again a sentence of the main agent's: the narrowing line gave "seven, which the beat has only if the address stands 73 instead of 80" in its own voice. It is the figure of a note of 28 November; `src/timeline.ts` and the note "From V1.37" on V3.3 have six frames of rest before the address, a test holds the address at 80, and the change moves frame 75, on which the track resolves. Checked against the files: true; and one thing more was found in checking: V3.3's own "Spec" line allows a beat's length to change, so not even "only one way reaches the address" is borne out.
+
+**Decided (the main agent, O12):** the three findings on that one sentence (the figure; the rule that "moves no frame" is under the plan's stagger token; "one of two ways" counts what two notes name) are one new item, **V1.55**, right after V1.54, for the builder, not done in this round. What its row is to say stands on the item, each sentence with its source: no figure for the address and no count of ways, only what the notes, the plan, the test and the timing file hold. Why an item and not a line: a *must* is the builder's to fix. Why it says less: three corrections in a row each brought a new sentence that said a little too much. Rows 4 to 6 are readings, closed in the table. Row 7 closed by one added line on V1.53, which points whoever decides the end card to the open question about how long the address stands.
+
+**Recorded:** `saas-video/TODO.md` (the section "Independent review of V1.54", a "Reviewed on" line on V1.54, item V1.55, the line on V1.53, the progress line, the phase table, a log row); the plan (version 1.73, the "Next gate" row, 135 items in section 13); the root checklist (a new first paragraph, two counts); the walkthrough (its header line, three lessons); `PREFERENCES.md`; this entry. The script is `.venv/tmp/record_v154.py` and does not travel.
+
+**Tests:** pytest 55 passed; `npm run check` exit 0 (lint, TypeScript, Prettier, plan check 1304 checks, 13 node tests).
+
+**Security:** no effect on the product: records only; no code, no setting, no secret; nothing looked up outside the folder; no Git command that writes.
+
+**State:** 135 items, 56 done, plan v1.73. Nothing is unreviewed. Both agents have finished their turns; nothing is running. Not committed (commits are the owner's): `PREFERENCES.md`, `PROJECT_JOURNAL.md`, `PROJECT_WALKTHROUGH_AND_LESSONS.md`, `TODO_CHECKLIST.md`, `saas-video/PRODUCTION_PLAN.md`, `saas-video/TODO.md`.
+
+**Lessons** (walkthrough section 6): a sentence about frames is held against the timing file and every note on the item that owns the question, and a note's figure is written as the note's; when the files leave something open the record says less; the reviewer's list of checks goes out after its own answer.
+
+**Next in the list's order:** V1.55 (builder; small, decided on the item), then V1.53 (the end card; size first), V1.11, V1.5. Waits for the owner: D6 and O13, and unchanged O3, O5, O6, O7, O8, O10.
+
+---
+
+## 2026-11-30, checkout `leadsense-vid-work`: rules read, environment set up
+
+**Asked:** the owner asked to read `PREFERENCES.md`, to follow its rules in this chat, and to set up the whole environment by them.
+
+**Rules:** `PREFERENCES.md` read, 80 lines, 11 sections; followed from this turn. Nothing in it changed, so the file was not edited. Section 2: never out of this folder, nothing looked up outside it. Section 4 as it stands: one task for each agent in a round, the number is the owner's to set. Section 10: the scope is many sources, not GitHub alone; a direction, nothing built until the owner names an item. Section 11: nothing is left running, no exception standing.
+
+**Start state:** `main` at `bc74a1b` ("Sync LeadSense-Video updates from leadsense-vid-main"), tree clean: the three rounds and the scope turn of the last chat are committed by the owner. 134 video items, 55 done, plan v1.71, next item V1.54; nothing unreviewed.
+
+**Set up, all inside the repo (walkthrough section 8):** `.venv` with Python 3.15.2 and `requirements-dev.txt`; `TMPDIR`, pip's and npm's caches and `HOME` under `.venv/tmp`; `npm ci` in `saas-video/` (Node 26.13.1, npm 11.20.0); the renderer's browser with `npx remotion browser ensure`. Both installs ran side by side in one command and ended with it. Nothing rendered: `saas-video/out/` does not exist, a cut and frames are rendered when a review needs them.
+
+**Tests:** pytest 55 passed; `npm run check` exit 0 (lint, TypeScript, Prettier, plan check 1267 checks, 13 node tests).
+
+**Not done, on purpose:** no source code changed, no agent started, no list item begun, nothing left running. This entry is the only tracked change.
+
+**Next in the list's order:** V1.54 (two sentences in the record of V1.50; small, decided on the item), V1.53 (the end card; its size is looked at first), then V1.11 (the reading can be done, the tick waits for O13), V1.5 (waits for O13). The agents `builder` and `reviewer` are started once, on the owner's word. Waits for the owner: D6 and O13 (the scope's open points), and unchanged: O3, O5, O6, O7, O8, O10.
+
+---
+
 ## 2026-11-30, checkout `leadsense-vid-main`: the chat wrapped up
 
 **Asked:** the owner asked to delete the automations and background tasks that were scheduled, to fulfil any promise that was made and not kept, and to wrap up the chat.
