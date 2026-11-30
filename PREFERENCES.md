@@ -4,7 +4,7 @@ Every rule and preference the owner has given for this project, in one place. An
 
 Each rule has the date it was given and, where the owner's words left room, how it is read. The owner's own words win over this file.
 
-Last updated: 2026-11-29 (checkout `leadsense-vid`: one task for each agent and the rule on small tasks said again with the round that started the agents, sections 3 and 4; the choice of tasks left to the agent, section 4). Before that: 2026-11-29 (checkout `leadsense-video-edit`: the hourly test routine removed on the owner's word, and the rule said again, section 11). Before that: 2026-11-29 (checkout `leadsense-video-edit`: an hourly test routine asked for by the owner, section 11). Before that: 2026-11-29 (checkout `leadsense-video-try`: one task for each agent in the round that started them, section 4; the rule on small tasks said again, section 3).
+Last updated: 2026-11-30 (checkout `leadsense-vid-dev`: never out of the project's folder and nothing looked up outside it, section 2; the agents' brief, section 4). Before that: 2026-11-29 (checkout `leadsense-vid`: one task for each agent and the rule on small tasks said again with the round that started the agents, sections 3 and 4; the choice of tasks left to the agent, section 4). Before that: 2026-11-29 (checkout `leadsense-video-edit`: the hourly test routine removed on the owner's word, and the rule said again, section 11). Before that: 2026-11-29 (checkout `leadsense-video-edit`: an hourly test routine asked for by the owner, section 11). Before that: 2026-11-29 (checkout `leadsense-video-try`: one task for each agent in the round that started them, section 4; the rule on small tasks said again, section 3).
 
 ## 1. Replies
 
@@ -17,6 +17,7 @@ Last updated: 2026-11-29 (checkout `leadsense-vid`: one task for each agent and 
 ## 2. Stay inside the repository
 
 - Read and create nothing outside the repo root. (2026-11-26, restated for every project.)
+- **Never out of this folder, and nothing looked up outside it.** "Never ever goes out of this folder (like this current project one folder) and never ever tries to look up anything else outside of this." (2026-11-30, checkout `leadsense-vid-dev`.) Read as: the project's folder, the repo root, is the whole of the work. Nothing outside it is read, listed, searched or written: no other checkout, no other project, no home folder. Nothing is looked up outside it either, on any subject: no web search, no web page, no docs site, no MCP lookup (section 6 named AI models and benchmarks; this is wider). What the work needs is taken from the files here; what the files do not hold is written down as not known, or asked of the owner. Three things this reading leaves as they are, said here so that they are not done unseen: the installed tools the commands run with (Python, Node, git) are used and not explored; the packages are installed from the network once, when the owner asks for a checkout to be set up, into `.venv/` and `saas-video/node_modules/` here; and the agent's own memory, which the app keeps and which is no folder on this machine, is used as before. Both subagents get this rule in their brief.
 - Temporary files, caches and the virtual environment live inside it: `.venv/` and `TMPDIR=$PWD/.venv/tmp` (git-ignored). `pip` with `--no-cache-dir` and `PIP_CONFIG_FILE=/dev/null`; no `uv`, its cache is in the home folder. For the video: `npm_config_cache` and `HOME` under `.venv/tmp` as well. The commands are in `PROJECT_WALKTHROUGH_AND_LESSONS.md`, section 8.
 
 ## 3. Size of a task
@@ -36,7 +37,7 @@ Last updated: 2026-11-29 (checkout `leadsense-vid`: one task for each agent and 
 - **The agent decides the task assignment.** "You can decide the task assignment" (2026-11-28): which item goes to which of the two agents, and in what order, is the main agent's to decide, inside every other rule here (two agents, the number of tasks the owner set, the list's order unless there is a written reason). It is still announced before each round. Read as a delegation, not as an order to start: work starts when the owner says so. Said again in checkout `leadsense-vid` (2026-11-29): "assign them the tasks that you think are the best for them".
 - **No new work for the agents until the owner says so** ("continue", or a named item). (2026-11-28.)
 - **A finished item gets its independent review.** Read from "then whats stopping? review it" (2026-11-28): when the builder finishes an item, the reviewer checks it in the same round if it is free, without waiting to be asked.
-- **The agents get every rule in this file** in their brief: one task, inside the repo, no git writes, nothing looked up online, no further agents.
+- **The agents get every rule in this file** in their brief: one task, inside the repo and never out of it, no git writes, nothing looked up online or anywhere outside the folder (section 2), no further agents.
 
 ## 5. History
 
