@@ -4,6 +4,123 @@ Newest entry first. Each entry says what was asked, what was done, what was foun
 
 ---
 
+## 2026-12-01, checkout `leadsense-vid-core`: the chat wrapped up
+
+**Asked:** to wrap up the chat, to fulfil any promise left open, and to delete all the automations that were made. Just before it, one run of the tests on the owner's word: both passed.
+
+**Promises: none open.** Each reply ended on what is next, which is information and starts nothing. Review part 3 of V1.60 and part 2b of V1.63 are open work in the list, not promises; neither was started.
+
+**Automations:** the hourly test routine `bd608d133bb8f72bb274bceb9f1b13d7` is deleted; it had run once, both suites green, nothing said. It was the only one made here; the list of this chat's routines is empty.
+
+**Background, this chat and this folder only:** no background task or monitor; `builder` and `reviewer` have finished their turns; no git stash; no untracked file. The one process from this folder is the app's own runner.
+
+**Tests, final run:** `npm run check` exit 0 (plan check 1525 checks, 13 node tests); pytest 55 passed, run to show that nothing of the product was touched.
+
+**Docs against the code:** 143 items, 64 ticked, plan v1.86, next item V1.63; the plan check holds the counts. No file changed under `app/`, `frontend/`, `alembic/`, `tests/` or the video's `src/`, `tests/` and `scripts/`.
+
+**Handover.**
+- Not committed (commits are the owner's): `PREFERENCES.md`, `PROJECT_JOURNAL.md`, `PROJECT_WALKTHROUGH_AND_LESSONS.md`, `TODO_CHECKLIST.md`, `saas-video/PRODUCTION_PLAN.md`, `saas-video/TODO.md`. `main` is at `456563a`.
+- Done in this chat: V1.60 decided to the end and written down (both texts stay); V1.62 reviewed and recorded; V1.60 reviewed up to the reviewer's report; V1.63 sized, its reading done and the four uncovered findings judged (all stay). The rule on staying inside the folder was said again and stands in `PREFERENCES.md` section 2 as "at any cost".
+- Open, first thing next: **review part 3 of V1.60** (the main agent checks the reviewer's eight findings, listed under the item, and records them) and **V1.63 part 2b** (the thirteen findings that are held already). For the builder, part 4 of V1.63 can start with the line of part 2a.
+- Git-ignored, this checkout only: the builder's sheets (`.venv/tmp/v160/`, `.venv/tmp/v163/reading.md`) and the reviewer's answers, reports and frozen copies (`.venv/tmp/review/v160/`, `.venv/tmp/review/v162/`). What they found is written under the items in one clause each, so nothing has to be redone for it.
+- Waits for the owner: O13, O5, O3, O6, O7, O8, O10.
+
+---
+
+## 2026-12-01, checkout `leadsense-vid-core`: the rule on staying inside the folder, said again
+
+**Asked:** whether `PREFERENCES.md` has a rule like "Never, no matter what happens, never go out of the current project folder", and if not to add it, strict: "At any cost don't get out of the project folder."
+
+**Found:** it is there, section 2, since 2026-11-30 ("Never out of this folder, and nothing looked up outside it"). **Done:** the owner's words of today added under it as one bullet: no exception for any reason; if the work cannot go on inside the folder, it stops and the owner is asked. Nothing else changed; no item, no agent.
+
+---
+
+## 2026-12-01, checkout `leadsense-vid-core`: fifth round, V1.63 part 2a and review part 2 of V1.60
+
+**Asked:** "you can go ahead with judging the 4 and the reviewer checks the finished V1.60." Part 2 of V1.63 was cut in two: the four first, the thirteen after.
+
+**The main agent, V1.63 part 2a:** the four things no row held all stand, and no text is sent back. The name twice on the end card is one word in one sense; how the two look together goes to the still of the end card (V2.11). One lead beside many, and "next" beside "first", are judged and handed nowhere. "Radar on" beside "every hour": the caption right after the tagline says how often, so the later text limits the earlier, as in V1.60; how often the product looks is a new question for the frames (V3.8). The two lines are written in part 5. The reviewer read frozen copies, so the list could be written while it worked.
+
+**The reviewer, review part 2 of V1.60:** right; its blind answer was the same decision; no *must*, eight *like*. The three strong ones: the row drops the cost of a restart within the hour; the question for the frames prompts its own answer; its rule leaves two answers without a case. All eight are under the item in one clause each.
+
+**Tests:** `npm run check` exit 0. **Next, on the owner's word:** V1.63 part 2b (the thirteen), review part 3 of V1.60 (the main agent checks the eight and records).
+
+---
+
+## 2026-12-01, checkout `leadsense-vid-core`: fourth round, V1.63 part 1 and review part 1 of V1.60
+
+**Asked:** "Okay, V1.63 for builder and V1.60 for viewer." Read "viewer" as the reviewer. V1.63 was a little too big for one round, so it was sized first: not cut into a new item, done in parts under the item (the counts stay), and the builder got part 1 only.
+
+**The builder, V1.63 part 1:** the fifteen texts read in order, as a sheet. Seventeen things; thirteen already held by a row or a line; four by none: the name twice on the end card, one lead beside many, "next" beside "first", "radar on" beside "every hour". Listed under the item in one clause each, because the sheet does not travel. Nothing judged.
+
+**The reviewer, review part 1 of V1.60:** its own answer, blind, from a copy with the decision taken out. I asked it not to tell me the answer, and have not read it (the lesson of the last round).
+
+**Tests:** `npm run check` exit 0. **Next, on the owner's word:** V1.63 part 2 (the main agent judges the seventeen), review part 2 of V1.60 (the reviewer).
+
+---
+
+## 2026-12-01, checkout `leadsense-vid-core`: third round, V1.60 done, the review of V1.62 recorded
+
+**Asked:** "Okay builder will work on v1.60 and v1.62. You do it. Also run the tests once right now." Read as, and said so first: the builder writes V1.60 down (part 3c), the main agent records the review of V1.62 itself (review part 3), and one run of the tests before anything else. The tests: `npm run check` exit 0, pytest 55 passed.
+
+**The builder, part 3c:** V1.60 is done, by adding. One new last row in the decision log, written from the two "Held" lines and less than half as long as the row of V1.62; a line "From V1.60" on V3.8 (the question "when does it check, and when does it not?") and one on V10.8 (the setting `SCHEDULER_ENABLED`); the counters; plan v1.86; the root checklist's entry. 29 quotations checked by its script. Checked by the main agent against the copies frozen before it wrote: nothing but the standing counters and ticks changed in place. One clause the builder added by itself, pointing to row C14 for what the page's button does today, is accepted.
+
+**The main agent, review part 3 of V1.62:** all nine findings are as the reviewer has them. The section "Independent review of V1.62" stands under V1. Rows 3 and 4 are closed by one line on V3.8: an answer between the rule's two cases sends nothing back, and a reader who sees a second measure is asked where the word came from. Row 1 is the one that matters for the method: I decided V1.62 with the first reviewer's short report in sight, so the second reviewer's blind answer is the independent check. No new item.
+
+**Lesson:** the reviewer's report on its own answer stays unread by the main agent until the decision is written.
+
+**Tests after the round:** `npm run check` exit 0. **Now:** 143 items, 64 done, plan v1.86; V1.60 is not yet reviewed. **Next, on the owner's word:** V1.63 (sized first), review part 1 of V1.60.
+
+---
+
+## 2026-12-01, checkout `leadsense-vid-core`: second round, V1.60 part 3b and review part 2 of V1.62
+
+**Asked:** "let's have builder work on v1.60 part 3b and reviewer work on 1.62 review part 2." One small task each, on frozen copies.
+
+**The builder, part 3b:** the line of part 2b held: fourteen quotations word for word, three clauses of mine wider than their source. The tagline does a little against the unsaid limit (one reader heard "leave the program switched on"); the README does have the hourly fetch; and with `SCHEDULER_ENABLED` off the product checks nothing by itself, while the page's button still searches. Checked at the files, right, read in a second "Held" line on item V1.60. The decision stands.
+
+**The reviewer, review part 2 of V1.62:** right, no *must*, nine *like*, listed under the item in one clause each. The strongest: the decision was made knowing the first reviewer's answer, so it is the second reviewer's blind answer, the same decision, that is the independent check; and the new rule on V3.8 has no case for an answer between its two. The copy it read had the working lines of V1.60 taken out, so that it can still answer V1.60 blind.
+
+**The hourly routine** ran once in this round: both passed, nothing said.
+
+**Tests:** `npm run check` exit 0. **Next, on the owner's word:** V1.60 part 3c (the builder writes), review part 3 of V1.62 (the main agent checks the nine and records).
+
+---
+
+## 2026-12-01, checkout `leadsense-vid-core`: first round, V1.60 part 2b, both agents started, hourly tests
+
+**Asked:** "All right, V1.60, part 2B. Also start up two agents and assign them tasks accordingly. Also set up a kind of scheduled automation for the test suite. We are going to run them hourly I guess." Read as: part 2b is the main agent's; each agent gets one small task, the main agent picks; one hourly routine for the tests.
+
+**The routine:** id `bd608d133bb8f72bb274bceb9f1b13d7`, at minute 7 of every hour: `npm run check` and pytest, changes nothing, silent when both pass. It is the one thing left running, and it is removed on the owner's word (`PREFERENCES.md` section 11).
+
+**Part 2b (the main agent):** a second "Decided" line on item V1.60, points (5) to (9). The decision of part 2a is unchanged. New in it: the limit of "every hour" stands today in no text a viewer gets, because V10.8 is open; with `SCHEDULER_ENABLED` off the product runs and checks nothing, which no note on V10.8 had; one question for the frames. Both go out as lines "From V1.60" in part 3c.
+
+**The builder, part 3a:** part 3 was cut in three so that each is small. The builder held the line of part 2a against frozen copies: eleven quotations word for word, three places not as written (C2 is "Partly"; the second and third reader do have both facts in one answer; a paragraph named in the wrong place). Checked at the files, right, read in a "Held" line on the item. Two of the three are in my line of part 2b as well, written before the report came in; read in the same line.
+
+**The reviewer, V1.62 review part 1 again:** the first answer was git-ignored and did not travel. A new blind answer from copies of commit `1dc66a2`: both words stand. Recorded under item V1.62.
+
+**Lesson:** a sentence carried over from an earlier line ("the paragraph under the register", "no table has") is checked again before it is leaned on a second time.
+
+**Tests:** `npm run check` exit 0. **Next, on the owner's word:** V1.60 part 3b (the builder), review part 2 of V1.62 (the reviewer).
+
+---
+
+## 2026-12-01, checkout `leadsense-vid-core`: rules read, environment set up
+
+**Asked:** to read the preferences file and follow it for this chat, to work on the video only, and to set up the whole environment for that.
+
+**Read:** `PREFERENCES.md` and `saas-video/PREFERENCES.md`. Neither was edited: the rule that only the video is worked on stands in the video folder's file, section 1, as the owner gave it.
+
+**Set up, all inside this folder** (walkthrough section 8): `.venv/` with Python 3.15.2 and the packages of `requirements-dev.txt`; `saas-video/node_modules/` by `npm ci` with Node 26.13.1; the browser for rendering; temporary files, the npm cache and `HOME` under `.venv/tmp/`.
+
+**Checked:** `npm run check` exit 0 (plan check 1519 checks, 13 node tests); pytest 55 passed, run to show that nothing of the product was touched.
+
+**State:** `main` at `456563a`, so the last chat's six files are committed. 143 items, 63 done, plan v1.85. No source file changed, no agent started, no item begun, nothing left running. This entry is the only change.
+
+**Next, on the owner's word:** V1.60 part 2b (what the decision costs and what stays open); the review of V1.62 starts again from its part 1.
+
+---
+
 ## 2026-12-01, checkout `leadsense-vid-base`: the chat wrapped up
 
 **Asked:** to wrap up the chat and to fulfil quickly any promise left open. Before it, a report of the chat with the percentage (video list only, by count: 63 of 143 done, 44%; script phase 58 of 63, later phases 5 of 80).
